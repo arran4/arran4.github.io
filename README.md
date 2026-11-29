@@ -58,13 +58,21 @@ and other public destinations remain.
 
 ## GitHub metadata and verification
 
-The merged metadata pipeline runs once daily or with manual `refresh=true`.
-It tests and runs `go run ./cmd/refresh-github-snapshots`, validates public
-repository and starred records, paces requests, and proposes a single
-data-only PR when metadata changes. It uses the workflow token only in the
-refresh job. Hugo builds do not receive it. Once both complete snapshots
-are committed, builds use local metadata; until then the transitional API
-fallback remains. See #108 for bootstrap and fallback removal.
+The metadata pipeline runs daily at 00:05 UTC or manually on main with
+`refresh=true`. It runs `go run ./cmd/refresh-github-snapshots`, validates
+public repository and starred records, and paces API requests. Changed data
+is passed as an artifact to the Hugo build. Only after a successful build
+and verification does the persist job commit generated snapshots directly
+to main using a normal non-force push; deployment follows in the same run.
+No changes means no commit or rebuild. A failed retrieval, build or push
+prevents deployment. Manual `refresh=false` rebuilds committed data.
+
+Only the refresh job receives the API token for read-only requests. Only
+the persist job needs contents write permission; Pages deployment alone
+needs pages/id-token write permission. No automated PR creation/approval,
+workflow dispatch permission or PAT is needed. Once both initial complete
+snapshots are committed, builds use local metadata; until then the
+transitional API fallback remains (issue #108).
 
 After building, run `bash scripts/verify-workbench.sh`. It verifies generated
 pages, public catalogue completeness when snapshots exist, local CSS,
