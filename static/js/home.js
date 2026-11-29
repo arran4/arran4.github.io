@@ -1,6 +1,5 @@
 (() => {
   'use strict';
-  const root = document.documentElement;
   const cards = [...document.querySelectorAll('[data-catalogue-item]')];
   const filters = [...document.querySelectorAll('[data-filter]')];
   const search = document.getElementById('project-search');
@@ -53,20 +52,6 @@
   }
   releaseMore?.addEventListener('click', () => { showReleases = !showReleases; refreshReleases(); });
   refreshReleases();
-
-  const modes = ['system', 'dark', 'light'];
-  const themeControls = [...document.querySelectorAll('[data-theme-mode]')];
-  function setTheme(mode) {
-    if (!modes.includes(mode)) mode = 'system';
-    if (mode === 'system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme', mode);
-    themeControls.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeMode === mode)));
-    try { localStorage.setItem('a4-home-theme', mode); } catch (_) { /* storage optional */ }
-  }
-  let storedTheme = 'system';
-  try { storedTheme = localStorage.getItem('a4-home-theme') || 'system'; } catch (_) { /* storage optional */ }
-  setTheme(storedTheme);
-  themeControls.forEach(button => button.addEventListener('click', () => setTheme(button.dataset.themeMode)));
 
   const params = new URLSearchParams(location.search);
   if (params.get('preview-support') === '1') {
