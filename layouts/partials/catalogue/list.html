@@ -19,6 +19,12 @@
       <label>Search <input type="search" name="q" placeholder="Name or description"></label>
       <label>Primary language <select name="language"><option value="">All languages</option></select></label>
       <label>Topic <select name="topic"><option value="">All topics</option></select></label>
+      {{ if not $owned }}
+      <label>Stars list <select name="list"><option value="">All starred repositories</option>
+        {{ with site.Data.github }}{{ with .star_lists }}{{ if .available }}{{ range sort .lists "name" }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}{{ end }}{{ end }}{{ end }}
+      </select></label>
+      {{ with site.Data.github }}{{ with .star_lists }}{{ if not .available }}<p class="wb-local-meta" data-list-unavailable>Named Stars lists have not been verified. <a href="https://github.com/arran4?tab=stars">Browse lists on GitHub ↗</a></p>{{ end }}{{ end }}{{ end }}
+      {{ end }}
       <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option></select></label>
       <div class="wb-catalogue-options">
         <label><input name="archived" type="checkbox" {{ if not $owned }}checked{{ end }}> Include archived</label>

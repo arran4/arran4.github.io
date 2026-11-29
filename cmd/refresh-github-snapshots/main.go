@@ -127,7 +127,7 @@ func guardSnapshot(path string,next []repository)error{
  return nil
 }
 // Stage all outputs before replacing any destination. An API error never changes snapshots.
-func writeSnapshots(directory string,repos,starred []repository)error{
+func writeSnapshots(directory string,repos,starred []repository,lists ...starListSnapshot)error{
  repoPath:=filepath.Join(directory,"github","repositories.json")
  starPath:=filepath.Join(directory,"github","starred.json")
  if err:=guardSnapshot(repoPath,repos);err!=nil{return err}
@@ -135,6 +135,7 @@ func writeSnapshots(directory string,repos,starred []repository)error{
  counts:=map[string]int{}
  for _,r:=range repos{counts[r.FullName]=r.Stars}
  payloads:=map[string]any{repoPath:repos,starPath:starred,filepath.Join(directory,"stars.json"):counts}
+ if len(lists)>0{payloads[filepath.Join(directory,"github","star_lists.json")]=lists[0]}
  tmpFiles:=map[string]string{}
  defer func(){for _,p:=range tmpFiles{os.Remove(p)}}()
  for dst,data:=range payloads{
@@ -154,7 +155,10 @@ func run(ctx context.Context,c client,directory string)error{
  starred,err:=c.collect(ctx,"starred")
  if err!=nil{return fmt.Errorf("starred snapshot: %w",err)}
  enrichReleases(ctx,c,directory,repos)
- return writeSnapshots(directory,repos,starred)
+ // Bound the optional list lookup independently of the existing refresh budget.
+ listCtx,cancel:=context.WithTimeout(ctx,90*time.Second);defer cancel()
+ lists:=refreshStarLists(listCtx,c,starred)
+ return writeSnapshots(directory,repos,starred,lists)
 }
 func main(){
  baseURL:=flag.String("api-url","https://api.github.com","GitHub API base URL (tests)")
