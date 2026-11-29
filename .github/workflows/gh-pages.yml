@@ -34,16 +34,18 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Test metadata refresher
-        run: go test ./cmd/refresh-github-snapshots
+        run: go test ./cmd/refresh-github-snapshots ./tools/refresh-releases
       - name: Refresh validated public metadata
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: go run ./cmd/refresh-github-snapshots -page-delay=2s
+      - name: Refresh allowlisted public release metadata
+        run: go run ./tools/refresh-releases
       - name: Check for changed snapshots
         id: changes
         run: |
           set -euo pipefail
-          git add -- data/github/repositories.json data/github/starred.json data/stars.json
+          git add -- data/github/repositories.json data/github/starred.json data/stars.json data/releases.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No public metadata changes; no commit or rebuild necessary."
@@ -59,6 +61,7 @@ jobs:
             data/github/repositories.json
             data/github/starred.json
             data/stars.json
+            data/releases.json
           if-no-files-found: error
           retention-days: 1
 
@@ -89,7 +92,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Test metadata refresher
-        run: go test ./cmd/refresh-github-snapshots
+        run: go test ./cmd/refresh-github-snapshots ./tools/refresh-releases
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -132,7 +135,7 @@ jobs:
       - name: Commit verified snapshots directly to main
         run: |
           set -euo pipefail
-          git add -- data/github/repositories.json data/github/starred.json data/stars.json
+          git add -- data/github/repositories.json data/github/starred.json data/stars.json data/releases.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m 'chore: refresh public GitHub metadata snapshots'
           # Never force-push or overwrite a concurrent main update.
