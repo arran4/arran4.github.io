@@ -114,7 +114,7 @@ echo "Releases-first homepage, local templates, public snapshots, privacy pages 
 
 # Shared header and theme are present on all locally hosted page types.
 for page in public/index.html public/repos/index.html public/stars/index.html public/pages/index.html public/404.html public/{arrans-movie-night-scheduler,aurelies-dinners,cbz-viewer,cook-times,gizmo-card-creator,lojban-messenger-dictionary,protein-calculator,rpg-gym-stats}/{index.html,privacy/index.html}; do
-  header=$(grep -oE '<header[^>]*data-site-header[^>]*>.*</header>' "$page" | head -c 12000)
+  header=$(sed 's@</header>@</header>\n@g' "$page" | grep -oE '<header[^>]*data-site-header[^>]*>.*</header>')
   test -n "$header" || { echo "Missing shared header: $page" >&2; exit 1; }
   for target in '/#releases' '/#articles' '/#resources' '/#directory' '/repos/' '/stars/'; do
     printf '%s\n' "$header" | grep -Fq "$target" || { echo "Header missing $target: $page" >&2; exit 1; }
