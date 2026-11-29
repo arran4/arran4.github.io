@@ -111,3 +111,13 @@ test ! -e package.json && test ! -e package-lock.json || { echo "NPM manifests s
 
 
 echo "Releases-first homepage, local templates, public snapshots, privacy pages and draft exclusion verified."
+
+# Shared header and theme are present on all locally hosted page types.
+for page in public/index.html public/repos/index.html public/stars/index.html public/pages/index.html public/404.html public/{arrans-movie-night-scheduler,aurelies-dinners,cbz-viewer,cook-times,gizmo-card-creator,lojban-messenger-dictionary,protein-calculator,rpg-gym-stats}/{index.html,privacy/index.html}; do
+  header=$(tr '\n' ' ' < "$page" | sed 's@</header>@</header>\n@g' | grep -oE '<header[^>]*wb-header[^>]*>.*</header>' || true)
+  test -n "$header" || { echo "Missing shared header: $page" >&2; head -c 4000 "$page" >&2; echo >&2; exit 1; }
+  for target in '/#releases' '/#articles' '/#resources' '/#directory' '/repos/' '/stars/'; do
+    printf '%s\n' "$header" | grep -Fq "$target" || { echo "Header missing $target: $page" >&2; exit 1; }
+  done
+  grep -Fq 'js/theme.js' "$page" || { echo "Theme script missing: $page" >&2; exit 1; }
+done

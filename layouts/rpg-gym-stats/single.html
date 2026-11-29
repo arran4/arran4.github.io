@@ -8,9 +8,11 @@
   <meta name="description" content="{{ . }}" />
   {{ end }}
   <link rel="stylesheet" href="{{ "rpg-gym-stats/style.css" | relURL }}">
+  {{ partial "site/header-assets.html" . }}
 </head>
-<body>
-  <main class="content">
+<body class="wb wb-app-page">
+  {{ partial "site/header.html" . }}
+  <main id="main-content" class="content">
     <h1>{{ .Title }}</h1>
     {{ with .PublishDate }}
     <p><time datetime="{{ . }}">{{ .Format "2006-01-02" }}</time></p>
