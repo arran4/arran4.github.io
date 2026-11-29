@@ -84,6 +84,19 @@
   {{ if gt (len .topics) 0 }}
     {{ $repotags = .topics }}
   {{ end }}
+  {{ $starsKnown := isset . "stargazers_count" }}
+  {{ $forksKnown := isset . "forks_count" }}
+  {{ $stars := int (.stargazers_count | default 0) }}
+  {{ $forks := int (.forks_count | default 0) }}
+  {{ $release := dict }}
+  {{ with .latest_release }}{{ $release = . }}{{ end }}
+  {{ $releaseChecked := .release_checked | default false }}
+  {{ if not $releaseChecked }}
+    {{ range where site.Data.releases.items "repo" .full_name }}
+      {{ $release = dict "tag" .tag "published" .published "url" .url }}
+    {{ end }}
+  {{ end }}
+  {{ $rank := printf "%012d|%s" (add $stars $forks) ($release.published | default "") }}
   {{ $params := dict
         "owner" .owner
         "language" .language
@@ -91,9 +104,14 @@
         "has_pages" .has_pages
         "pages_url" $pagesURL
         "html_url" .html_url
-        "repo-tags" $repotags
-        "tags" (slice "Repos")
-        "categories" (slice "Repos")
+        "topics" $repotags
+        "stars_count" $stars
+        "forks_count" $forks
+        "stars_known" $starsKnown
+        "forks_known" $forksKnown
+        "latest_release" $release
+        "release_checked" $releaseChecked
+        "rank" $rank
         "default_branch" .default_branch
         "heroUrl" $heroUrl
         "full_name" .full_name

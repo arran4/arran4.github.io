@@ -28,8 +28,6 @@ markup:
 taxonomies:
   category: categories
   tag: tags
-  star-tag: star-tags
-  repo-tag: repo-tags
 
 params:
   gitRepo: https://github.com/arran4/arran4.github.io/

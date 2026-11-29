@@ -121,3 +121,10 @@ for page in public/index.html public/repos/index.html public/stars/index.html pu
   done
   grep -Fq 'js/theme.js' "$page" || { echo "Theme script missing: $page" >&2; exit 1; }
 done
+
+# The entire catalogue is filterable without generated topic taxonomy pages.
+for kind in repos stars; do
+  grep -Fq 'data-catalogue-filters' "public/$kind/index.html" || { echo "Missing catalogue filters: $kind" >&2; exit 1; }
+  grep -Fq 'js/catalogue.js' "public/$kind/index.html" || exit 1
+done
+test ! -d public/repo-tags && test ! -d public/star-tags || { echo "Obsolete repository topic taxonomies were generated" >&2; exit 1; }

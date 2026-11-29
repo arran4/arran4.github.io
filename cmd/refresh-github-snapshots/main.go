@@ -39,6 +39,9 @@ type repository struct {
  Archived bool `json:"archived"`
  Fork bool `json:"fork"`
  Stars int `json:"stargazers_count"`
+ Forks int `json:"forks_count"`
+ LatestRelease *releaseMetadata `json:"latest_release,omitempty"`
+ ReleaseChecked bool `json:"release_checked,omitempty"`
 }
 type client struct {
  http *http.Client
@@ -99,7 +102,7 @@ func (c client) collect(ctx context.Context,collection string) ([]repository,err
  seenNames:=make(map[string]bool,len(result));seenIDs:=make(map[string]bool,len(result))
  for i:=range result {
   r:=&result[i]
-  if r.NodeID==""||r.Name==""||r.FullName==""||r.Owner.Login==""||r.DefaultBranch==""||r.HTMLURL!="https://github.com/"+r.FullName||r.Private||r.Stars<0{return nil,fmt.Errorf("%s returned invalid/non-public repository %q",collection,r.FullName)}
+  if r.NodeID==""||r.Name==""||r.FullName==""||r.Owner.Login==""||r.DefaultBranch==""||r.HTMLURL!="https://github.com/"+r.FullName||r.Private||r.Stars<0||r.Forks<0{return nil,fmt.Errorf("%s returned invalid/non-public repository %q",collection,r.FullName)}
   if collection=="repos"&&(r.Owner.Login!="arran4"||!strings.HasPrefix(r.FullName,"arran4/")){return nil,fmt.Errorf("public repositories unexpectedly contain %q",r.FullName)}
   if _,err:=time.Parse(time.RFC3339,r.UpdatedAt);err!=nil{return nil,fmt.Errorf("%s has invalid updated_at: %w",r.FullName,err)}
   if seenNames[r.FullName]||seenIDs[r.NodeID]{return nil,fmt.Errorf("%s has duplicate repository %q",collection,r.FullName)}
@@ -150,6 +153,7 @@ func run(ctx context.Context,c client,directory string)error{
  if err!=nil{return fmt.Errorf("repository snapshot: %w",err)}
  starred,err:=c.collect(ctx,"starred")
  if err!=nil{return fmt.Errorf("starred snapshot: %w",err)}
+ enrichReleases(ctx,c,directory,repos)
  return writeSnapshots(directory,repos,starred)
 }
 func main(){

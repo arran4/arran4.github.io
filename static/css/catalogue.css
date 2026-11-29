@@ -1,0 +1,14 @@
+.wb-catalogue-filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:.85rem;margin:1rem 0;padding:1rem;border:1px solid var(--wb-line);background:var(--wb-panel);border-radius:8px}
+.wb-catalogue-filters[hidden],.wb-catalogue-paging[hidden],[data-repo-card][hidden]{display:none!important}
+.wb-catalogue-filters label{display:flex;flex-direction:column;gap:.3rem;font-size:.83rem;font-weight:650;min-width:0}
+.wb-catalogue-filters input:not([type=checkbox]),.wb-catalogue-filters select,.wb-catalogue-filters button,.wb-catalogue-paging button{font:inherit;color:var(--wb-text);background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:6px;padding:.55rem;min-width:0}
+.wb-catalogue-options{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.wb-catalogue-options label{flex-direction:row;align-items:center}
+.wb-catalogue-meta,.wb-catalogue-topics{display:flex;flex-wrap:wrap;gap:.35rem .75rem;font-size:.75rem;color:var(--wb-muted);margin:0 0 .65rem}
+.wb-catalogue-topics{gap:.35rem;margin-top:.3rem}
+.wb-catalogue-topics a{border:1px solid var(--wb-line);border-radius:4px;padding:.1rem .4rem;overflow-wrap:anywhere}
+.wb-catalogue-meta a,.wb-catalogue-release a{color:var(--wb-accent);font-weight:650}
+.wb-catalogue-paging{display:flex;justify-content:center;gap:1rem;align-items:center;margin:1.5rem 0}
+.wb-catalogue-paging button:disabled{opacity:.5}
+@media(max-width:850px){.wb-catalogue-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wb-catalogue-filters{grid-template-columns:1fr}}
