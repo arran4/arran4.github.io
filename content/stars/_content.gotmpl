@@ -32,6 +32,19 @@
   {{ end }}
 {{ end }}
 
+{{/* Map stable public list IDs to repositories once, not per rendered page. */}}
+{{ $memberships := newScratch }}
+{{ with site.Data.github }}
+  {{ with .star_lists }}
+    {{ if .available }}
+      {{ range .lists }}
+        {{ $listID := .id }}
+        {{ range .repository_ids }}{{ $memberships.Add . (slice $listID) }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
 {{/* Add pages and page resources. */}}
 {{ range $data }}
 
@@ -57,6 +70,7 @@
         "homepage" .homepage
         "html_url" .html_url
         "topics" $startags
+        "star_lists" ($memberships.Get .node_id | default (slice))
         "stars_count" $stars
         "forks_count" $forks
         "stars_known" $starsKnown

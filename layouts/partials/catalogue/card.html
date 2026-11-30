@@ -2,7 +2,7 @@
 {{ $kind := .kind }}
 {{ $language := $p.Params.language | default "Unknown" }}
 {{ $release := $p.Params.latest_release }}
-<article class="wb-local-card" data-repo-card data-name="{{ $p.Title }}" data-language="{{ $language }}" data-topics="{{ $p.Params.topics | jsonify }}" data-stars="{{ $p.Params.stars_count }}" data-forks="{{ $p.Params.forks_count }}" data-counts-known="{{ and $p.Params.stars_known $p.Params.forks_known }}" data-release="{{ $release.published | default "" }}" data-updated="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" data-archived="{{ $p.Params.archived | default false }}" data-forked="{{ $p.Params.fork | default false }}"{{ if and (eq $kind "repos") (or $p.Params.archived $p.Params.fork) }} hidden{{ end }}>
+<article class="wb-local-card" data-repo-card data-name="{{ $p.Title }}" data-language="{{ $language }}" data-topics="{{ $p.Params.topics | jsonify }}"{{ if eq $kind "stars" }} data-star-lists="{{ $p.Params.star_lists | default (slice) | jsonify }}"{{ end }} data-stars="{{ $p.Params.stars_count }}" data-forks="{{ $p.Params.forks_count }}" data-counts-known="{{ and $p.Params.stars_known $p.Params.forks_known }}" data-release="{{ $release.published | default "" }}" data-updated="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" data-archived="{{ $p.Params.archived | default false }}" data-forked="{{ $p.Params.fork | default false }}"{{ if and (eq $kind "repos") (or $p.Params.archived $p.Params.fork) }} hidden{{ end }}>
   <div class="wb-local-card-head"><h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2><span aria-hidden="true">↗</span></div>
   <div class="wb-catalogue-meta">
     {{ with $p.Params.language }}<a href="{{ printf "%s/" $kind | relURL }}?language={{ . | urlquery }}">{{ . }}</a>{{ end }}

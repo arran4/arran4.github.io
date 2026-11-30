@@ -128,3 +128,11 @@ for kind in repos stars; do
   grep -Fq 'js/catalogue.js' "public/$kind/index.html" || exit 1
 done
 test ! -d public/repo-tags && test ! -d public/star-tags || { echo "Obsolete repository topic taxonomies were generated" >&2; exit 1; }
+
+# Public named lists have a separate selector; no list pages or browser API calls.
+grep -Eq '<select[^>]*name="?list"?([[:space:]>])' public/stars/index.html || { echo "Missing Stars list filter" >&2; exit 1; }
+if grep -Eq '<select[^>]*name="?list"?([[:space:]>])' public/repos/index.html; then echo "Stars list filter must not appear on owned repos" >&2; exit 1; fi
+jq -e '(.available | type == "boolean") and (.lists | type == "array") and (if .available then true else (.lists | length == 0) end)' data/github/star_lists.json >/dev/null
+if test -s data/github/starred.json; then
+  jq -e --slurpfile stars data/github/starred.json '($stars[0] | map(select(.private == false) | .node_id)) as $ids | all(.lists[]; all(.repository_ids[]; . as $id | $ids | index($id) != null))' data/github/star_lists.json >/dev/null
+fi
