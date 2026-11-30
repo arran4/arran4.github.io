@@ -89,3 +89,7 @@ Only one full Hugo render is required.
 
 This content is licensed under the [Creative Commons Attribution 4.0
 International License](LICENSE).
+
+## Repository and Stars browsing
+
+Owned repositories default to active, non-forked projects; rank by stars + forks, then latest published stable release, then name. The catalogue filters all rendered entries in the browser by primary language, topic and text with shareable query parameters and local pagination. Repository detail URLs remain stable; generated repository/topic taxonomy routes are retired. The Go metadata refresh batches public owned repository release lookups via the existing GitHub token; unavailable data is left unknown or retains the previous verified value. The ten homepage release records also provide initial known releases. Stars topics are distinct from GitHub named Stars lists (see issue #122). No visitor-side GitHub API calls or added frontend dependencies.

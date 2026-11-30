@@ -1,29 +1,42 @@
 {{ $ctx := .page }}
 {{ $kind := .kind }}
-<main id="main-content" class="wb-wrap wb-local-main">
+{{ $owned := eq $kind "repos" }}
+{{ $posts := $ctx.RegularPagesRecursive }}
+{{ if $owned }}{{ $posts = sort $posts "Params.rank" "desc" }}{{ end }}
+<main id="main-content" class="wb-wrap wb-local-main" data-catalogue="{{ $kind }}">
   <header class="wb-local-intro">
     <p class="wb-kicker">PUBLIC GITHUB / {{ upper $kind }}</p>
     <h1>{{ $ctx.Title }}</h1>
-    <p>{{ if eq $kind "repos" }}Public source repositories, including links to reviewed published project pages.{{ else }}Publicly starred projects and reference links.{{ end }}</p>
+    <p>{{ if $owned }}Public repositories, ranked by stars + forks, then by the latest published release.{{ else }}Publicly starred projects and reference links.{{ end }}</p>
     <nav class="wb-local-catalogue-nav" aria-label="Catalogue">
       <a href="{{ "repos/" | relURL }}">Repositories</a>
       <a href="{{ "stars/" | relURL }}">Stars</a>
-      <a href="{{ printf "%s-tags/" (cond (eq $kind "repos") "repo" "star") | relURL }}">Browse tags</a>
+      {{ if not $owned }}<a href="https://github.com/arran4?tab=stars">GitHub Stars lists ↗</a>{{ end }}
     </nav>
   </header>
-  {{ $posts := $ctx.RegularPagesRecursive }}
-  {{ $paginator := $ctx.Paginate $posts (site.Params.features.pagination.maxPostsPerPage | default 1000) }}
-  <p class="wb-local-meta">{{ len $posts }} entries</p>
   {{ if $posts }}
-    <div class="wb-local-grid">
-      {{ range $paginator.Pages }}
-        {{ partial "catalogue/card.html" . }}
+    <form class="wb-catalogue-filters" data-catalogue-filters hidden>
+      <label>Search <input type="search" name="q" placeholder="Name or description"></label>
+      <label>Primary language <select name="language"><option value="">All languages</option></select></label>
+      <label>Topic <select name="topic"><option value="">All topics</option></select></label>
+      <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option></select></label>
+      <div class="wb-catalogue-options">
+        <label><input name="archived" type="checkbox" {{ if not $owned }}checked{{ end }}> Include archived</label>
+        <label><input name="forked" type="checkbox" {{ if not $owned }}checked{{ end }}> Include forks</label>
+        <button type="reset">Reset filters</button>
+      </div>
+    </form>
+    <noscript><p>Enable JavaScript to filter the full catalogue. <a href="https://github.com/arran4?tab={{ cond $owned "repositories" "stars" }}">Browse on GitHub ↗</a></p></noscript>
+    <p class="wb-local-meta" data-catalogue-count role="status" aria-live="polite">{{ len $posts }} entries in catalogue</p>
+    <div class="wb-local-grid" data-catalogue-results>
+      {{ range $posts }}
+        {{ partial "catalogue/card.html" (dict "page" . "kind" $kind) }}
       {{ end }}
     </div>
-    <nav aria-label="Catalogue pagination" class="wb-local-pagination">
-      {{ template "_internal/pagination.html" $ctx }}
-    </nav>
+    <div class="wb-catalogue-paging" data-catalogue-paging hidden>
+      <button type="button" data-prev>Previous</button><span data-page-number></span><button type="button" data-next>Next</button>
+    </div>
   {{ else }}
-    <p class="wb-local-empty">The public catalogue is temporarily unavailable. Check again after the next metadata snapshot is published, or visit <a href="https://github.com/arran4">the GitHub profile</a>.</p>
+    <p class="wb-local-empty">The public catalogue is temporarily unavailable. <a href="https://github.com/arran4">Visit GitHub ↗</a>.</p>
   {{ end }}
 </main>

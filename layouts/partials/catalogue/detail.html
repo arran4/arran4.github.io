@@ -18,13 +18,14 @@
       {{ if $ctx.Params.fork }}<span>Fork</span>{{ end }}
       {{ if $ctx.Params.archived }}<span>Archived</span>{{ end }}
     </div>
+    {{ with $ctx.Params.latest_release }}{{ with .tag }}<p>Latest release: <a href="{{ $ctx.Params.latest_release.url }}">{{ . }} ↗</a> · {{ dateFormat "2 Jan 2006" $ctx.Params.latest_release.published }}</p>{{ end }}{{ end }}
     <div class="wb-local-prose">{{ $ctx.Content }}</div>
-    {{ $tags := index $ctx.Params (cond (eq $kind "repos") "repo-tags" "star-tags") }}
+    {{ $tags := $ctx.Params.topics }}
     {{ with $tags }}
     <div class="wb-local-tags" aria-label="Topics">
       {{ range . }}
         {{ $topic := . }}
-        <a href="{{ printf "%s-tags/%s/" (cond (eq $kind "repos") "repo" "star") (urlize $topic) | relURL }}">{{ $topic }}</a>
+        <a href="{{ printf "%s/" $kind | relURL }}?topic={{ $topic | urlquery }}">{{ $topic }}</a>
       {{ end }}
     </div>
     {{ end }}

@@ -43,15 +43,31 @@
   {{ if gt (len .topics) 0 }}
     {{ $startags = .topics }}
   {{ end }}
+  {{ $starsKnown := isset . "stargazers_count" }}
+  {{ $forksKnown := isset . "forks_count" }}
+  {{ $stars := int (.stargazers_count | default 0) }}
+  {{ $forks := int (.forks_count | default 0) }}
+  {{ $release := dict }}
+  {{ with .latest_release }}{{ $release = . }}{{ end }}
+  {{ $releaseChecked := .release_checked | default false }}
+  {{ $rank := printf "%012d|%s" (add $stars $forks) ($release.published | default "") }}
   {{ $params := dict
         "owner" .owner
         "language" .language
         "homepage" .homepage
         "html_url" .html_url
-        "star-tags" $startags
-        "tags" (slice "Stars")
-        "categories" (slice "Stars")
+        "topics" $startags
+        "stars_count" $stars
+        "forks_count" $forks
+        "stars_known" $starsKnown
+        "forks_known" $forksKnown
+        "latest_release" $release
+        "release_checked" $releaseChecked
+        "rank" $rank
         "default_branch" .default_branch
+        "full_name" .full_name
+        "fork" .fork
+        "archived" .archived
         "heroUrl" $heroUrl
       }}
   {{ $page := dict

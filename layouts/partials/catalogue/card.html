@@ -1,16 +1,22 @@
-<article class="wb-local-card">
-  <div class="wb-local-card-head">
-    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <span aria-hidden="true">↗</span>
+{{ $p := .page }}
+{{ $kind := .kind }}
+{{ $language := $p.Params.language | default "Unknown" }}
+{{ $release := $p.Params.latest_release }}
+<article class="wb-local-card" data-repo-card data-name="{{ $p.Title }}" data-language="{{ $language }}" data-topics="{{ $p.Params.topics | jsonify }}" data-stars="{{ $p.Params.stars_count }}" data-forks="{{ $p.Params.forks_count }}" data-counts-known="{{ and $p.Params.stars_known $p.Params.forks_known }}" data-release="{{ $release.published | default "" }}" data-updated="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" data-archived="{{ $p.Params.archived | default false }}" data-forked="{{ $p.Params.fork | default false }}"{{ if and (eq $kind "repos") (or $p.Params.archived $p.Params.fork) }} hidden{{ end }}>
+  <div class="wb-local-card-head"><h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2><span aria-hidden="true">↗</span></div>
+  <div class="wb-catalogue-meta">
+    {{ with $p.Params.language }}<a href="{{ printf "%s/" $kind | relURL }}?language={{ . | urlquery }}">{{ . }}</a>{{ end }}
+    {{ if $p.Params.stars_known }}<span>{{ $p.Params.stars_count }} stars</span>{{ end }}
+    {{ if $p.Params.forks_known }}<span>{{ $p.Params.forks_count }} forks</span>{{ end }}
+    {{ if $p.Params.archived }}<span>Archived</span>{{ end }}
+    {{ if $p.Params.fork }}<span>Fork</span>{{ end }}
   </div>
-  {{ with .Params.language }}<p class="wb-label">{{ . }}</p>{{ end }}
-  <p>{{ .Summary | plainify | truncate 200 }}</p>
+  <p>{{ $p.Summary | plainify | truncate 200 }}</p>
+  {{ with $release.tag }}<p class="wb-catalogue-release"><a href="{{ $release.url }}">{{ . }} ↗</a> · <time datetime="{{ $release.published }}">{{ dateFormat "2 Jan 2006" $release.published }}</time></p>{{ else }}{{ if eq $kind "repos" }}<p class="wb-local-meta">{{ if $p.Params.release_checked }}No published release{{ else }}Release not yet checked{{ end }}</p>{{ end }}{{ end }}
+  {{ with $p.Params.topics }}<div class="wb-catalogue-topics">{{ range . }}<a href="{{ printf "%s/" $kind | relURL }}?topic={{ . | urlquery }}">{{ . }}</a>{{ end }}</div>{{ end }}
   <div class="wb-local-card-links">
-    <a href="{{ .RelPermalink }}">Details</a>
-    {{ with .Params.pages_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Published site ↗</a>{{ end }}
-    {{ with .Params.html_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{{ end }}
+    <a href="{{ $p.RelPermalink }}">Details</a>
+    {{ with $p.Params.pages_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Published site ↗</a>{{ end }}
+    {{ with $p.Params.html_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{{ end }}
   </div>
-  {{ if or .Params.fork .Params.archived }}
-    <p class="wb-local-meta">{{ if .Params.fork }}Fork{{ end }}{{ if and .Params.fork .Params.archived }} · {{ end }}{{ if .Params.archived }}Archived{{ end }}</p>
-  {{ end }}
 </article>
