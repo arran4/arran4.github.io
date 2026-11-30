@@ -136,3 +136,11 @@ jq -e '(.available | type == "boolean") and (.lists | type == "array") and (if .
 if test -s data/github/starred.json; then
   jq -e --slurpfile stars data/github/starred.json '($stars[0] | map(select(.private == false) | .node_id)) as $ids | all(.lists[]; all(.repository_ids[]; . as $id | $ids | index($id) != null))' data/github/star_lists.json >/dev/null
 fi
+
+# Both catalogues share the Boolean editor and pure engine.
+for kind in repos stars; do
+  grep -Fq 'data-logic-tree' "public/$kind/index.html" || { echo "Missing Boolean filter tree: $kind" >&2; exit 1; }
+  grep -Fq 'data-facet-panels' "public/$kind/index.html" || { echo "Missing live facets: $kind" >&2; exit 1; }
+  grep -Fq 'js/catalogue-logic.js' "public/$kind/index.html" || exit 1
+done
+test -s public/js/catalogue-logic.js

@@ -95,6 +95,9 @@ jobs:
       - name: Test metadata refresher
         run: go test ./cmd/refresh-github-snapshots ./tools/refresh-releases
 
+      - name: Test catalogue logic (no npm dependencies)
+        run: node --test tests/catalogue-logic.test.cjs
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
