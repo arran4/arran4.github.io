@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{{ "css/site-pages.css" | relURL }}">
   {{ if or (eq .Section "repos") (eq .Section "stars") }}
   <link rel="stylesheet" href="{{ "css/catalogue.css" | relURL }}">
+  <script defer src="{{ "js/catalogue-logic.js" | relURL }}"></script>
   <script defer src="{{ "js/catalogue.js" | relURL }}"></script>
   {{ end }}
 </head>

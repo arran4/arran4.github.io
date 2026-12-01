@@ -1,0 +1,161 @@
+/* Pure, dependency-free catalogue expression engine. */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.CatalogueLogic = api;
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  const fields = ['topic', 'language', 'list', 'text'];
+  const maxDepth = 8, maxNodes = 64, maxExpression = 8192;
+  const group = (op = 'and', children = []) => ({ op, children });
+  const leaf = (field, value) => ({ field, value });
+  const copy = node => JSON.parse(JSON.stringify(node));
+  const isGroup = node => Array.isArray(node.children);
+
+  function validate(node, allowed = fields) {
+    let count = 0;
+    function visit(n, depth) {
+      if (!n || typeof n !== 'object' || ++count > maxNodes || depth > maxDepth)
+        throw new Error('Expression exceeds the supported group or clause limit.');
+      if (isGroup(n)) {
+        if (!['and','or'].includes(n.op)) throw new Error('Unknown group operator.');
+        n.children.forEach(c => visit(c, depth + 1));
+      } else if (!allowed.includes(n.field) || typeof n.value !== 'string' || !n.value.trim() || n.value.length > 500) {
+        throw new Error('Unknown field or invalid filter value.');
+      }
+      for (const flag of ['not','disabled']) if (flag in n && typeof n[flag] !== 'boolean') throw new Error('Invalid clause flag.');
+    }
+    visit(node, 1);
+    return node;
+  }
+
+  // null means inactive, not false. Disabled clauses are ignored by BOTH
+  // operators; an empty/inactive root does not constrain the catalogue.
+  function evaluate(node, card) {
+    if (node.disabled) return null;
+    let result;
+    if (isGroup(node)) {
+      const active = node.children.map(n => evaluate(n, card)).filter(v => v !== null);
+      if (!active.length) return null;
+      result = node.op === 'and' ? active.every(Boolean) : active.some(Boolean);
+    } else {
+      switch (node.field) {
+        case 'topic': result = card.topics.includes(node.value); break;
+        case 'language': result = card.language === node.value; break;
+        case 'list': result = card.lists.includes(node.value); break;
+        case 'text': result = card.search.includes(node.value.toLocaleLowerCase()); break;
+        default: throw new Error('Unknown filter field.');
+      }
+    }
+    return node.not ? !result : result;
+  }
+  const matches = (node, card) => evaluate(node, card) !== false;
+  const at = (root, path) => path.reduce((n, i) => n.children[i], root);
+
+  // Same-facet positive terms become alternatives. Explicitly targeted
+  // groups, negations and disabled terms are never implicitly regrouped.
+  function smartAdd(root, term) {
+    const out = copy(root);
+    const fresh = copy(term);
+    if (!isGroup(out) || out.op !== 'and' || out.not || out.disabled)
+      return group('and', [out, fresh]);
+    const siblings = out.children;
+    if (!fresh.not && !fresh.disabled && !isGroup(fresh)) {
+      const plain = n => !isGroup(n) && !n.not && !n.disabled && n.field === fresh.field;
+      const alternatives = n => isGroup(n) && n.op === 'or' && !n.not && !n.disabled && n.children.length && n.children.every(plain);
+      const index = siblings.findIndex(n => plain(n) || alternatives(n));
+      if (index >= 0) {
+        const previous = siblings[index];
+        const options = isGroup(previous) ? previous.children : [previous];
+        if (!options.some(n => n.value === fresh.value)) siblings[index] = group('or', [...options, fresh]);
+        return out;
+      }
+    }
+    siblings.push(fresh);
+    return out;
+  }
+
+  function stringify(node) {
+    let text = isGroup(node)
+      ? node.op.toUpperCase() + '(' + node.children.map(stringify).join(', ') + ')'
+      : node.field + '(' + JSON.stringify(node.value) + ')';
+    if (node.not) text = 'NOT(' + text + ')';
+    if (node.disabled) text = 'DISABLED(' + text + ')';
+    return text;
+  }
+
+  // Strict function-style grammar inspired by Flutter Jules. JSON strings
+  // handle quotes, commas, backslashes and Unicode without eval.
+  function parse(input, allowed = fields) {
+    if (typeof input !== 'string' || input.length > maxExpression) throw new Error('Expression is too long.');
+    if (!input.trim()) return group();
+    let pos = 0, tokens = 0;
+    function ws() { while (/\s/.test(input[pos] || '') && pos < input.length) pos++; }
+    function fail(message) { throw new Error(message + ' at character ' + (pos + 1) + '.'); }
+    function expect(ch) { ws(); if (input[pos] !== ch) fail('Expected ' + ch); pos++; }
+    function string() {
+      ws(); const start = pos;
+      if (input[pos++] !== '"') fail('Expected a double-quoted value');
+      while (pos < input.length) {
+        const ch = input[pos++];
+        if (ch === '\\') { pos++; continue; }
+        if (ch === '"') {
+          try { return JSON.parse(input.slice(start,pos)); }
+          catch (_) { fail('Invalid quoted value'); }
+        }
+      }
+      fail('Unterminated quoted value');
+    }
+    function expression(depth) {
+      if (++tokens > maxNodes * 3 || depth > maxDepth * 3) fail('Expression nesting limit exceeded');
+      ws(); const match = /^[a-zA-Z]+/.exec(input.slice(pos));
+      if (!match) fail('Expected a filter or operator');
+      const word = match[0].toLowerCase(); pos += match[0].length; expect('(');
+      let n;
+      if (word === 'and' || word === 'or') {
+        const children = []; ws();
+        if (input[pos] !== ')') {
+          children.push(expression(depth + 1)); ws();
+          while (input[pos] === ',') { pos++; children.push(expression(depth + 1)); ws(); }
+        }
+        n = group(word, children);
+      } else if (word === 'not' || word === 'disabled') {
+        n = expression(depth + 1);
+        if (word === 'not') n.not = !n.not;
+        else n.disabled = true;
+      } else if (allowed.includes(word)) {
+        n = leaf(word, string());
+      } else fail('Unknown filter ' + word);
+      expect(')'); return n;
+    }
+    const n = expression(1); ws();
+    if (pos !== input.length) fail('Unexpected trailing input');
+    return validate(n, allowed);
+  }
+
+  function fromURL(params, allowed = fields) {
+    if (params.has('filter')) return parse(params.get('filter'), allowed);
+    // Old deep links (including repeated values) retain same-facet OR.
+    let result = group();
+    for (const field of allowed.filter(f => f !== 'text'))
+      for (const value of params.getAll(field).filter(Boolean)) result = smartAdd(result, leaf(field, value));
+    return validate(result, allowed);
+  }
+  function facets(cards, selected) {
+    const maps = {topic:new Map(), language:new Map(), list:new Map()};
+    for (const card of cards) {
+      const inResults = selected.has(card);
+      for (const [field, values] of [['topic',card.topics],['language',[card.language]],['list',card.lists]]) {
+        for (const value of new Set(values)) {
+          if (!value) continue;
+          const counts = maps[field].get(value) || {eligible:0, current:0};
+          counts.eligible++; if (inResults) counts.current++;
+          maps[field].set(value,counts);
+        }
+      }
+    }
+    return maps;
+  }
+  return { group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, maxDepth, maxNodes, maxExpression };
+});
