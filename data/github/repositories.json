@@ -937,9 +937,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v2026.08",
-      "published": "2026-09-01T03:19:33Z",
-      "url": "https://github.com/arran4/awesome-pocketchip/releases/tag/v2026.08"
+      "tag": "v2026.11",
+      "published": "2026-12-01T14:01:42Z",
+      "url": "https://github.com/arran4/awesome-pocketchip/releases/tag/v2026.11"
     },
     "release_checked": true
   },
@@ -4476,9 +4476,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.204",
-      "published": "2026-11-29T19:53:39Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.204"
+      "tag": "v0.0.205",
+      "published": "2026-12-01T00:52:05Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.205"
     },
     "release_checked": true
   },
@@ -5613,7 +5613,7 @@
     "name": "golang-ical",
     "full_name": "arran4/golang-ical",
     "description": "A  ICS / ICal parser and serialiser for Golang.",
-    "updated_at": "2026-11-29T22:23:00Z",
+    "updated_at": "2026-11-30T11:39:36Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -5633,7 +5633,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 428,
+    "stargazers_count": 429,
     "forks_count": 97,
     "latest_release": {
       "tag": "v0.3.8",
@@ -6518,9 +6518,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.17",
-      "published": "2026-11-23T14:34:50Z",
-      "url": "https://github.com/arran4/kde-dev-rootfs/releases/tag/v0.0.17"
+      "tag": "v0.0.18",
+      "published": "2026-11-30T15:23:08Z",
+      "url": "https://github.com/arran4/kde-dev-rootfs/releases/tag/v0.0.18"
     },
     "release_checked": true
   },
