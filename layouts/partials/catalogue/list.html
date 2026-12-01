@@ -16,38 +16,44 @@
   </header>
   {{ if $posts }}
     <form class="wb-catalogue-filters" data-catalogue-filters hidden>
-      <label>Search <input type="search" name="q" placeholder="Name or description"></label>
-      <label>Add language <select name="language"><option value="">Choose language</option></select></label>
-      <label>Add topic <select name="topic"><option value="">Choose topic</option></select></label>
-      {{ if not $owned }}
-      <label>Add Stars list <select name="list"><option value="">Choose list</option>
-        {{ with site.Data.github }}{{ with .star_lists }}{{ if .available }}{{ range sort .lists "name" }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}{{ end }}{{ end }}{{ end }}
-      </select></label>
-      {{ with site.Data.github }}{{ with .star_lists }}{{ if not .available }}<p class="wb-local-meta" data-list-unavailable>Named Stars lists have not been verified. <a href="https://github.com/arran4?tab=stars">Browse lists on GitHub ↗</a></p>{{ end }}{{ end }}{{ end }}
-      {{ end }}
-      <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option></select></label>
-      <div class="wb-catalogue-options">
-        <label><input name="archived" type="checkbox" {{ if not $owned }}checked{{ end }}> Include archived</label>
-        <label><input name="forked" type="checkbox" {{ if not $owned }}checked{{ end }}> Include forks</label>
-        <button type="reset">Reset filters</button>
-        <button type="button" data-clear-logic>Clear conditions</button>
-      </div>
-      <section class="wb-logic-panel" aria-label="Boolean conditions">
-        <div class="wb-logic-heading"><h2>Conditions</h2><span data-add-target>Smart grouping</span></div>
-        <p class="wb-local-meta">Same field values are alternatives (OR); different fields combine with AND. Select a group as an explicit target to change that. NOT excludes matches; disabling a condition temporarily ignores it.</p>
-        <div data-logic-tree></div>
-        <details class="wb-logic-expression">
-          <summary>Edit or copy expression</summary>
-          <label>Expression <textarea data-expression rows="3" maxlength="8192" spellcheck="false" placeholder='AND(topic("linux"), OR(language("Go"), language("Rust")))'></textarea></label>
-          <div class="wb-logic-actions"><button type="button" data-apply-expression>Apply expression</button><button type="button" data-copy-expression>Copy expression</button><button type="button" data-copy-link>Copy filtered link</button></div>
-          <p class="wb-local-meta">Use AND(...), OR(...), NOT(...), DISABLED(...) and topic("..."), language("..."), text("..."){{ if not $owned }}, list("stable list ID"){{ end }}. Separate children with commas. Use double quotes for values.</p>
+      <div class="wb-searchbar">
+        <label class="wb-catalogue-search">Search repositories <input type="search" name="q" placeholder="Name, description or keyword…" autocomplete="off"></label>
+        <details class="wb-filter-popover" data-picker>
+          <summary>Add filter +</summary>
+          <div class="wb-popover-panel">
+            <label>Filter by <select data-picker-field><option value="topic">Topic</option><option value="language">Language</option>{{ if not $owned }}<option value="list">Stars list</option>{{ end }}<option value="text">Text condition</option></select></label>
+            <label>Find values <input type="search" data-picker-search autocomplete="off" placeholder="Search available values"></label>
+            <p class="wb-picker-hint">Current matches / eligible repositories. Select several, then apply together.</p>
+            <div data-facet-panels class="wb-picker-values"></div>
+            <div class="wb-picker-actions"><button type="button" data-picker-more hidden>More</button><span data-picker-selected></span><button type="button" data-picker-apply>Apply</button></div>
+            {{ if not $owned }}
+            <select name="list" hidden aria-label="Public Stars list metadata"><option value=""></option>{{ with site.Data.github }}{{ with .star_lists }}{{ if .available }}{{ range sort .lists "name" }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}{{ end }}{{ end }}{{ end }}</select>
+            {{ with site.Data.github }}{{ with .star_lists }}{{ if not .available }}<p class="wb-picker-hint" data-list-unavailable>Lists not verified. <a href="https://github.com/arran4?tab=stars">Browse on GitHub ↗</a></p>{{ end }}{{ end }}{{ end }}
+            {{ end }}
+          </div>
         </details>
-        <p class="wb-logic-message" data-logic-message role="status" aria-live="polite"></p>
+        <details class="wb-filter-popover" data-settings>
+          <summary>Options</summary>
+          <div class="wb-popover-panel">
+            <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option></select></label>
+            <label><input name="archived" type="checkbox" {{ if not $owned }}checked{{ end }}> Include archived</label>
+            <label><input name="forked" type="checkbox" {{ if not $owned }}checked{{ end }}> Include forks</label>
+            <button type="reset">Reset all filters</button>
+            <button type="button" data-copy-link>Copy filtered link</button>
+            <details class="wb-logic-expression">
+              <summary>Advanced expression</summary>
+              <label>Expression <textarea data-expression rows="3" maxlength="8192" spellcheck="false" placeholder='AND(topic("linux"), OR(language("Go"), language("Rust")))'></textarea></label>
+              <div class="wb-picker-actions"><button type="button" data-apply-expression>Apply</button><button type="button" data-copy-expression>Copy</button></div>
+              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text{{ if not $owned }}, list{{ end }}. Separate children by commas and quote values.</p>
+            </details>
+          </div>
+        </details>
+      </div>
+      <section class="wb-logic-panel" aria-label="Active filter conditions" hidden data-logic-panel>
+        <div data-logic-tree></div>
+        <div class="wb-logic-footer"><span data-add-target></span><button type="button" data-clear-logic>Clear conditions</button></div>
       </section>
-      <section class="wb-logic-facets" aria-label="Available filter values">
-        <p class="wb-local-meta">Counts show matches in the current results / all eligible repositories (after text search and archive/fork visibility, before Boolean conditions). Counts are for the entire catalogue, not the current page.</p>
-        <div data-facet-panels></div>
-      </section>
+      <p class="wb-logic-message" data-logic-message role="status" aria-live="polite"></p>
     </form>
     <noscript><p>Enable JavaScript to filter the full catalogue. <a href="https://github.com/arran4?tab={{ cond $owned "repositories" "stars" }}">Browse on GitHub ↗</a></p></noscript>
     <p class="wb-local-meta" data-catalogue-count role="status" aria-live="polite">{{ len $posts }} entries in catalogue</p>

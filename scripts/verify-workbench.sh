@@ -144,3 +144,10 @@ for kind in repos stars; do
   grep -Fq 'js/catalogue-logic.js' "public/$kind/index.html" || exit 1
 done
 test -s public/js/catalogue-logic.js
+
+# Search-first compact editor.
+for kind in repos stars; do
+  grep -Fq 'data-picker-search' "public/$kind/index.html" || exit 1
+  grep -Fq 'data-picker-apply' "public/$kind/index.html" || exit 1
+  grep -Fq 'data-logic-panel' "public/$kind/index.html" || exit 1
+done
