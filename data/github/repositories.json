@@ -1033,7 +1033,7 @@
     "name": "awesome-terminal-multiplexers",
     "full_name": "arran4/awesome-terminal-multiplexers",
     "description": "Simple awesome list of terminal multiplexers",
-    "updated_at": "2026-10-26T17:40:51Z",
+    "updated_at": "2026-12-02T09:23:15Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -1053,7 +1053,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 6,
+    "stargazers_count": 9,
     "forks_count": 3,
     "latest_release": {
       "tag": "2026-Nov",
@@ -2409,9 +2409,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.47",
-      "published": "2026-11-21T12:13:04Z",
-      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.47"
+      "tag": "v0.1.49",
+      "published": "2026-12-02T02:58:07Z",
+      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.49"
     },
     "release_checked": true
   },
@@ -4476,9 +4476,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.205",
-      "published": "2026-12-01T00:52:05Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.205"
+      "tag": "v0.0.206",
+      "published": "2026-12-02T09:59:43Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.206"
     },
     "release_checked": true
   },
@@ -6402,6 +6402,46 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWDf5hA",
+    "name": "jmap-sieve-action",
+    "full_name": "arran4/jmap-sieve-action",
+    "description": "Deploy and verify Sieve mail filtering scripts using JMAP (RFC 9661).",
+    "updated_at": "2026-12-02T01:15:34Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/jmap-sieve-action/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/jmap-sieve-action",
+    "topics": [
+      "deployment",
+      "email",
+      "github-action",
+      "github-actions",
+      "golang",
+      "jmap",
+      "mail-filtering",
+      "rfc9661",
+      "sieve",
+      "stalwart"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published": "2026-12-02T01:29:23Z",
+      "url": "https://github.com/arran4/jmap-sieve-action/releases/tag/v0.1.0"
+    },
+    "release_checked": true
+  },
+  {
     "node_id": "MDEwOlJlcG9zaXRvcnk0MTM5Nzc4Ng==",
     "name": "jswiki",
     "full_name": "arran4/jswiki",
@@ -8262,6 +8302,46 @@
       "tag": "v0.0.3",
       "published": "2026-01-20T04:20:54Z",
       "url": "https://github.com/arran4/spacemap/releases/tag/v0.0.3"
+    },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWDgR9g",
+    "name": "stalwart-sieve-test-action",
+    "full_name": "arran4/stalwart-sieve-test-action",
+    "description": "Test Sieve mail filtering scripts against email fixtures using the Stalwart Sieve interpreter.",
+    "updated_at": "2026-12-02T01:16:38Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Rust",
+    "homepage": "https://arran4.github.io/stalwart-sieve-test-action/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/stalwart-sieve-test-action",
+    "topics": [
+      "email",
+      "github-action",
+      "github-actions",
+      "mail-filtering",
+      "rust",
+      "sieve",
+      "sieve-rs",
+      "stalwart",
+      "testing",
+      "unit-testing"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published": "2026-12-02T01:25:12Z",
+      "url": "https://github.com/arran4/stalwart-sieve-test-action/releases/tag/v0.1.0"
     },
     "release_checked": true
   },

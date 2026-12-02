@@ -1,6 +1,14 @@
 {
-  "checked_at": "2026-11-30",
+  "checked_at": "2026-12-02",
   "items": [
+    {
+      "repo": "arran4/flutter_google_datastore",
+      "name": "Flutter Google Datastore",
+      "tag": "v0.1.49",
+      "published": "2026-12-02T02:58:07Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.49"
+    },
     {
       "repo": "arran4/go-subcommand",
       "name": "go-subcommand",
@@ -16,14 +24,6 @@
       "published": "2026-11-28T23:27:07Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/klookup/releases/tag/v0.1.2"
-    },
-    {
-      "repo": "arran4/flutter_google_datastore",
-      "name": "Flutter Google Datastore",
-      "tag": "v0.1.47",
-      "published": "2026-11-21T12:13:04Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.47"
     },
     {
       "repo": "arran4/g2",
