@@ -157,5 +157,71 @@
     }
     return maps;
   }
-  return { group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, maxDepth, maxNodes, maxExpression };
+  // Compile once per edit. No temporary child arrays per repository.
+  function compile(node) {
+    if (node.disabled) return null;
+    let predicate;
+    if (isGroup(node)) {
+      const children = node.children.map(compile).filter(Boolean);
+      if (!children.length) return null;
+      predicate = node.op === 'and' ? card => children.every(fn => fn(card)) : card => children.some(fn => fn(card));
+    } else {
+      const value = node.value;
+      switch (node.field) {
+        case 'topic': predicate = card => card.topics.includes(value); break;
+        case 'language': predicate = card => card.language === value; break;
+        case 'list': predicate = card => card.lists.includes(value); break;
+        case 'text': { const needle=value.toLocaleLowerCase(); predicate=card=>card.search.includes(needle); break; }
+        default: throw new Error('Unknown filter field.');
+      }
+    }
+    return node.not ? card => !predicate(card) : predicate;
+  }
+
+  // Resolve identities before removal, so index shifts cannot misdirect a
+  // move. Dropping onto a leaf creates a group; onto a group inserts a child.
+  function move(root, source, destination, op='and', mode='group') {
+    if (!source.length || !['and','or'].includes(op) || !['group','before','after'].includes(mode))
+      throw new Error('Invalid move.');
+    if (source.every((index,i)=>destination[i]===index))
+      throw new Error('Cannot move a condition into itself or its descendants.');
+    const out=copy(root), item=at(out,source), target=at(out,destination);
+    if(!item||!target)throw new Error('Invalid move target.');
+    if(mode!=='group'&&!destination.length)throw new Error('Cannot reorder outside the root.');
+    const parent=at(out,source.slice(0,-1)), destParent=destination.length?at(out,destination.slice(0,-1)):null;
+    const ancestors=new Set();
+    for(let i=1;i<source.length;i++)ancestors.add(at(out,source.slice(0,i)));
+    parent.children.splice(parent.children.indexOf(item),1);
+    if(mode==='group'&&isGroup(target))target.children.push(item);
+    else {
+      const index=destParent.children.indexOf(target);
+      if(index<0)throw new Error('Invalid move target.');
+      if(mode==='group')destParent.children.splice(index,1,group(op,[target,item]));
+      else destParent.children.splice(index+(mode==='after'?1:0),0,item);
+    }
+    // Empty groups are neutral; preserve flags and unrelated empty groups.
+    function prune(node) {
+      if(!isGroup(node))return;
+      node.children.forEach(prune);
+      node.children=node.children.filter(n=>!ancestors.has(n)||n.children.length>0||n.not||n.disabled);
+    }
+    prune(out);
+    return validate(out);
+  }
+  function addMany(root,terms,destination=null) {
+    let out=copy(root);
+    for(const term of terms) {
+      if(destination===null)out=smartAdd(out,term);
+      else {
+        const g=at(out,destination);
+        if(!isGroup(g))throw new Error('Select a group.');
+        if(!g.children.some(c=>!isGroup(c)&&c.field===term.field&&c.value===term.value&&!!c.not===!!term.not&&!c.disabled))
+          g.children.push(copy(term));
+      }
+    }
+    return validate(out);
+  }
+  const samePage=(previous,next)=>previous.length===next.length&&previous.every((item,i)=>item===next[i]);
+
+  return { group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, maxDepth, maxNodes, maxExpression };
 });

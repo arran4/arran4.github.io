@@ -52,3 +52,31 @@ test('facet counts are unique per repository and reflect scope plus results',()=
   assert.deepEqual(counts.topic.get('web'),{eligible:1,current:0});
   assert.deepEqual(L.facets([{...rows[0],topics:['cli','cli']}],new Set()).topic.get('cli'),{eligible:1,current:0});
 });
+
+test('compiled predicates agree with the original evaluator',()=>{
+  for(const expression of ['AND()','OR(DISABLED(topic("web")), language("Rust"))','NOT(OR(DISABLED(topic("linux"))))','AND(topic("linux"), OR(language("Go"), NOT(list("A"))))','text("TOOL")','DISABLED(AND(topic("linux")))']){
+    const node=L.parse(expression),fn=L.compile(node);
+    assert.deepEqual(rows.filter(r=>!fn||fn(r)),rows.filter(r=>L.matches(node,r)));
+  }
+});
+test('drop onto leaf creates AND or OR; shifted sibling indexes remain correct',()=>{
+  const original=L.parse('AND(topic("linux"), topic("cli"), language("Go"))');
+  assert.equal(L.stringify(L.move(original,[0],[2])),'AND(topic("cli"), AND(language("Go"), topic("linux")))');
+  assert.equal(L.stringify(L.move(original,[2],[0],'or')),'AND(OR(topic("linux"), language("Go")), topic("cli"))');
+  assert.equal(L.stringify(original),'AND(topic("linux"), topic("cli"), language("Go"))');
+});
+test('move into group, reorder, reject cycles and preserve disabled flags',()=>{
+  const original=L.parse('AND(OR(topic("linux"), topic("cli")), DISABLED(language("Go")), topic("web"))');
+  assert.equal(L.stringify(L.move(original,[1],[0])),'AND(OR(topic("linux"), topic("cli"), DISABLED(language("Go"))), topic("web"))');
+  assert.equal(L.stringify(L.move(original,[2],[0],'and','before')),'AND(topic("web"), OR(topic("linux"), topic("cli")), DISABLED(language("Go")))');
+  assert.throws(()=>L.move(original,[0],[0,1]));
+  assert.throws(()=>L.move(original,[],[0]));
+  assert.equal(L.stringify(L.move(L.parse('AND(OR(AND(topic("linux"))), topic("cli"))'),[0,0,0],[1])),'AND(AND(topic("cli"), topic("linux")))');
+});
+test('batched multi-selection and unchanged page identity',()=>{
+  const terms=[L.leaf('language','Go'),L.leaf('language','Rust'),L.leaf('language','Go')];
+  assert.equal(L.stringify(L.addMany(L.group(),terms)),'AND(OR(language("Go"), language("Rust")))');
+  assert.equal(L.stringify(L.addMany(L.parse('AND(AND())'),terms,[0])),'AND(AND(language("Go"), language("Rust")))');
+  assert.equal(L.samePage(rows.slice(0,2),rows.slice(0,2)),true);
+  assert.equal(L.samePage(rows.slice(0,2),rows.slice(1,3)),false);
+});
