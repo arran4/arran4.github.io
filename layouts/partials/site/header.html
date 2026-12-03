@@ -4,12 +4,11 @@
     <a class="wb-mark" href="{{ "/" | relURL }}" aria-label="Arran — homepage"><span class="wb-monogram" aria-hidden="true">a4</span><span>arran4<span class="wb-accent">.github.io/</span></span></a>
     <nav class="wb-links" aria-label="Main navigation">
       <a href="{{ "/" | relURL }}#releases">Releases</a>
-      <a href="{{ "/" | relURL }}#articles">Writing</a>
+      <a href="{{ "/" | relURL }}#articles">Articles</a>
       <a href="{{ "/" | relURL }}#resources">Resources</a>
       <a href="{{ "/" | relURL }}#directory">Projects</a>
-      <a href="{{ "repos/" | relURL }}"{{ if eq .Section "repos" }} aria-current="location"{{ end }}>Repositories</a>
-      <a href="{{ "stars/" | relURL }}"{{ if eq .Section "stars" }} aria-current="location"{{ end }}>Stars</a>
-      <a href="https://arran4.github.io/blog/">Blog</a>
+      <a href="{{ "repos/" | relURL }}"{{ if or (eq .Section "repos") (eq .Section "stars") }} aria-current="location"{{ end }}>Repositories</a>
+      <a href="https://arran4.github.io/gentoo-packages/">Gentoo packages</a>
       <a href="https://github.com/arran4">GitHub</a>
     </nav>
     <div class="wb-theme" role="group" aria-label="Colour theme" hidden>

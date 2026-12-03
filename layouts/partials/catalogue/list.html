@@ -21,10 +21,12 @@
   <header class="wb-local-intro">
     <p class="wb-kicker">PUBLIC GITHUB / {{ upper $kind }}</p>
     <h1>{{ $ctx.Title }}</h1>
-    <p>{{ if $owned }}Public repositories, ranked by stars + forks, then by the latest published release.{{ else }}Publicly starred projects and reference links.{{ end }}</p>
+    <p>{{ if $owned }}Explore my open-source repositories and starred projects. Search by name, language or topic.{{ else }}Explore open-source projects I have starred.{{ end }}</p>
     <nav class="wb-local-catalogue-nav" aria-label="Catalogue">
-      <a href="{{ "repos/" | relURL }}">Repositories</a>
-      <a href="{{ "stars/" | relURL }}">Stars</a>
+      <a href="{{ "repos/" | relURL }}">My repositories</a>
+      <a href="{{ "repos/" | relURL }}?q=%3DAND%28label%28%22starred%22%29%2C%20NOT%28label%28%22archived%22%29%29%29">Starred repositories</a>
+      <a href="{{ "repos/" | relURL }}?q=%3DAND%28NOT%28label%28%22archived%22%29%29%2C%20NOT%28label%28%22fork%22%29%29%29">All active repositories</a>
+      <a href="{{ "repos/" | relURL }}?language=Go">My Go projects</a>
       {{ if not $owned }}<a href="https://github.com/arran4?tab=stars">GitHub Stars lists ↗</a>{{ end }}
     </nav>
   </header>
