@@ -5,21 +5,25 @@
   const form=root.querySelector('[data-catalogue-filters]'), grid=root.querySelector('[data-catalogue-results]');
   if(!form||!grid)return;
   const owned=root.dataset.catalogue==='repos', fields=form.elements, pageSize=48;
-  const facetFields=['topic','language',...(!owned?['list']:[])], allowed=[...facetFields,'text'];
-  const labels={topic:'Topic',language:'Language',list:'Stars list',text:'Text'};
+  const facetFields=['topic','language','list','label'], allowed=[...facetFields,'text'];
+  const labels={topic:'Topic',language:'Language',list:'Stars list',label:'Status',text:'Text'};
   const cards=[...grid.querySelectorAll('[data-repo-card]')].map(el=>({
     el,name:el.dataset.name,language:el.dataset.language,topics:JSON.parse(el.dataset.topics||'[]'),lists:JSON.parse(el.dataset.starLists||'[]'),
     score:Number(el.dataset.stars)+Number(el.dataset.forks),known:el.dataset.countsKnown==='true',
     release:Date.parse(el.dataset.release)||0,updated:Date.parse(el.dataset.updated)||0,
-    archived:el.dataset.archived==='true',forked:el.dataset.forked==='true',search:el.textContent.toLocaleLowerCase()
+    archived:el.dataset.archived==='true',forked:el.dataset.forked==='true',owned:el.dataset.owned==='true',starred:el.dataset.starred==='true',releaseChecked:el.dataset.releaseChecked==='true',search:(el.dataset.fullName+' '+el.textContent).toLocaleLowerCase()
   }));
-  const defaults={q:'',sort:owned?'popularity':'updated',archived:!owned,forked:!owned};
-  const listNames=new Map(!owned?[...fields.list.options].filter(o=>o.value).map(o=>[o.value,o.textContent]):[]);
-  const valueLabel=(field,value)=>field==='list'?listNames.get(value)||value:value;
+  cards.forEach(c=>{c.labels=logic.repositoryLabels(c);});
+  const view=owned?'repos':'stars';
+  const defaults={sort:owned?'popularity':'updated'};
+  const listNames=new Map([...fields.list.options].filter(o=>o.value).map(o=>[o.value,o.textContent]));
+  const labelNames={owned:'My repositories',starred:'Starred repositories',archived:'Archived',active:'Active',fork:'Fork',original:'Not a fork',released:'Has release',unreleased:'No published release','release-unknown':'Release unknown'};
+  const valueLabel=(field,value)=>field==='list'?listNames.get(value)||value:field==='label'?labelNames[value]||value:value;
   const values={
     topic:[...new Set(cards.flatMap(c=>c.topics))],
     language:[...new Set(cards.map(c=>c.language))],
-    list:[...new Set([...listNames.keys(),...cards.flatMap(c=>c.lists)])]
+    list:[...new Set([...listNames.keys(),...cards.flatMap(c=>c.lists)])],
+    label:Object.keys(labelNames)
   };
   const name=(a,b)=>a.name.localeCompare(b.name);
   const popularity=(a,b)=>Number(b.known)-Number(a.known)||b.score-a.score||b.release-a.release||name(a,b);
@@ -31,7 +35,8 @@
   const message=get('[data-logic-message]'),targetLabel=get('[data-add-target]'),expr=get('[data-expression]');
   const picker=get('[data-picker]'),settings=get('[data-settings]'),pickerField=get('[data-picker-field]'),pickerSearch=get('[data-picker-search]');
   const pickerValues=get('[data-facet-panels]'),pickerMore=get('[data-picker-more]'),pickerSelected=get('[data-picker-selected]'),pickerApply=get('[data-picker-apply]');
-  let tree=logic.group(),predicate=null,target=null,page=1,invalidURL=false;
+  let tree=logic.defaultTree(view),predicate=null,target=null,page=1,invalidURL=false,plain='',expressionMode=false,contextPath=null;
+  const pickerContext=get('[data-picker-context]');
   let eligible=[],visible=[],mounted=cards.slice(),facetCounts=null,scopeKey=null,resultKey=null;
   const staged=new Map();
   let pickerLimit=40,searchTimer=null,pickerTimer=null,dragSource=null,moveSource=null,menu=null,menuAnchor=null,treeDirty=true;
@@ -48,39 +53,58 @@
   }
   function notify(text,error=false){message.textContent=text;message.classList.toggle('wb-logic-error',error);}
   function cancelSearch(){clearTimeout(searchTimer);searchTimer=null;}
-  function flushSearch(){if(searchTimer!==null){cancelSearch();page=1;render();}}
+  function flushSearch(){if(searchTimer!==null){cancelSearch();applySearch();}}
   function read() {
     const p=new URLSearchParams(location.search);
-    fields.q.value=p.get('q')||'';fields.sort.value=p.get('sort')||defaults.sort;
+    fields.sort.value=p.get('sort')||defaults.sort;
     if(!fields.sort.value)fields.sort.value=defaults.sort;
-    for(const field of ['archived','forked'])fields[field].checked=p.has(field)?p.get(field)==='1':defaults[field];
-    page=Math.max(1,parseInt(p.get('page'),10)||1);target=null;moveSource=null;invalidURL=false;
-    try{tree=logic.fromURL(p,allowed);notify('');}
-    catch(error){tree=logic.group();invalidURL=true;notify('Invalid URL filter; showing eligible repositories. '+error.message,true);}
-    predicate=logic.compile(tree);expr.value=invalidURL?(p.get('filter')||''):logic.stringify(tree);
+    page=Math.max(1,parseInt(p.get('page'),10)||1);target=null;moveSource=null;contextPath=null;invalidURL=false;
+    try{
+      const q=logic.readQuery(p,view);tree=q.tree;plain=q.text;expressionMode=q.expression;
+      if(expressionMode&&plain.trim()){tree=logic.normalize(logic.group('and',[tree,logic.leaf('text',plain.trim())]));plain='';}
+      fields.q.value=expressionMode?'='+logic.stringify(tree):plain;notify('');
+    }catch(error){
+      tree=logic.defaultTree(view);plain='';expressionMode=true;invalidURL=true;
+      fields.q.value=p.get('q')||'='+(p.get('filter')||'');notify('Invalid URL filter; showing default view. '+error.message,true);
+    }
+    predicate=logic.compile(tree);expr.value=logic.stringify(tree);
     treeDirty=true;scopeKey=null;resultKey=null;
   }
   function updateURL() {
     const u=new URL(location.href);
-    for(const field of Object.keys(defaults)){
-      const value=typeof defaults[field]==='boolean'?fields[field].checked:fields[field].value;
-      if(value===defaults[field])u.searchParams.delete(field);
-      else u.searchParams.set(field,typeof value==='boolean'?(value?'1':'0'):value);
-    }
+    if(fields.sort.value===defaults.sort)u.searchParams.delete('sort');else u.searchParams.set('sort',fields.sort.value);
     if(!invalidURL){
-      for(const field of facetFields)u.searchParams.delete(field);
-      if(logic.isGroup(tree)&&!tree.children.length&&!tree.not&&!tree.disabled)u.searchParams.delete('filter');
-      else u.searchParams.set('filter',logic.stringify(tree));
+      for(const field of [...facetFields,'filter','archived','forked'])u.searchParams.delete(field);
+      const query=expressionMode?'='+logic.stringify(tree):plain;
+      if(query)u.searchParams.set('q',query);else u.searchParams.delete('q');
     }
     if(page>1)u.searchParams.set('page',String(page));else u.searchParams.delete('page');
     if(u.href!==location.href)history.replaceState(null,'',u);
   }
+  function applySearch() {
+    const raw=fields.q.value;
+    if(raw.startsWith('=')){
+      try{tree=logic.normalize(logic.parse(raw.slice(1),allowed));plain='';expressionMode=true;invalidURL=false;notify('');}
+      catch(error){invalidURL=true;notify('Incomplete or invalid expression; previous results retained. '+error.message,true);return;}
+    }else{
+      if(expressionMode||invalidURL)tree=logic.defaultTree(view);
+      plain=raw;expressionMode=false;invalidURL=false;notify('');
+    }
+    predicate=logic.compile(tree);expr.value=logic.stringify(tree);target=null;contextPath=null;treeDirty=true;resultKey=null;page=1;render();
+  }
   function commit(next,newTarget=null) {
     try{
+      if(plain.trim()){
+        if(logic.isGroup(next)&&next.op==='and'&&!next.not&&!next.disabled)next.children.push(logic.leaf('text',plain.trim()));
+        else {next=logic.group('and',[next,logic.leaf('text',plain.trim())]);if(newTarget!==null)newTarget=[0,...newTarget];}
+      }
+      if(newTarget===null)next=logic.normalize(next);
       logic.validate(next,allowed);
       const serialized=logic.stringify(next);
       if(serialized.length>logic.maxExpression)throw new Error('Expression is too long.');
-      cancelSearch();tree=next;predicate=logic.compile(tree);target=newTarget;moveSource=null;dragSource=null;invalidURL=false;
+      cancelSearch();tree=next;plain='';expressionMode=true;predicate=logic.compile(tree);target=newTarget;moveSource=null;dragSource=null;invalidURL=false;
+      fields.q.value='='+serialized;
+      contextPath=null;pickerContext.hidden=true;pickerContext.replaceChildren();
       expr.value=serialized;page=1;treeDirty=true;resultKey=null;notify('');closeMenu();render();
       return true;
     }catch(error){notify(error.message,true);return false;}
@@ -90,7 +114,7 @@
     if(!path.length)return commit(fn(next));
     const parent=logic.at(next,path.slice(0,-1));
     parent.children[path.at(-1)]=fn(parent.children[path.at(-1)]);
-    return commit(next,target);
+    return commit(next);
   }
   function remove(path) {
     if(!path.length)return commit(logic.group());
@@ -98,13 +122,13 @@
     return commit(next);
   }
   function addTerms(terms,destination=target) {
-    try{return commit(logic.addMany(tree,terms,destination),destination);}
+    try{return commit(logic.addMany(tree,terms,destination));}
     catch(error){notify(error.message,true);return false;}
   }
   function addGroup(path,op) {
     const next=logic.copy(tree), group=logic.at(next,path);
     group.children.push(logic.group(op));
-    if(commit(next,[...path,group.children.length-1]))openPicker([...path,group.children.length-1]);
+    if(commit(next,[...path,group.children.length-1]))openPicker(target,'all',target);
   }
   function moveTo(source,dest,op='and',mode='group') {
     try{return commit(logic.move(tree,source,dest,op,mode));}
@@ -116,6 +140,7 @@
   function closePicker(){
     if(picker.open)picker.open=false;
     staged.clear();pickerSearch.value='';pickerLimit=40;
+    contextPath=null;pickerContext.hidden=true;pickerContext.replaceChildren();
     if(target!==null){target=null;treeDirty=true;renderTree();}
   }
   function closePopovers(except=null){
@@ -123,11 +148,11 @@
     if(settings!==except)settings.open=false;
     closeMenu();
   }
-  function openPicker(path=null,field=null) {
-    flushSearch();closePopovers(picker);target=path;treeDirty=true;renderTree();
+  function openPicker(path=null,field=null,context=null) {
+    flushSearch();closePopovers(picker);target=path;contextPath=context;treeDirty=true;renderTree();
     if(field)pickerField.value=field;
     if(!picker.open)picker.open=true;
-    renderPicker();pickerSearch.focus();
+    renderContext();renderPicker();pickerSearch.focus();
   }
 
   // One bounded picker, constructed only when open. Checkbox changes stage
@@ -182,7 +207,14 @@
   pickerField.addEventListener('change',()=>{pickerSearch.value='';pickerLimit=40;pickerValues.scrollTop=0;renderPicker();pickerSearch.focus();});
   pickerSearch.addEventListener('input',()=>{clearTimeout(pickerTimer);pickerTimer=setTimeout(()=>{pickerLimit=40;pickerValues.scrollTop=0;renderPicker();},80);});
   pickerMore.addEventListener('click',()=>{pickerLimit+=40;renderPicker();});
-  pickerApply.addEventListener('click',()=>{if(staged.size&&addTerms([...staged.values()])){closePicker();picker.querySelector('summary').focus();}});
+  pickerApply.addEventListener('click',()=>{if(!staged.size)return;
+    let ok;
+    if(contextPath!==null&&!logic.isGroup(logic.at(tree,contextPath))){
+      const path=contextPath.slice(), node=logic.at(tree,path);
+      const replacement=logic.addMany(logic.group('and',[node]),[...staged.values()]);
+      ok=change(path,()=>replacement);
+    }else ok=addTerms([...staged.values()]);
+    if(ok){closePicker();picker.querySelector('summary').focus();}});
   pickerSearch.addEventListener('keydown',e=>{
     if(e.key==='Enter'){e.preventDefault();if(pickerField.value==='text'&&pickerSearch.value.trim()){
       const value=pickerSearch.value.trim();if(!staged.has(stageKey('text',value)))stage('text',value);renderPicker();
@@ -194,30 +226,30 @@
     const fn=logic.compile(node);
     return eligible.reduce((n,c)=>n+(fn(c)?1:0),0)+' eligible';
   }
+  function renderContext() {
+    pickerContext.replaceChildren();pickerContext.hidden=contextPath===null;
+    if(contextPath===null)return;
+    const path=contextPath.slice(),node=logic.at(tree,path);
+    if(!node)return;
+    const title=el('strong',logic.isGroup(node)?node.op.toUpperCase()+' group':label(node.field,node.value));
+    const actions=el('div',undefined,'wb-picker-actions');
+    const act=fn=>{closePicker();fn();};
+    actions.append(button(node.not?'Remove NOT':'Exclude (NOT)',()=>act(()=>change(path,n=>({...n,not:!n.not})))),
+      button(node.disabled?'Enable':'Disable',()=>act(()=>change(path,n=>({...n,disabled:!n.disabled})))));
+    if(logic.isGroup(node))actions.append(button('Add AND group',()=>act(()=>addGroup(path,'and'))),button('Add OR group',()=>act(()=>addGroup(path,'or'))));
+    else actions.append(button('Edit value',()=>{
+      const input=el('input');input.type='text';input.value=node.value;input.maxLength=500;input.setAttribute('aria-label','Condition value');
+      actions.replaceChildren(input,button('Apply edit',()=>act(()=>change(path,n=>({...n,value:input.value.trim()})))));
+      input.focus();
+    }));
+    if(path.length)actions.append(button('Move / group…',()=>act(()=>{moveSource=path;treeDirty=true;renderTree();notify('Choose a destination condition or group.');})));
+    actions.append(button('Remove',()=>act(()=>remove(path))));
+    pickerContext.append(title,actions,el('p','Add more values below.','wb-picker-hint'));
+  }
   function showMenu(anchor,node,path) {
-    if(menuAnchor===anchor){closeMenu(true);return;}
-    closePopovers();
-    const box=el('div',undefined,'wb-node-menu wb-popover-panel');
-    box.append(button(node.not?'Remove NOT':'Exclude (NOT)',()=>change(path,n=>({...n,not:!n.not}))),
-      button(node.disabled?'Enable':'Disable',()=>change(path,n=>({...n,disabled:!n.disabled}))));
-    if(logic.isGroup(node)){
-      box.append(button('Add values here',()=>{closeMenu();openPicker(path);}),
-        button('Add AND group',()=>addGroup(path,'and')),button('Add OR group',()=>addGroup(path,'or')));
-    }else {
-      box.append(button('Edit value',()=>{
-        box.replaceChildren();const input=el('input');input.type='text';input.maxLength=500;input.value=node.value;input.setAttribute('aria-label','Condition value');
-        const apply=()=>change(path,n=>({...n,value:input.value.trim()}));
-        box.append(input,button('Apply',apply),button('Cancel',()=>closeMenu(true)));input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply();}});input.focus();
-      }));
-    }
-    if(path.length)box.append(button('Move / group…',()=>{closeMenu();moveSource=path;treeDirty=true;renderTree();notify('Choose a destination condition or group.');}));
-    box.append(button('Remove',()=>remove(path)));
-    // Closing a targeted picker can rebuild the tree. Find the current
-    // anchor by path instead of attaching a menu to a detached element.
-    const current=treeView.querySelector('[data-condition-path="'+pathKey(path)+'"]');
-    if(!current)return;
-    menuAnchor=current.querySelector('[data-node-options]');current.append(box);menu=box;
-    box.querySelector('button')?.focus();
+    if(picker.open&&samePath(contextPath,path)){closePicker();anchor.focus();return;}
+    closePicker();
+    openPicker(logic.isGroup(node)?path:null,logic.isGroup(node)?'all':node.field,path);
   }
 
   function renderTree() {
@@ -231,6 +263,7 @@
     else if(target!==null)targetLabel.append(' ',button('Smart grouping',()=>{target=null;treeDirty=true;renderTree();}));
     function build(node,path,parentDisabled=false) {
       const group=logic.isGroup(node),wrap=el('div',undefined,'wb-condition'+(group?' wb-condition-group':''));
+      wrap.dataset.tone=node.not?'not':group?node.op:node.field;
       if(node.disabled||parentDisabled)wrap.classList.add('is-disabled');
       if(samePath(target,path))wrap.classList.add('is-target');
       const head=el('div',undefined,'wb-condition-head');head.dataset.conditionPath=pathKey(path);
@@ -265,15 +298,16 @@
       }
       return wrap;
     }
-    treeView.replaceChildren(build(tree,[]));treeDirty=false;
+    const single=logic.isGroup(tree)&&tree.op==='and'&&!tree.not&&!tree.disabled&&tree.children.length===1;
+    treeView.replaceChildren(single?build(tree.children[0],[0]):build(tree,[]));treeDirty=false;
   }
 
   function render() {
-    const q=fields.q.value.trim().toLocaleLowerCase();
-    const sort=fields.sort.value,scope=JSON.stringify([q,fields.archived.checked,fields.forked.checked,sort]);
+    const q=plain.trim().toLocaleLowerCase();
+    const sort=fields.sort.value,scope=JSON.stringify([q,sort]);
     if(scope!==scopeKey){
       if(!sorted.has(sort))sorted.set(sort,cards.slice().sort(sorters[sort]||popularity));
-      eligible=sorted.get(sort).filter(c=>(fields.archived.checked||!c.archived)&&(fields.forked.checked||!c.forked)&&(!q||c.search.includes(q)));
+      eligible=sorted.get(sort).filter(c=>!q||c.search.includes(q));
       scopeKey=scope;resultKey=null;treeDirty=true;
     }
     const signature=logic.stringify(tree);
@@ -298,13 +332,14 @@
     updateURL();
   }
   form.addEventListener('submit',e=>{e.preventDefault();flushSearch();});
-  fields.q.addEventListener('input',()=>{cancelSearch();searchTimer=setTimeout(()=>{searchTimer=null;page=1;render();},150);});
-  for(const field of ['sort','archived','forked'])fields[field].addEventListener('change',()=>{cancelSearch();page=1;render();});
+  fields.q.addEventListener('input',()=>{cancelSearch();searchTimer=setTimeout(()=>{searchTimer=null;applySearch();},150);});
+  fields.sort.addEventListener('change',()=>{flushSearch();page=1;render();});
+  form.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{flushSearch();commit(logic.include(tree,b.dataset.include));}));
   form.addEventListener('reset',e=>{
     e.preventDefault();for(const [field,value] of Object.entries(defaults)){if(typeof value==='boolean')fields[field].checked=value;else fields[field].value=value;}
-    closePopovers();commit(logic.group());
+    closePopovers();plain='';expressionMode=false;fields.q.value='';commit(logic.defaultTree(view));
   });
-  get('[data-clear-logic]').addEventListener('click',()=>commit(logic.group()));
+  get('[data-clear-logic]').addEventListener('click',()=>{plain='';commit(logic.group());});
   get('[data-apply-expression]').addEventListener('click',()=>{try{commit(logic.parse(expr.value,allowed));}catch(error){notify(error.message,true);}});
   async function copyText(value){try{await navigator.clipboard.writeText(value);notify('Copied.');}catch(_){notify('Clipboard unavailable. Copy the expression or address manually.',true);}}
   get('[data-copy-expression]').addEventListener('click',()=>copyText(logic.stringify(tree)));

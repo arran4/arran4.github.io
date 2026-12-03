@@ -6,7 +6,7 @@
   else root.CatalogueLogic = api;
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
-  const fields = ['topic', 'language', 'list', 'text'];
+  const fields = ['topic', 'language', 'list', 'text', 'label'];
   const maxDepth = 8, maxNodes = 64, maxExpression = 8192;
   const group = (op = 'and', children = []) => ({ op, children });
   const leaf = (field, value) => ({ field, value });
@@ -44,6 +44,7 @@
         case 'topic': result = card.topics.includes(node.value); break;
         case 'language': result = card.language === node.value; break;
         case 'list': result = card.lists.includes(node.value); break;
+        case 'label': result = (card.labels || []).includes(node.value); break;
         case 'text': result = card.search.includes(node.value.toLocaleLowerCase()); break;
         default: throw new Error('Unknown filter field.');
       }
@@ -61,7 +62,7 @@
     if (!isGroup(out) || out.op !== 'and' || out.not || out.disabled)
       return group('and', [out, fresh]);
     const siblings = out.children;
-    if (!fresh.not && !fresh.disabled && !isGroup(fresh)) {
+    if (!fresh.not && !fresh.disabled && !isGroup(fresh) && fresh.field !== 'label') {
       const plain = n => !isGroup(n) && !n.not && !n.disabled && n.field === fresh.field;
       const alternatives = n => isGroup(n) && n.op === 'or' && !n.not && !n.disabled && n.children.length && n.children.every(plain);
       const index = siblings.findIndex(n => plain(n) || alternatives(n));
@@ -143,10 +144,10 @@
     return validate(result, allowed);
   }
   function facets(cards, selected) {
-    const maps = {topic:new Map(), language:new Map(), list:new Map()};
+    const maps = {topic:new Map(), language:new Map(), list:new Map(), label:new Map()};
     for (const card of cards) {
       const inResults = selected.has(card);
-      for (const [field, values] of [['topic',card.topics],['language',[card.language]],['list',card.lists]]) {
+      for (const [field, values] of [['topic',card.topics],['language',[card.language]],['list',card.lists],['label',card.labels || []]]) {
         for (const value of new Set(values)) {
           if (!value) continue;
           const counts = maps[field].get(value) || {eligible:0, current:0};
@@ -171,6 +172,7 @@
         case 'topic': predicate = card => card.topics.includes(value); break;
         case 'language': predicate = card => card.language === value; break;
         case 'list': predicate = card => card.lists.includes(value); break;
+        case 'label': predicate = card => (card.labels || []).includes(value); break;
         case 'text': { const needle=value.toLocaleLowerCase(); predicate=card=>card.search.includes(needle); break; }
         default: throw new Error('Unknown filter field.');
       }
@@ -223,5 +225,56 @@
   }
   const samePage=(previous,next)=>previous.length===next.length&&previous.every((item,i)=>item===next[i]);
 
-  return { group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, maxDepth, maxNodes, maxExpression };
+  // Associativity only applies across unnegated, enabled boundaries.
+  // Preserve empty groups while explicitly editing them, and keep the root
+  // group as an insertion target; the UI can hide its redundant outline.
+  function normalize(node) {
+    const out=copy(node);
+    function visit(n) {
+      if(!isGroup(n))return n;
+      n.children=n.children.map(visit).flatMap(c=>
+        isGroup(c)&&c.op===n.op&&!c.not&&!c.disabled&&c.children.length ? c.children : [c]);
+      return n;
+    }
+    return visit(out);
+  }
+  function defaultTree(view,includeArchived=false,includeFork=false) {
+    const children=[leaf('label',view==='repos'?'owned':'starred')];
+    if(!includeArchived)children.push({...leaf('label','archived'),not:true});
+    if(!includeFork)children.push({...leaf('label','fork'),not:true});
+    return group('and',children);
+  }
+  // Remove only explicit top-level exclusions. Never silently rewrite an
+  // intentional NOT within a nested OR/disabled/negated group.
+  function include(root,value) {
+    const out=copy(root);
+    const exclusion=n=>!isGroup(n)&&n.field==='label'&&n.value===value&&n.not&&!n.disabled;
+    if(exclusion(out))return group();
+    if(isGroup(out)&&out.op==='and'&&!out.not&&!out.disabled)out.children=out.children.filter(n=>!exclusion(n));
+    return out;
+  }
+  function readQuery(params,view) {
+    const raw=params.get('q')||'';
+    if(raw.startsWith('='))return {tree:normalize(parse(raw.slice(1))),text:'',expression:true};
+    // Previous URLs used route scope, archive/fork flags and separate filter.
+    const old=params.has('filter')||params.has('topic')||params.has('language')||params.has('list')||params.has('archived')||params.has('forked');
+    const defaultInclude=view==='stars'&&old;
+    const base=defaultTree(view,params.has('archived')?params.get('archived')==='1':defaultInclude,params.has('forked')?params.get('forked')==='1':defaultInclude);
+    const extra=fromURL(params);
+    if(old&&(!isGroup(extra)||extra.children.length||extra.not||extra.disabled)){
+      base.children.push(extra);
+      if(raw.trim())base.children.push(leaf('text',raw.trim()));
+      return {tree:normalize(base),text:'',expression:true};
+    }
+    return {tree:base,text:raw,expression:old};
+  }
+  function repositoryLabels(record) {
+    const result=[];
+    if(record.owned)result.push('owned');
+    if(record.starred)result.push('starred');
+    result.push(record.archived?'archived':'active',record.forked?'fork':'original');
+    result.push(record.release?'released':record.releaseChecked?'unreleased':'release-unknown');
+    return result;
+  }
+  return { group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
 });

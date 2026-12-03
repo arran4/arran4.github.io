@@ -52,3 +52,10 @@
 .wb-catalogue-paging button:disabled{opacity:.5}
 [data-catalogue-results] [data-repo-card]{content-visibility:auto;contain-intrinsic-size:auto 220px}
 @media(max-width:600px){.wb-catalogue-search{flex-basis:100%}.wb-filter-popover{position:static}.wb-searchbar{position:relative}.wb-popover-panel{left:0;right:0;top:100%;width:100%}.wb-node-menu{top:100%;left:0;right:auto;width:min(220px,calc(100vw - 2rem))}.wb-condition-group{align-items:flex-start}}
+
+/* Subtle type cues, independent of theme. */
+.wb-condition[data-tone=and]{--wb-condition-tone:#8bb9a4}.wb-condition[data-tone=or]{--wb-condition-tone:#b5a4d7}.wb-condition[data-tone=not]{--wb-condition-tone:#d69b9b}.wb-condition[data-tone=topic]{--wb-condition-tone:#a2bde0}.wb-condition[data-tone=language]{--wb-condition-tone:#d6ba85}.wb-condition[data-tone=list]{--wb-condition-tone:#a1c9ce}.wb-condition[data-tone=label]{--wb-condition-tone:#b8b7c3}.wb-condition[data-tone=text]{--wb-condition-tone:#c4b2a5}
+.wb-condition[data-tone]{border-color:color-mix(in srgb,var(--wb-condition-tone) 72%,var(--wb-line));background:color-mix(in srgb,var(--wb-condition-tone) 9%,var(--wb-panel))}
+.wb-condition.is-target,.wb-condition-head.is-drop{border-color:var(--wb-accent);outline:1px solid var(--wb-accent)}
+.wb-picker-context{display:grid;gap:.4rem;padding-bottom:.55rem;border-bottom:1px solid var(--wb-line)}
+.wb-picker-context strong{font-size:.85rem}.wb-picker-context button{font-size:.75rem}
