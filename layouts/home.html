@@ -4,27 +4,27 @@
     <div>
       <p class="wb-eyebrow"><span class="wb-pulse" aria-hidden="true"></span> SOFTWARE / WRITING / OPEN SOURCE</p>
       <h1 id="wb-heading">Software, systems, <span class="wb-accent">and useful oddities.</span></h1>
-      <p class="wb-lede">An index of things I build, write about and contribute to. Find the latest releases, the stories behind the work and the resources worth keeping.</p>
+      <p class="wb-lede">Explore my open-source software, Go libraries, Linux tools, Gentoo resources and applications.</p>
       <div class="wb-actions">
         <a class="wb-button wb-button-primary" href="#releases">What's new <span aria-hidden="true">↓</span></a>
-        <a class="wb-button wb-button-ghost" href="#articles">Read the articles</a>
+        <a class="wb-button wb-button-ghost" href="https://arran4.github.io/gentoo-packages/">Browse Gentoo packages ↗</a>
       </div>
     </div>
     <aside class="wb-console wb-v2-console" aria-label="Explore the site">
       <div class="wb-console-top"><span aria-hidden="true">● ● ●</span><span>~/arran4</span></div>
       <p class="wb-console-title">find your way<span class="wb-cursor" aria-hidden="true">_</span></p>
-      <a class="wb-v2-console-link" href="#releases"><span>01</span><span>Releases and updates</span><span>↗</span></a>
-      <a class="wb-v2-console-link" href="#articles"><span>02</span><span>Articles and introductions</span><span>↗</span></a>
-      <a class="wb-v2-console-link" href="#resources"><span>03</span><span>Curated resources</span><span>↗</span></a>
-      <a class="wb-v2-console-link" href="#directory"><span>04</span><span>Browse public work</span><span>↗</span></a>
-      <p class="wb-console-foot">Browse freely. No sign-in or third-party frontend scripts.</p>
+      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28%22owned%22%29%2C%20NOT%28label%28%22archived%22%29%29%2C%20NOT%28label%28%22fork%22%29%29%29"><span>01</span><span>My repositories</span><span>↗</span></a>
+      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28%22starred%22%29%2C%20NOT%28label%28%22archived%22%29%29%29"><span>02</span><span>Starred repositories</span><span>↗</span></a>
+      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?language=Go"><span>03</span><span>My Go projects</span><span>↗</span></a>
+      <a class="wb-v2-console-link" href="https://arran4.github.io/gentoo-packages/"><span>04</span><span>Gentoo packages</span><span>↗</span></a>
+      <p class="wb-console-foot">Find software, libraries and useful resources.</p>
     </aside>
   </section>
 
   <section class="wb-section wb-wrap wb-v2-section" id="releases" aria-labelledby="releases-title">
     <div class="wb-section-heading">
       <div><p class="wb-kicker">01 / RECENTLY RELEASED</p><h2 id="releases-title">Latest releases</h2></div>
-      <p>Versioned public releases from a selected set of projects. <span class="wb-v2-datestamp">Snapshot updated {{ site.Data.releases.checked_at }}.</span></p>
+      <p>Recent versions of my software. <span class="wb-v2-datestamp">Last checked {{ site.Data.releases.checked_at }}.</span></p>
     </div>
     <div class="wb-v2-release-grid">
       {{ range $i, $release := site.Data.releases.items }}
@@ -43,26 +43,29 @@
 
   <section class="wb-section wb-wrap wb-v2-section" id="articles" aria-labelledby="articles-title">
     <div class="wb-section-heading">
-      <div><p class="wb-kicker">02 / THE STORY BEHIND THE CODE</p><h2 id="articles-title">Latest writing</h2></div>
-      <p>Real published articles, not a second list of favourite libraries. Introducing, Getting started and What's new stories will join after editorial review.</p>
+      <div><p class="wb-kicker">02 / THE STORY BEHIND THE CODE</p><h2 id="articles-title">Articles</h2></div>
+      <p>Project introductions, getting-started guides and news from my open-source work.</p>
     </div>
+    {{ $articles := where site.RegularPages "Section" "articles" }}
+    {{ if $articles }}
     <div class="wb-v2-article-grid">
-      {{ range site.Data.articles.items }}
+      {{ range first 6 (sort $articles "Date" "desc") }}
         <article class="wb-v2-article">
-          <p class="wb-v2-article-top"><span class="wb-label">{{ .type }}</span><time datetime="{{ .date }}">{{ dateFormat "2 Jan 2006" .date }}</time></p>
-          <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} <span aria-hidden="true">↗</span></a></h3>
-          <p>{{ .summary }}</p>
-          <span class="wb-v2-article-source">Arran's Technical Blog</span>
+          <p class="wb-v2-article-top"><span class="wb-label">{{ .Type | humanize }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Description | default .Summary | plainify }}</p>
         </article>
       {{ end }}
     </div>
-    <div class="wb-v2-section-actions"><a class="wb-button wb-button-ghost" href="https://arran4.github.io/blog/">Read the technical blog ↗</a></div>
+    {{ else }}
+      <p class="wb-muted">No articles published yet.</p>
+    {{ end }}
   </section>
 
   <section class="wb-section wb-wrap wb-v2-section" id="resources" aria-labelledby="resources-title">
     <div class="wb-section-heading">
       <div><p class="wb-kicker">03 / COLLECTED & MAINTAINED</p><h2 id="resources-title">Curated resources</h2></div>
-      <p>Reference collections, lists and links worth revisiting, kept separate from software releases and article announcements.</p>
+      <p>Hand-picked reference collections and useful links.</p>
     </div>
     <div class="wb-v2-resource-grid">
       {{ range site.Data.pages.sites }}
@@ -80,7 +83,7 @@
   <section class="wb-section wb-wrap wb-v2-section" id="directory" aria-labelledby="directory-title">
     <div class="wb-section-heading">
       <div><p class="wb-kicker">04 / EXPLORE THE CATALOGUE</p><h2 id="directory-title">Find a project</h2></div>
-      <p>Published GitHub Pages and this site's application landing pages. A smaller selection appears first; search or filter to find the rest.</p>
+      <p>Find project websites, documentation and apps. For source code and libraries, browse the repository catalogue.</p>
     </div>
     <div class="wb-v2-filters" role="search" aria-label="Find a public project">
       <label class="wb-v2-search-label" for="project-search">Search projects</label>
@@ -102,7 +105,7 @@
           <p class="wb-label">{{ .group | humanize }}</p>
           <h3>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span aria-hidden="true">↗</span></a>{{ else }}<a href="https://github.com/{{ .repo }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span aria-hidden="true">↗</span></a>{{ end }}</h3>
           <p>{{ .summary }}</p>
-          {{ if not .url }}<span class="wb-v2-pending">Public source · published URL unconfirmed</span>{{ end }}
+          {{ if not .url }}<span class="wb-v2-pending">Source code</span>{{ end }}
         </article>
       {{ end }}
       {{ range site.Data.apps.apps }}
@@ -123,7 +126,7 @@
     <section id="support" class="wb-section wb-wrap wb-v2-section" {{ if not .enabled }}hidden{{ end }} data-support-preview>
       <div class="wb-section-heading">
         <div><p class="wb-kicker">OPTIONAL / FIRST-PARTY CHANNELS</p><h2>Follow the work</h2></div>
-        <p>Publication and support destinations are separate from technical release announcements.</p>
+        <p>Follow or support my work.</p>
       </div>
       <div class="wb-v2-support-links">
         {{ with .patreon_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Patreon ↗</a>{{ end }}
@@ -135,8 +138,8 @@
 
   <section class="wb-cta wb-wrap wb-v2-cta" id="about" aria-labelledby="about-title">
     <div><p class="wb-kicker">SOURCE & CONTEXT</p><h2 id="about-title">Read the code. Follow the trail.</h2>
-      <p>A selected view, not a ranking of everything I've worked on. Browse the full public repository index or find the independent technical blog.</p></div>
-    <div class="wb-actions"><a class="wb-button wb-button-primary" href="{{ "repos/" | relURL }}">Repositories ↗</a><a class="wb-button wb-button-ghost" href="https://arran4.github.io/blog/">Blog ↗</a></div>
+      <p>Explore my public repositories and the open-source projects I follow.</p></div>
+    <div class="wb-actions"><a class="wb-button wb-button-primary" href="{{ "repos/" | relURL }}">Repositories ↗</a><a class="wb-button wb-button-ghost" href="https://github.com/arran4">GitHub ↗</a></div>
   </section>
 </main>
 {{ end }}

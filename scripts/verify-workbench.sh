@@ -116,7 +116,7 @@ echo "Releases-first homepage, local templates, public snapshots, privacy pages 
 for page in public/index.html public/repos/index.html public/stars/index.html public/pages/index.html public/404.html public/{arrans-movie-night-scheduler,aurelies-dinners,cbz-viewer,cook-times,gizmo-card-creator,lojban-messenger-dictionary,protein-calculator,rpg-gym-stats}/{index.html,privacy/index.html}; do
   header=$(tr '\n' ' ' < "$page" | sed 's@</header>@</header>\n@g' | grep -oE '<header[^>]*wb-header[^>]*>.*</header>' || true)
   test -n "$header" || { echo "Missing shared header: $page" >&2; head -c 4000 "$page" >&2; echo >&2; exit 1; }
-  for target in '/#releases' '/#articles' '/#resources' '/#directory' '/repos/' '/stars/'; do
+  for target in '/#releases' '/#articles' '/#resources' '/#directory' '/repos/' 'https://arran4.github.io/gentoo-packages/'; do
     printf '%s\n' "$header" | grep -Fq "$target" || { echo "Header missing $target: $page" >&2; exit 1; }
   done
   grep -Fq 'js/theme.js' "$page" || { echo "Theme script missing: $page" >&2; exit 1; }
@@ -203,3 +203,9 @@ for kind in ('repos', 'stars'):
     assert p.options == ['12', '24', '48', '96', '192', '500', 'all'], (kind, p.options)
     assert p.selected == ['48'], (kind, p.selected)
 PY
+
+# The homepage promotes first-party articles, not imported blog posts.
+if grep -Fq "Arran's Technical Blog" public/index.html || grep -Fq '/blog/post/' public/index.html; then
+  echo "External blog articles leaked into the homepage" >&2; exit 1
+fi
+grep -Fq 'Browse Gentoo packages' public/index.html
