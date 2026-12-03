@@ -114,3 +114,17 @@ test('inline expressions replace presets, legacy links retain their old scope',(
   assert.equal(L.stringify(stars.tree),'AND(label("starred"), language("Go"))');
   assert.equal(L.readQuery(new URLSearchParams({q:'terminal'}),'repos').text,'terminal');
 });
+
+test('page sizes, all results, and valid page ranges',()=>{
+  assert.equal(L.defaultPageSize,'48');
+  for(const size of L.pageSizes)assert.equal(L.parsePageSize(size),size);
+  for(const size of [null,'0','-12','999999','48px','ALL'])assert.equal(L.parsePageSize(size),'48');
+  assert.deepEqual(L.paginate(3426,'all',99),{page:1,pages:1,start:0,end:3426});
+  assert.deepEqual(L.paginate(0,'all',3),{page:1,pages:1,start:0,end:0});
+  assert.deepEqual(L.paginate(0,'48',3),{page:1,pages:1,start:0,end:0});
+  assert.deepEqual(L.paginate(100,'24',3),{page:3,pages:5,start:48,end:72});
+  assert.deepEqual(L.paginate(100,'24',999),{page:5,pages:5,start:96,end:100});
+  assert.deepEqual(L.paginate(100,'500',2),{page:1,pages:1,start:0,end:100});
+  assert.deepEqual(L.paginate(96,'48',2),{page:2,pages:2,start:48,end:96});
+  for(const value of ['-2','1.2','2junk','Infinity','1e20',null])assert.equal(L.parsePage(value),1);
+});
