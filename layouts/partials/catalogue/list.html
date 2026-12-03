@@ -38,7 +38,7 @@
           <summary>Add filter +</summary>
           <div class="wb-popover-panel">
             <div data-picker-context hidden class="wb-picker-context"></div>
-            <label>Filter by <select data-picker-field><option value="all">All fields</option><option value="topic">Topic</option><option value="language">Language</option><option value="label">Repository status</option><option value="list">Stars list</option><option value="text">Text condition</option></select></label>
+            <label>Filter by <select data-picker-field><option value="all">All fields</option><option value="topic">Topic</option><option value="language">Language</option><option value="label">Repository status</option><option value="list">Stars list</option><option value="text">Contains text</option><option value="text_starts_with">Text starts with</option><option value="text_word_starts_with">Word starts with</option></select></label>
             <label>Find values <input type="search" data-picker-search autocomplete="off" placeholder="Search available values"></label>
             <p class="wb-picker-hint">Current matches / eligible repositories. Select several, then apply together.</p>
             <div data-facet-panels class="wb-picker-values"></div>
@@ -57,9 +57,9 @@
             <button type="button" data-copy-link>Copy filtered link</button>
             <details class="wb-logic-expression">
               <summary>Advanced expression</summary>
-              <label>Expression <textarea data-expression rows="3" maxlength="8192" spellcheck="false" placeholder='AND(topic("linux"), OR(language("Go"), language("Rust")))'></textarea></label>
+              <label>Expression <textarea data-expression rows="3" maxlength="8192" spellcheck="false" placeholder='AND(topic(linux) OR(language(Go) language(Rust)))'></textarea></label>
               <div class="wb-picker-actions"><button type="button" data-apply-expression>Apply</button><button type="button" data-copy-expression>Copy</button></div>
-              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text, label, list. Separate children by commas and quote values.</p>
+              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text, text_starts_with, text_word_starts_with, label, list. Separate conditions with spaces.</p>
             </details>
           </div>
         </details>

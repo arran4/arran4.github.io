@@ -22,16 +22,16 @@ test('disabled leaves and groups are neutral for both operators',()=>{
 test('smart same-facet OR and cross-facet AND, duplicate prevention',()=>{
   let tree=L.group();
   for(const [field,value] of [['topic','linux'],['topic','web'],['language','Go'],['topic','linux']])tree=L.smartAdd(tree,L.leaf(field,value));
-  assert.equal(L.stringify(tree),'AND(OR(topic("linux"), topic("web")), language("Go"))');
+  assert.equal(L.stringify(tree),'AND(OR(topic(linux) topic(web)) language(Go))');
   assert.deepEqual(rows.filter(r=>L.matches(tree,r)),[rows[0],rows[2]]);
   const negative=L.leaf('topic','cli');negative.not=true;
-  assert.equal(L.stringify(L.smartAdd(tree,negative)),'AND(OR(topic("linux"), topic("web")), language("Go"), NOT(topic("cli")))');
+  assert.equal(L.stringify(L.smartAdd(tree,negative)),'AND(OR(topic(linux) topic(web)) language(Go) NOT(topic(cli)))');
 });
 test('strict expression round-trip, escaped characters and invalid input',()=>{
   const tree=L.group('or',[L.leaf('text','a,b) "quoted" \\ unicode Ω'),L.leaf('list','L_123')]);
   tree.children[0].disabled=true;tree.not=true;
   assert.equal(L.stringify(L.parse(L.stringify(tree))),L.stringify(tree));
-  for(const bad of ['AND(topic("linux"),)','topic("x") trailing','topic(unquoted)','NOT()','AND(OR(','foo("x")','list("A")'])assert.throws(()=>L.parse(bad,['topic','language','text']));
+  for(const bad of ['AND(topic("linux"),)','topic("x") trailing','NOT()','AND(OR(','foo("x")','list("A")'])assert.throws(()=>L.parse(bad,['topic','language','text']));
   assert.throws(()=>L.parse('AND('.repeat(30)+')'.repeat(30)));
   assert.throws(()=>L.parse('x'.repeat(8193)));
 });
@@ -61,22 +61,22 @@ test('compiled predicates agree with the original evaluator',()=>{
 });
 test('drop onto leaf creates AND or OR; shifted sibling indexes remain correct',()=>{
   const original=L.parse('AND(topic("linux"), topic("cli"), language("Go"))');
-  assert.equal(L.stringify(L.move(original,[0],[2])),'AND(topic("cli"), AND(language("Go"), topic("linux")))');
-  assert.equal(L.stringify(L.move(original,[2],[0],'or')),'AND(OR(topic("linux"), language("Go")), topic("cli"))');
-  assert.equal(L.stringify(original),'AND(topic("linux"), topic("cli"), language("Go"))');
+  assert.equal(L.stringify(L.move(original,[0],[2])),'AND(topic(cli) AND(language(Go) topic(linux)))');
+  assert.equal(L.stringify(L.move(original,[2],[0],'or')),'AND(OR(topic(linux) language(Go)) topic(cli))');
+  assert.equal(L.stringify(original),'AND(topic(linux) topic(cli) language(Go))');
 });
 test('move into group, reorder, reject cycles and preserve disabled flags',()=>{
   const original=L.parse('AND(OR(topic("linux"), topic("cli")), DISABLED(language("Go")), topic("web"))');
-  assert.equal(L.stringify(L.move(original,[1],[0])),'AND(OR(topic("linux"), topic("cli"), DISABLED(language("Go"))), topic("web"))');
-  assert.equal(L.stringify(L.move(original,[2],[0],'and','before')),'AND(topic("web"), OR(topic("linux"), topic("cli")), DISABLED(language("Go")))');
+  assert.equal(L.stringify(L.move(original,[1],[0])),'AND(OR(topic(linux) topic(cli) DISABLED(language(Go))) topic(web))');
+  assert.equal(L.stringify(L.move(original,[2],[0],'and','before')),'AND(topic(web) OR(topic(linux) topic(cli)) DISABLED(language(Go)))');
   assert.throws(()=>L.move(original,[0],[0,1]));
   assert.throws(()=>L.move(original,[],[0]));
-  assert.equal(L.stringify(L.move(L.parse('AND(OR(AND(topic("linux"))), topic("cli"))'),[0,0,0],[1])),'AND(AND(topic("cli"), topic("linux")))');
+  assert.equal(L.stringify(L.move(L.parse('AND(OR(AND(topic("linux"))), topic("cli"))'),[0,0,0],[1])),'AND(AND(topic(cli) topic(linux)))');
 });
 test('batched multi-selection and unchanged page identity',()=>{
   const terms=[L.leaf('language','Go'),L.leaf('language','Rust'),L.leaf('language','Go')];
-  assert.equal(L.stringify(L.addMany(L.group(),terms)),'AND(OR(language("Go"), language("Rust")))');
-  assert.equal(L.stringify(L.addMany(L.parse('AND(AND())'),terms,[0])),'AND(AND(language("Go"), language("Rust")))');
+  assert.equal(L.stringify(L.addMany(L.group(),terms)),'AND(OR(language(Go) language(Rust)))');
+  assert.equal(L.stringify(L.addMany(L.parse('AND(AND())'),terms,[0])),'AND(AND(language(Go) language(Rust)))');
   assert.equal(L.samePage(rows.slice(0,2),rows.slice(0,2)),true);
   assert.equal(L.samePage(rows.slice(0,2),rows.slice(1,3)),false);
 });
@@ -84,8 +84,8 @@ test('batched multi-selection and unchanged page identity',()=>{
 test('normalize nested associative groups but not flagged boundaries',()=>{
   const input=L.parse('AND(topic("linux"), AND(language("Go"), AND(topic("cli"))), NOT(AND(topic("web"), language("Rust"))), DISABLED(AND(topic("x"))))');
   const normalized=L.normalize(input);
-  assert.equal(L.stringify(normalized),'AND(topic("linux"), language("Go"), topic("cli"), NOT(AND(topic("web"), language("Rust"))), DISABLED(AND(topic("x"))))');
-  assert.equal(L.stringify(L.normalize(L.parse('OR(topic("linux"), OR(topic("web"), topic("cli")))'))),'OR(topic("linux"), topic("web"), topic("cli"))');
+  assert.equal(L.stringify(normalized),'AND(topic(linux) language(Go) topic(cli) NOT(AND(topic(web) language(Rust))) DISABLED(AND(topic(x))))');
+  assert.equal(L.stringify(L.normalize(L.parse('OR(topic("linux"), OR(topic("web"), topic("cli")))'))),'OR(topic(linux) topic(web) topic(cli))');
   for(const row of rows)assert.equal(L.evaluate(input,row),L.evaluate(normalized,row));
 });
 test('unified query presets, labels, and explicit scope removal',()=>{
@@ -101,17 +101,17 @@ test('unified query presets, labels, and explicit scope removal',()=>{
   assert.deepEqual(match(L.parse('label("unreleased")')),[archived]);
   assert.deepEqual(match(L.parse('label("release-unknown")')),[fork]);
   assert.deepEqual(match(L.parse('label("released")')),[shared]);
-  assert.equal(L.stringify(L.include(L.parse('OR(NOT(label("archived")), topic("linux"))'),'archived')),'OR(NOT(label("archived")), topic("linux"))');
+  assert.equal(L.stringify(L.include(L.parse('OR(NOT(label("archived")), topic("linux"))'),'archived')),'OR(NOT(label(archived)) topic(linux))');
   assert.equal(L.facets(both,new Set([shared])).label.get('starred').eligible,2);
 });
 test('inline expressions replace presets, legacy links retain their old scope',()=>{
   const modern=L.readQuery(new URLSearchParams({q:'=label("starred")'}),'repos');
-  assert.equal(L.stringify(modern.tree),'label("starred")');
+  assert.equal(L.stringify(modern.tree),'label(starred)');
   assert.equal(modern.expression,true);
   const old=L.readQuery(new URLSearchParams({topic:'linux',archived:'1',q:'terminal'}),'repos');
-  assert.equal(L.stringify(old.tree),'AND(label("owned"), NOT(label("fork")), topic("linux"), text("terminal"))');
+  assert.equal(L.stringify(old.tree),'AND(label(owned) NOT(label(fork)) topic(linux) text(terminal))');
   const stars=L.readQuery(new URLSearchParams({language:'Go'}),'stars');
-  assert.equal(L.stringify(stars.tree),'AND(label("starred"), language("Go"))');
+  assert.equal(L.stringify(stars.tree),'AND(label(starred) language(Go))');
   assert.equal(L.readQuery(new URLSearchParams({q:'terminal'}),'repos').text,'terminal');
 });
 
@@ -136,27 +136,47 @@ test('Flutter Jules drop menu choices distinguish leaf and composite targets',()
 });
 test('leaf drops move exactly one occurrence and collapse redundant parents',()=>{
   const original=L.parse('AND(language("Go"), topic("linux"))');
-  assert.equal(L.stringify(L.drop(original,[0],[1],'or')),'OR(topic("linux"), language("Go"))');
-  assert.equal(L.stringify(L.drop(original,[0],[1],'and')),'AND(topic("linux"), language("Go"))');
-  assert.equal(L.stringify(original),'AND(language("Go"), topic("linux"))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'or')),'OR(topic(linux) language(Go))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'and')),'AND(topic(linux) language(Go))');
+  assert.equal(L.stringify(original),'AND(language(Go) topic(linux))');
   const identical=L.parse('AND(topic("linux"), topic("linux"), language("Go"))');
-  assert.equal(L.stringify(L.drop(identical,[0],[2],'or')),'AND(topic("linux"), OR(language("Go"), topic("linux")))');
+  assert.equal(L.stringify(L.drop(identical,[0],[2],'or')),'AND(topic(linux) OR(language(Go) topic(linux)))');
 });
 test('group drops insert or create the opposing group above',()=>{
   const original=L.parse('AND(topic("cli"), OR(language("Go"), language("Rust")))');
-  assert.equal(L.stringify(L.drop(original,[0],[1],'add')),'OR(language("Go"), language("Rust"), topic("cli"))');
-  assert.equal(L.stringify(L.drop(original,[0],[1],'above')),'AND(OR(language("Go"), language("Rust")), topic("cli"))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'add')),'OR(language(Go) language(Rust) topic(cli))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'above')),'AND(OR(language(Go) language(Rust)) topic(cli))');
   const other=L.parse('OR(topic("cli"), AND(language("Go"), topic("linux")))');
-  assert.equal(L.stringify(L.drop(other,[0],[1],'above')),'OR(AND(language("Go"), topic("linux")), topic("cli"))');
+  assert.equal(L.stringify(L.drop(other,[0],[1],'above')),'OR(AND(language(Go) topic(linux)) topic(cli))');
 });
 test('ancestor targets, copies, flag preservation and invalid drops',()=>{
   const root=L.parse('AND(topic("linux"), language("Go"))');
-  assert.equal(L.stringify(L.drop(root,[0],[],'above')),'OR(language("Go"), topic("linux"))');
-  assert.equal(L.stringify(L.drop(root,[0],[],'add')),'AND(language("Go"), topic("linux"))');
-  assert.equal(L.stringify(L.drop(root,[0],[1],'or',true)),'AND(topic("linux"), OR(language("Go"), topic("linux")))');
+  assert.equal(L.stringify(L.drop(root,[0],[],'above')),'OR(language(Go) topic(linux))');
+  assert.equal(L.stringify(L.drop(root,[0],[],'add')),'AND(language(Go) topic(linux))');
+  assert.equal(L.stringify(L.drop(root,[0],[1],'or',true)),'AND(topic(linux) OR(language(Go) topic(linux)))');
   const flagged=L.parse('AND(DISABLED(topic("linux")), NOT(OR(language("Go"), language("Rust"))))');
-  assert.equal(L.stringify(L.drop(flagged,[0],[1],'above')),'AND(NOT(OR(language("Go"), language("Rust"))), DISABLED(topic("linux")))');
+  assert.equal(L.stringify(L.drop(flagged,[0],[1],'above')),'AND(NOT(OR(language(Go) language(Rust))) DISABLED(topic(linux)))');
   assert.throws(()=>L.drop(root,[0],[0],'or'));
   assert.throws(()=>L.drop(root,[0],[1],'above'));
   assert.throws(()=>L.drop(L.parse('AND(OR(topic("linux"), topic("cli")), language("Go"))'),[0],[0,1],'and',true));
+});
+
+test('compact whitespace syntax and legacy quoted syntax have the same canonical form',()=>{
+  assert.equal(L.stringify(L.parse('AND(topic("linux"), OR(language("Go"), language("Rust")))')),
+    'AND(topic(linux) OR(language(Go) language(Rust)))');
+  assert.equal(L.stringify(L.parse('text(code generation)')),'text(code generation)');
+  assert.deepEqual(result('AND(topic(linux) OR(language(Go) language(Rust)))'),[rows[0],rows[1]]);
+});
+test('text prefix and word prefix match case-insensitively, with field and word boundaries',()=>{
+  const row={...rows[0],search:'arran4/code-generator Go code generation',textFields:['code-generator','arran4/code-generator','Go code generation']};
+  for(const [expression,expected] of [
+    ['text_starts_with(CODE)',true], ['text_starts_with(generator)',false],
+    ['text_word_starts_with(GEN)',true], ['text_word_starts_with(ener)',false],
+    ['text_word_starts_with(code gen)',true], ['text_word_starts_with(code-generator)',true],
+    ['text_starts_with(Go code)',true], ['text(ener)',true]
+  ]) {
+    const node=L.parse(expression);
+    assert.equal(L.matches(node,row),expected,expression);
+    assert.equal(L.compile(node)(row),expected,expression);
+  }
 });
