@@ -4,7 +4,7 @@
   if(!root||!logic)return;
   const form=root.querySelector('[data-catalogue-filters]'), grid=root.querySelector('[data-catalogue-results]');
   if(!form||!grid)return;
-  const owned=root.dataset.catalogue==='repos', fields=form.elements, pageSize=48;
+  const owned=root.dataset.catalogue==='repos', fields=form.elements;
   const facetFields=['topic','language','list','label'], allowed=[...facetFields,'text'];
   const labels={topic:'Topic',language:'Language',list:'Stars list',label:'Status',text:'Text'};
   const cards=[...grid.querySelectorAll('[data-repo-card]')].map(el=>({
@@ -31,11 +31,12 @@
   const sorted=new Map();
   const get=s=>root.querySelector(s);
   const count=get('[data-catalogue-count]'),paging=get('[data-catalogue-paging]');
+  const toolbar=get('[data-catalogue-toolbar]'),sizeSelect=get('[data-page-size]');
   const panel=get('[data-logic-panel]'),treeView=get('[data-logic-tree]');
   const message=get('[data-logic-message]'),targetLabel=get('[data-add-target]'),expr=get('[data-expression]');
   const picker=get('[data-picker]'),settings=get('[data-settings]'),pickerField=get('[data-picker-field]'),pickerSearch=get('[data-picker-search]');
   const pickerValues=get('[data-facet-panels]'),pickerMore=get('[data-picker-more]'),pickerSelected=get('[data-picker-selected]'),pickerApply=get('[data-picker-apply]');
-  let tree=logic.defaultTree(view),predicate=null,target=null,page=1,invalidURL=false,plain='',expressionMode=false,contextPath=null;
+  let tree=logic.defaultTree(view),predicate=null,target=null,page=1,pageSize=logic.defaultPageSize,invalidURL=false,plain='',expressionMode=false,contextPath=null;
   const pickerContext=get('[data-picker-context]');
   let eligible=[],visible=[],mounted=cards.slice(),facetCounts=null,scopeKey=null,resultKey=null;
   const staged=new Map();
@@ -58,7 +59,8 @@
     const p=new URLSearchParams(location.search);
     fields.sort.value=p.get('sort')||defaults.sort;
     if(!fields.sort.value)fields.sort.value=defaults.sort;
-    page=Math.max(1,parseInt(p.get('page'),10)||1);target=null;moveSource=null;contextPath=null;invalidURL=false;
+    pageSize=logic.parsePageSize(p.get('size'));sizeSelect.value=pageSize;
+    page=logic.parsePage(p.get('page'));target=null;moveSource=null;contextPath=null;invalidURL=false;
     try{
       const q=logic.readQuery(p,view);tree=q.tree;plain=q.text;expressionMode=q.expression;
       if(expressionMode&&plain.trim()){tree=logic.normalize(logic.group('and',[tree,logic.leaf('text',plain.trim())]));plain='';}
@@ -78,6 +80,7 @@
       const query=expressionMode?'='+logic.stringify(tree):plain;
       if(query)u.searchParams.set('q',query);else u.searchParams.delete('q');
     }
+    if(pageSize===logic.defaultPageSize)u.searchParams.delete('size');else u.searchParams.set('size',pageSize);
     if(page>1)u.searchParams.set('page',String(page));else u.searchParams.delete('page');
     if(u.href!==location.href)history.replaceState(null,'',u);
   }
@@ -315,8 +318,9 @@
       visible=predicate?eligible.filter(predicate):eligible;
       resultKey=signature;facetCounts=null;
     }
-    const pages=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pages);
-    const start=(page-1)*pageSize,next=visible.slice(start,start+pageSize);
+    const window=logic.paginate(visible.length,pageSize,page);
+    page=window.page;
+    const {pages,start,end}=window,next=visible.slice(start,end);
     // Keep only one page attached. Existing static HTML remains usable
     // without JavaScript. No per-result DOM mutations on each search.
     if(!logic.samePage(mounted,next)){
@@ -324,7 +328,8 @@
       for(const card of next){if(card.el.hidden)card.el.hidden=false;fragment.append(card.el);}
       grid.replaceChildren(fragment);mounted=next;
     }
-    count.textContent=visible.length?'Showing '+(start+1)+'–'+Math.min(start+pageSize,visible.length)+' of '+visible.length+' matching repositories ('+eligible.length+' eligible)':'No repositories match ('+eligible.length+' eligible).';
+    count.textContent=visible.length?'Showing '+(start+1)+'–'+end+' of '+visible.length+' matching repositories ('+eligible.length+' eligible)':'No repositories match ('+eligible.length+' eligible).';
+    toolbar.hidden=false;
     paging.hidden=pages<=1;paging.querySelector('[data-page-number]').textContent='Page '+page+' of '+pages;
     paging.querySelector('[data-prev]').disabled=page===1;paging.querySelector('[data-next]').disabled=page===pages;
     if(treeDirty)renderTree();
@@ -334,6 +339,7 @@
   form.addEventListener('submit',e=>{e.preventDefault();flushSearch();});
   fields.q.addEventListener('input',()=>{cancelSearch();searchTimer=setTimeout(()=>{searchTimer=null;applySearch();},150);});
   fields.sort.addEventListener('change',()=>{flushSearch();page=1;render();});
+  sizeSelect.addEventListener('change',()=>{flushSearch();pageSize=logic.parsePageSize(sizeSelect.value);sizeSelect.value=pageSize;page=1;render();});
   form.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{flushSearch();commit(logic.include(tree,b.dataset.include));}));
   form.addEventListener('reset',e=>{
     e.preventDefault();for(const [field,value] of Object.entries(defaults)){if(typeof value==='boolean')fields[field].checked=value;else fields[field].value=value;}

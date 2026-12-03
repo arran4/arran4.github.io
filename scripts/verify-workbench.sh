@@ -175,3 +175,31 @@ assert repos and repos == stars, 'catalogue routes have different datasets'
 assert all(owned == 'true' or starred == 'true' for owned, starred, lists in repos.values())
 print('Verified unified public catalogue:', len(repos), 'unique repositories')
 PY
+
+# Page-size controls are available on both views, including All.
+python3 - <<'PY'
+from html.parser import HTMLParser
+class Sizes(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inside = False
+        self.options = []
+        self.selected = []
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == 'select' and 'data-page-size' in d:
+            self.inside = True
+        elif tag == 'option' and self.inside:
+            self.options.append(d['value'])
+            if 'selected' in d:
+                self.selected.append(d['value'])
+    def handle_endtag(self, tag):
+        if tag == 'select':
+            self.inside = False
+for kind in ('repos', 'stars'):
+    p = Sizes()
+    with open(f'public/{kind}/index.html') as f:
+        p.feed(f.read())
+    assert p.options == ['12', '24', '48', '96', '192', '500', 'all'], (kind, p.options)
+    assert p.selected == ['48'], (kind, p.selected)
+PY

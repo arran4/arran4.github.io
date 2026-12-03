@@ -59,3 +59,11 @@
 .wb-condition.is-target,.wb-condition-head.is-drop{border-color:var(--wb-accent);outline:1px solid var(--wb-accent)}
 .wb-picker-context{display:grid;gap:.4rem;padding-bottom:.55rem;border-bottom:1px solid var(--wb-line)}
 .wb-picker-context strong{font-size:.85rem}.wb-picker-context button{font-size:.75rem}
+
+/* Page size remains accessible even when every result is shown. */
+.wb-catalogue-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;margin:.65rem 0}
+.wb-catalogue-toolbar>.wb-local-meta{margin:0}
+.wb-page-size{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--wb-muted)}
+.wb-page-size[hidden]{display:none!important}
+.wb-page-size select{font:inherit;background:var(--wb-panel);color:var(--wb-text);border:1px solid var(--wb-line);border-radius:6px;padding:.35rem .5rem}
+.wb-page-size select:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}

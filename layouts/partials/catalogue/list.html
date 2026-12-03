@@ -69,7 +69,14 @@
       <p class="wb-logic-message" data-logic-message role="status" aria-live="polite"></p>
     </form>
     <noscript><p>Enable JavaScript to filter the full catalogue. <a href="https://github.com/arran4?tab={{ cond $owned "repositories" "stars" }}">Browse on GitHub ↗</a></p></noscript>
-    <p class="wb-local-meta" data-catalogue-count role="status" aria-live="polite">{{ len $posts }} entries in catalogue</p>
+    <div class="wb-catalogue-toolbar">
+      <p class="wb-local-meta" data-catalogue-count role="status" aria-live="polite">{{ len $posts }} entries in catalogue</p>
+      <label class="wb-page-size" data-catalogue-toolbar hidden>Per page
+        <select data-page-size aria-label="Repositories per page">
+          {{ range slice "12" "24" "48" "96" "192" "500" "all" }}<option value="{{ . }}"{{ if eq . "48" }} selected{{ end }}>{{ if eq . "all" }}All{{ else }}{{ . }}{{ end }}</option>{{ end }}
+        </select>
+      </label>
+    </div>
     <div class="wb-local-grid" data-catalogue-results>
       {{ range $posts }}
         {{ $key := lower .Params.full_name }}

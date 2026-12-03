@@ -276,5 +276,22 @@
     result.push(record.release?'released':record.releaseChecked?'unreleased':'release-unknown');
     return result;
   }
-  return { group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
+  const pageSizes=Object.freeze(['12','24','48','96','192','500','all']);
+  const defaultPageSize='48';
+  function parsePageSize(value) {
+    return pageSizes.includes(value)?value:defaultPageSize;
+  }
+  function parsePage(value) {
+    const n=Number(value);
+    return Number.isSafeInteger(n)&&n>0?n:1;
+  }
+  function paginate(total,size,requested) {
+    const selected=parsePageSize(size);
+    const limit=selected==='all'?Math.max(1,total):Number(selected);
+    const pages=Math.max(1,Math.ceil(total/limit));
+    const page=Math.min(parsePage(requested),pages);
+    const start=(page-1)*limit;
+    return {page,pages,start,end:Math.min(total,start+limit)};
+  }
+  return { pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
 });
