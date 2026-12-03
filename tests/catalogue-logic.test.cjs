@@ -128,3 +128,35 @@ test('page sizes, all results, and valid page ranges',()=>{
   assert.deepEqual(L.paginate(96,'48',2),{page:2,pages:2,start:48,end:96});
   for(const value of ['-2','1.2','2junk','Infinity','1e20',null])assert.equal(L.parsePage(value),1);
 });
+
+test('Flutter Jules drop menu choices distinguish leaf and composite targets',()=>{
+  assert.deepEqual(L.dropChoices(L.leaf('language','Go')).map(c=>c.action),['or','and']);
+  assert.deepEqual(L.dropChoices(L.group('and')),[{action:'add',label:'Add to group'},{action:'above',label:'Create OR above'}]);
+  assert.equal(L.dropChoices(L.group('or'))[1].label,'Create AND above');
+});
+test('leaf drops move exactly one occurrence and collapse redundant parents',()=>{
+  const original=L.parse('AND(language("Go"), topic("linux"))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'or')),'OR(topic("linux"), language("Go"))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'and')),'AND(topic("linux"), language("Go"))');
+  assert.equal(L.stringify(original),'AND(language("Go"), topic("linux"))');
+  const identical=L.parse('AND(topic("linux"), topic("linux"), language("Go"))');
+  assert.equal(L.stringify(L.drop(identical,[0],[2],'or')),'AND(topic("linux"), OR(language("Go"), topic("linux")))');
+});
+test('group drops insert or create the opposing group above',()=>{
+  const original=L.parse('AND(topic("cli"), OR(language("Go"), language("Rust")))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'add')),'OR(language("Go"), language("Rust"), topic("cli"))');
+  assert.equal(L.stringify(L.drop(original,[0],[1],'above')),'AND(OR(language("Go"), language("Rust")), topic("cli"))');
+  const other=L.parse('OR(topic("cli"), AND(language("Go"), topic("linux")))');
+  assert.equal(L.stringify(L.drop(other,[0],[1],'above')),'OR(AND(language("Go"), topic("linux")), topic("cli"))');
+});
+test('ancestor targets, copies, flag preservation and invalid drops',()=>{
+  const root=L.parse('AND(topic("linux"), language("Go"))');
+  assert.equal(L.stringify(L.drop(root,[0],[],'above')),'OR(language("Go"), topic("linux"))');
+  assert.equal(L.stringify(L.drop(root,[0],[],'add')),'AND(language("Go"), topic("linux"))');
+  assert.equal(L.stringify(L.drop(root,[0],[1],'or',true)),'AND(topic("linux"), OR(language("Go"), topic("linux")))');
+  const flagged=L.parse('AND(DISABLED(topic("linux")), NOT(OR(language("Go"), language("Rust"))))');
+  assert.equal(L.stringify(L.drop(flagged,[0],[1],'above')),'AND(NOT(OR(language("Go"), language("Rust"))), DISABLED(topic("linux")))');
+  assert.throws(()=>L.drop(root,[0],[0],'or'));
+  assert.throws(()=>L.drop(root,[0],[1],'above'));
+  assert.throws(()=>L.drop(L.parse('AND(OR(topic("linux"), topic("cli")), language("Go"))'),[0],[0,1],'and',true));
+});

@@ -276,6 +276,50 @@
     result.push(record.release?'released':record.releaseChecked?'unreleased':'release-unknown');
     return result;
   }
+  // Drop choices mirror Flutter Jules. Choose an operation before editing
+  // the tree; a cancelled menu has no effect on the original expression.
+  function dropChoices(target) {
+    return isGroup(target)
+      ? [{action:'add',label:'Add to group'},{action:'above',label:'Create '+(target.op==='and'?'OR':'AND')+' above'}]
+      : [{action:'or',label:'Group with OR'},{action:'and',label:'Group with AND'}];
+  }
+  function canDrop(source,destination) {
+    return source.length>0&&!source.every((index,i)=>destination[i]===index);
+  }
+  function simplifyDrop(node) {
+    if(!isGroup(node))return node;
+    node.children=node.children.map(simplifyDrop).filter(Boolean);
+    if(!node.children.length)return null;
+    if(node.children.length===1&&!node.not&&!node.disabled)return node.children[0];
+    node.children=node.children.flatMap(c=>isGroup(c)&&c.op===node.op&&!c.not&&!c.disabled?c.children:[c]);
+    return node;
+  }
+  function drop(root,source,destination,action,copySource=false) {
+    if(!canDrop(source,destination))throw new Error('Cannot drop into itself or its descendants.');
+    let out=copy(root);
+    const item=at(out,source),target=at(out,destination);
+    if(!item||!target||!dropChoices(target).some(c=>c.action===action))throw new Error('Invalid drop action.');
+    const inserted=copy(item);
+    // Insert first, then remove exactly the original object by identity.
+    // This also works when the destination is an ancestor of the source.
+    if(action==='add')target.children.push(inserted);
+    else {
+      const op=action==='above'?(target.op==='and'?'or':'and'):action;
+      const replacement=group(op,[target,inserted]);
+      if(!destination.length)out=replacement;
+      else {
+        const parent=at(out,destination.slice(0,-1));
+        parent.children[destination.at(-1)]=replacement;
+      }
+    }
+    function removeOriginal(n) {
+      if(n===item)return null;
+      if(isGroup(n))n.children=n.children.map(removeOriginal).filter(Boolean);
+      return n;
+    }
+    if(!copySource)out=removeOriginal(out);
+    return validate(simplifyDrop(out)||group());
+  }
   const pageSizes=Object.freeze(['12','24','48','96','192','500','all']);
   const defaultPageSize='48';
   function parsePageSize(value) {
@@ -293,5 +337,5 @@
     const start=(page-1)*limit;
     return {page,pages,start,end:Math.min(total,start+limit)};
   }
-  return { pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
+  return { pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, dropChoices, canDrop, drop, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
 });
