@@ -1,8 +1,22 @@
 {{ $ctx := .page }}
 {{ $kind := .kind }}
 {{ $owned := eq $kind "repos" }}
-{{ $posts := $ctx.RegularPagesRecursive }}
-{{ if $owned }}{{ $posts = sort $posts "Params.rank" "desc" }}{{ end }}
+{{/* One union of public repository identities; retain both source memberships.
+     Prefer the owned page for release metadata and the stable detail link. */}}
+{{ $ownedPages := (site.GetPage "/repos").RegularPagesRecursive }}
+{{ $starPages := (site.GetPage "/stars").RegularPagesRecursive }}
+{{ $ownedByName := newScratch }}
+{{ $starByName := newScratch }}
+{{ range $ownedPages }}{{ $ownedByName.Set (lower .Params.full_name) . }}{{ end }}
+{{ range $starPages }}{{ $starByName.Set (lower .Params.full_name) . }}{{ end }}
+{{ $posts := slice }}
+{{ if $owned }}
+  {{ range sort $ownedPages "Params.rank" "desc" }}{{ $posts = $posts | append . }}{{ end }}
+  {{ range $starPages }}{{ if not ($ownedByName.Get (lower .Params.full_name)) }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
+{{ else }}
+  {{ range $starPages }}{{ $posts = $posts | append ($ownedByName.Get (lower .Params.full_name) | default .) }}{{ end }}
+  {{ range $ownedPages }}{{ if not ($starByName.Get (lower .Params.full_name)) }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
+{{ end }}
 <main id="main-content" class="wb-wrap wb-local-main" data-catalogue="{{ $kind }}">
   <header class="wb-local-intro">
     <p class="wb-kicker">PUBLIC GITHUB / {{ upper $kind }}</p>
@@ -17,34 +31,33 @@
   {{ if $posts }}
     <form class="wb-catalogue-filters" data-catalogue-filters hidden>
       <div class="wb-searchbar">
-        <label class="wb-catalogue-search">Search repositories <input type="search" name="q" placeholder="Name, description or keyword…" autocomplete="off"></label>
+        <label class="wb-catalogue-search">Search repositories <input type="search" name="q" placeholder="Name, keyword or =expression…" autocomplete="off"></label>
         <details class="wb-filter-popover" data-picker>
           <summary>Add filter +</summary>
           <div class="wb-popover-panel">
-            <label>Filter by <select data-picker-field><option value="all">All fields</option><option value="topic">Topic</option><option value="language">Language</option>{{ if not $owned }}<option value="list">Stars list</option>{{ end }}<option value="text">Text condition</option></select></label>
+            <div data-picker-context hidden class="wb-picker-context"></div>
+            <label>Filter by <select data-picker-field><option value="all">All fields</option><option value="topic">Topic</option><option value="language">Language</option><option value="label">Repository status</option><option value="list">Stars list</option><option value="text">Text condition</option></select></label>
             <label>Find values <input type="search" data-picker-search autocomplete="off" placeholder="Search available values"></label>
             <p class="wb-picker-hint">Current matches / eligible repositories. Select several, then apply together.</p>
             <div data-facet-panels class="wb-picker-values"></div>
             <div class="wb-picker-actions"><button type="button" data-picker-more hidden>More</button><span data-picker-selected></span><button type="button" data-picker-apply>Apply</button></div>
-            {{ if not $owned }}
             <select name="list" hidden aria-label="Public Stars list metadata"><option value=""></option>{{ with site.Data.github }}{{ with .star_lists }}{{ if .available }}{{ range sort .lists "name" }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}{{ end }}{{ end }}{{ end }}</select>
             {{ with site.Data.github }}{{ with .star_lists }}{{ if not .available }}<p class="wb-picker-hint" data-list-unavailable>Lists not verified. <a href="https://github.com/arran4?tab=stars">Browse on GitHub ↗</a></p>{{ end }}{{ end }}{{ end }}
-            {{ end }}
           </div>
         </details>
         <details class="wb-filter-popover" data-settings>
           <summary>Options</summary>
           <div class="wb-popover-panel">
             <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option></select></label>
-            <label><input name="archived" type="checkbox" {{ if not $owned }}checked{{ end }}> Include archived</label>
-            <label><input name="forked" type="checkbox" {{ if not $owned }}checked{{ end }}> Include forks</label>
+            <button type="button" data-include="archived">Include archived</button>
+            <button type="button" data-include="fork">Include forks</button>
             <button type="reset">Reset all filters</button>
             <button type="button" data-copy-link>Copy filtered link</button>
             <details class="wb-logic-expression">
               <summary>Advanced expression</summary>
               <label>Expression <textarea data-expression rows="3" maxlength="8192" spellcheck="false" placeholder='AND(topic("linux"), OR(language("Go"), language("Rust")))'></textarea></label>
               <div class="wb-picker-actions"><button type="button" data-apply-expression>Apply</button><button type="button" data-copy-expression>Copy</button></div>
-              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text{{ if not $owned }}, list{{ end }}. Separate children by commas and quote values.</p>
+              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text, label, list. Separate children by commas and quote values.</p>
             </details>
           </div>
         </details>
@@ -59,7 +72,10 @@
     <p class="wb-local-meta" data-catalogue-count role="status" aria-live="polite">{{ len $posts }} entries in catalogue</p>
     <div class="wb-local-grid" data-catalogue-results>
       {{ range $posts }}
-        {{ partial "catalogue/card.html" (dict "page" . "kind" $kind) }}
+        {{ $key := lower .Params.full_name }}
+        {{ $own := $ownedByName.Get $key }}
+        {{ $star := $starByName.Get $key }}
+        {{ partial "catalogue/card.html" (dict "page" . "kind" $kind "owned" (not (not $own)) "starred" (not (not $star)) "starPage" $star) }}
       {{ end }}
     </div>
     <div class="wb-catalogue-paging" data-catalogue-paging hidden>

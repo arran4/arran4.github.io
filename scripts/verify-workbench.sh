@@ -129,9 +129,9 @@ for kind in repos stars; do
 done
 test ! -d public/repo-tags && test ! -d public/star-tags || { echo "Obsolete repository topic taxonomies were generated" >&2; exit 1; }
 
-# Public named lists have a separate selector; no list pages or browser API calls.
+# Both unified catalogues expose the same public named lists.
 grep -Eq '<select[^>]*name="?list"?([[:space:]>])' public/stars/index.html || { echo "Missing Stars list filter" >&2; exit 1; }
-if grep -Eq '<select[^>]*name="?list"?([[:space:]>])' public/repos/index.html; then echo "Stars list filter must not appear on owned repos" >&2; exit 1; fi
+grep -Eq '<select[^>]*name="?list"?([[:space:]>])' public/repos/index.html || { echo "Unified repository list filter missing" >&2; exit 1; }
 jq -e '(.available | type == "boolean") and (.lists | type == "array") and (if .available then true else (.lists | length == 0) end)' data/github/star_lists.json >/dev/null
 if test -s data/github/starred.json; then
   jq -e --slurpfile stars data/github/starred.json '($stars[0] | map(select(.private == false) | .node_id)) as $ids | all(.lists[]; all(.repository_ids[]; . as $id | $ids | index($id) != null))' data/github/star_lists.json >/dev/null
@@ -151,3 +151,27 @@ for kind in repos stars; do
   grep -Fq 'data-picker-apply' "public/$kind/index.html" || exit 1
   grep -Fq 'data-logic-panel' "public/$kind/index.html" || exit 1
 done
+
+# The same deduplicated public dataset is present on both catalogue routes.
+python3 - <<'PY'
+from html.parser import HTMLParser
+class Cards(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows = {}
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == 'article' and 'data-repo-card' in d:
+            key = d['data-full-name'].lower()
+            assert key not in self.rows, 'duplicate catalogue identity: ' + key
+            self.rows[key] = (d['data-owned'], d['data-starred'], d['data-star-lists'])
+def read(path):
+    p = Cards()
+    with open(path) as f:
+        p.feed(f.read())
+    return p.rows
+repos, stars = read('public/repos/index.html'), read('public/stars/index.html')
+assert repos and repos == stars, 'catalogue routes have different datasets'
+assert all(owned == 'true' or starred == 'true' for owned, starred, lists in repos.values())
+print('Verified unified public catalogue:', len(repos), 'unique repositories')
+PY

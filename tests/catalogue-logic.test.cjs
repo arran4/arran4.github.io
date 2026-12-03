@@ -80,3 +80,37 @@ test('batched multi-selection and unchanged page identity',()=>{
   assert.equal(L.samePage(rows.slice(0,2),rows.slice(0,2)),true);
   assert.equal(L.samePage(rows.slice(0,2),rows.slice(1,3)),false);
 });
+
+test('normalize nested associative groups but not flagged boundaries',()=>{
+  const input=L.parse('AND(topic("linux"), AND(language("Go"), AND(topic("cli"))), NOT(AND(topic("web"), language("Rust"))), DISABLED(AND(topic("x"))))');
+  const normalized=L.normalize(input);
+  assert.equal(L.stringify(normalized),'AND(topic("linux"), language("Go"), topic("cli"), NOT(AND(topic("web"), language("Rust"))), DISABLED(AND(topic("x"))))');
+  assert.equal(L.stringify(L.normalize(L.parse('OR(topic("linux"), OR(topic("web"), topic("cli")))'))),'OR(topic("linux"), topic("web"), topic("cli"))');
+  for(const row of rows)assert.equal(L.evaluate(input,row),L.evaluate(normalized,row));
+});
+test('unified query presets, labels, and explicit scope removal',()=>{
+  const shared={...rows[0],labels:L.repositoryLabels({owned:true,starred:true,release:1})};
+  const archived={...rows[1],labels:L.repositoryLabels({owned:true,archived:true,releaseChecked:true})};
+  const fork={...rows[2],labels:L.repositoryLabels({starred:true,forked:true})};
+  const both=[shared,archived,fork];
+  const match=tree=>both.filter(L.compile(tree)||(()=>true));
+  assert.deepEqual(match(L.defaultTree('repos')),[shared]);
+  assert.deepEqual(match(L.defaultTree('stars')),[shared]);
+  assert.deepEqual(match(L.include(L.defaultTree('repos'),'archived')),[shared,archived]);
+  assert.deepEqual(match(L.parse('OR(label("owned"), label("starred"))')),both);
+  assert.deepEqual(match(L.parse('label("unreleased")')),[archived]);
+  assert.deepEqual(match(L.parse('label("release-unknown")')),[fork]);
+  assert.deepEqual(match(L.parse('label("released")')),[shared]);
+  assert.equal(L.stringify(L.include(L.parse('OR(NOT(label("archived")), topic("linux"))'),'archived')),'OR(NOT(label("archived")), topic("linux"))');
+  assert.equal(L.facets(both,new Set([shared])).label.get('starred').eligible,2);
+});
+test('inline expressions replace presets, legacy links retain their old scope',()=>{
+  const modern=L.readQuery(new URLSearchParams({q:'=label("starred")'}),'repos');
+  assert.equal(L.stringify(modern.tree),'label("starred")');
+  assert.equal(modern.expression,true);
+  const old=L.readQuery(new URLSearchParams({topic:'linux',archived:'1',q:'terminal'}),'repos');
+  assert.equal(L.stringify(old.tree),'AND(label("owned"), NOT(label("fork")), topic("linux"), text("terminal"))');
+  const stars=L.readQuery(new URLSearchParams({language:'Go'}),'stars');
+  assert.equal(L.stringify(stars.tree),'AND(label("starred"), language("Go"))');
+  assert.equal(L.readQuery(new URLSearchParams({q:'terminal'}),'repos').text,'terminal');
+});
