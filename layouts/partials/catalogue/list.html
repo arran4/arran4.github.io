@@ -35,10 +35,10 @@
       <div class="wb-searchbar">
         <label class="wb-catalogue-search">Search repositories <input type="search" name="q" placeholder="Name, keyword or =expression…" autocomplete="off"></label>
         <details class="wb-filter-popover" data-picker>
-          <summary>Add filter +</summary>
+          <summary>Add +</summary>
           <div class="wb-popover-panel">
             <div data-picker-context hidden class="wb-picker-context"></div>
-            <label>Filter by <select data-picker-field><option value="all">All fields</option><option value="topic">Topic</option><option value="language">Language</option><option value="label">Repository status</option><option value="list">Stars list</option><option value="text">Contains text</option><option value="text_starts_with">Text starts with</option><option value="text_word_starts_with">Word starts with</option></select></label>
+            <label>Filter by <select data-picker-field><option value="all">All fields</option><option value="topic">Topic</option><option value="language">Language</option><option value="label">Repository status</option><option value="list">Stars list</option><option value="text">Contains text</option><option value="text_starts_with">Text starts with</option><option value="text_word_starts_with">Word starts with</option><option value="order">Ordering</option><option value="limit">Page limit</option><option value="page">Page number</option></select></label>
             <label>Find values <input type="search" data-picker-search autocomplete="off" placeholder="Search available values"></label>
             <p class="wb-picker-hint">Current matches / eligible repositories. Select several, then apply together.</p>
             <div data-facet-panels class="wb-picker-values"></div>
@@ -50,7 +50,7 @@
         <details class="wb-filter-popover" data-settings>
           <summary>Options</summary>
           <div class="wb-popover-panel">
-            <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option></select></label>
+            <label>Sort <select name="sort"><option value="popularity">Stars + forks, then release</option><option value="release">Latest release</option><option value="updated">Recently updated</option><option value="name">Name</option><option value="custom" disabled>Custom ordering</option></select></label>
             <button type="button" data-include="archived">Include archived</button>
             <button type="button" data-include="fork">Include forks</button>
             <button type="reset">Reset all filters</button>
@@ -59,11 +59,12 @@
               <summary>Advanced expression</summary>
               <label>Expression <textarea data-expression rows="3" maxlength="8192" spellcheck="false" placeholder='AND(topic(linux) OR(language(Go) language(Rust)))'></textarea></label>
               <div class="wb-picker-actions"><button type="button" data-apply-expression>Apply</button><button type="button" data-copy-expression>Copy</button></div>
-              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text, text_starts_with, text_word_starts_with, label, list. Separate conditions with spaces.</p>
+              <p class="wb-picker-hint">AND, OR, NOT, DISABLED; topic, language, text, text_starts_with, text_word_starts_with, label, list. Separate conditions with spaces. Add top-level order(stars+forks last-released-date), limit(48) or page(2).</p>
             </details>
           </div>
         </details>
       </div>
+      <div class="wb-picker-actions" data-query-modifiers hidden aria-label="Query options"></div>
       <section class="wb-logic-panel" aria-label="Active filter conditions" hidden data-logic-panel>
         <div data-logic-tree></div>
         <div class="wb-logic-footer"><span data-add-target></span><button type="button" data-clear-logic>Clear conditions</button></div>

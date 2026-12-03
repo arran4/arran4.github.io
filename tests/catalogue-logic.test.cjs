@@ -180,3 +180,25 @@ test('text prefix and word prefix match case-insensitively, with field and word 
     assert.equal(L.compile(node)(row),expected,expression);
   }
 });
+
+test('query modifiers are global, replace duplicates, and omit default page',()=>{
+  const q=L.parseQuery('page(1) AND(language(Go) topic(linux)) order(stars forks) limit(24) order(stars+forks last-released-date) limit(all) page(3)');
+  assert.equal(L.formatQuery(q.tree,q.order,q.limit,q.page),'AND(language(Go) topic(linux)) order(stars+forks last-released-date) limit(all) page(3)');
+  assert.equal(L.formatQuery(q.tree,q.order,'48',1),'AND(language(Go) topic(linux)) order(stars+forks last-released-date)');
+  assert.equal(L.orderText(L.parseQuery('order(stars + forks asc(last-released-date))').order),'stars+forks asc(last-released-date)');
+  assert.equal(L.parseQuery('text(code generation) limit(96)').limit,'96');
+  for(const invalid of ['AND(language(Go) limit(24))','OR(order(stars) language(Go))','order(unknown)','order(stars+)','order(stars+name)','limit(0)','page(0)','page(1.2)'])assert.throws(()=>L.parseQuery(invalid));
+});
+test('ordering uses lexicographic criteria, sums, directions and missing values last',()=>{
+  const a={name:'A',known:true,stars:10,forks:0,release:1},b={name:'B',known:true,stars:8,forks:6,release:2},c={name:'C',known:true,stars:8,forks:6,release:0};
+  const sort=expr=>[c,b,a].sort(L.sortComparator(L.parseQuery(expr).order,86400000*10)).map(x=>x.name);
+  assert.deepEqual(sort('order(stars forks)'),['A','B','C']);
+  assert.deepEqual(sort('order(stars+forks last-released-date)'),['B','C','A']);
+  assert.deepEqual(sort('order(days-since-last-release)'),['B','A','C']);
+  assert.deepEqual(sort('order(asc(last-released-date))'),['A','B','C']);
+});
+test('full query URLs preserve top-level page, ordering and limit',()=>{
+  const q=L.readQuery(new URLSearchParams({q:'=language(Go) order(stars+forks) limit(96) page(2)'}),'repos');
+  assert.equal(L.stringify(q.tree),'language(Go)');
+  assert.equal(q.limit,'96');assert.equal(q.page,2);assert.equal(L.orderText(q.order),'stars+forks');
+});
