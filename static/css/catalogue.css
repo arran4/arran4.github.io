@@ -67,3 +67,10 @@
 .wb-page-size[hidden]{display:none!important}
 .wb-page-size select{font:inherit;background:var(--wb-panel);color:var(--wb-text);border:1px solid var(--wb-line);border-radius:6px;padding:.35rem .5rem}
 .wb-page-size select:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}
+
+/* Flutter Jules-style drop action chooser, above neighbouring conditions. */
+.wb-condition.is-drop{outline:2px solid var(--wb-accent);outline-offset:2px}
+.wb-drop-menu{position:fixed;right:auto;z-index:100;max-height:calc(100vh - 24px);width:250px}
+.wb-drop-menu button{text-align:left;padding:.45rem .6rem;font-size:.82rem}
+.wb-drop-menu strong{font-size:.82rem}
+.wb-condition-head[draggable=true] .wb-condition-label{cursor:grab}

@@ -137,6 +137,31 @@
     try{return commit(logic.move(tree,source,dest,op,mode));}
     catch(error){notify(error.message,true);return false;}
   }
+  // The drop menu is separate from the filter picker. Keep a snapshot of
+  // the current tree and discard stale choices if a query edit intervenes.
+  function chooseDrop(source,dest,anchor,copySource=false) {
+    if(!logic.canDrop(source,dest))return;
+    closeMenu();
+    const snapshot=tree, targetNode=logic.at(snapshot,dest);
+    const box=el('div',undefined,'wb-drop-menu wb-popover-panel');
+    box.setAttribute('role','dialog');box.setAttribute('aria-label',copySource?'Copy condition':'Move condition');
+    box.append(el('strong',copySource?'Copy condition':'Move condition'));
+    for(const choice of logic.dropChoices(targetNode)){
+      box.append(button(choice.label,()=>{
+        if(tree!==snapshot){closeMenu();notify('Conditions changed; repeat the drop.',true);return;}
+        try{commit(logic.drop(tree,source,dest,choice.action,copySource));}
+        catch(error){closeMenu();notify(error.message,true);}
+      }));
+    }
+    box.append(button('Cancel',()=>closeMenu(true)));
+    // Anchor to the destination, but keep the compact popup inside the viewport.
+    anchor.append(box);menu=box;menuAnchor=anchor.querySelector('[data-node-options]')||anchor;
+    const rect=anchor.getBoundingClientRect(), width=Math.min(250,window.innerWidth-24);
+    box.style.width=width+'px';
+    box.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12))+'px';
+    box.style.top=Math.max(12,Math.min(rect.bottom+5,window.innerHeight-box.offsetHeight-12))+'px';
+    box.querySelector('button')?.focus();
+  }
   function closeMenu(restore=false){
     if(menu){const anchor=menuAnchor;menu.remove();menu=null;menuAnchor=null;if(restore&&anchor?.isConnected)anchor.focus();}
   }
@@ -261,7 +286,7 @@
     if(!hasTree){treeView.replaceChildren();treeDirty=false;return;}
     if(!treeDirty)return;
     closeMenu();
-    targetLabel.textContent=moveSource!==null?'Choose a destination':target!==null?'Adding to selected group':'Drag to group; Shift-drop for OR.';
+    targetLabel.textContent=moveSource!==null?'Choose a destination':target!==null?'Adding to selected group':'Drag to group; Ctrl-drag to copy.';
     if(moveSource!==null)targetLabel.append(' ',button('Cancel move',()=>{moveSource=null;treeDirty=true;renderTree();notify('');}));
     else if(target!==null)targetLabel.append(' ',button('Smart grouping',()=>{target=null;treeDirty=true;renderTree();}));
     function build(node,path,parentDisabled=false) {
@@ -271,11 +296,11 @@
       if(samePath(target,path))wrap.classList.add('is-target');
       const head=el('div',undefined,'wb-condition-head');head.dataset.conditionPath=pathKey(path);
       if(path.length){
-        const handle=el('span','⠿','wb-drag-handle');handle.draggable=true;handle.title='Drag to move or group';handle.setAttribute('aria-hidden','true');
-        handle.addEventListener('dragstart',e=>{
-          dragSource=path;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','catalogue-condition');wrap.classList.add('is-dragging');
+        const handle=el('span','⠿','wb-drag-handle');handle.draggable=true;if(!group)head.draggable=true;handle.title='Drag to move or group';handle.setAttribute('aria-hidden','true');
+        (group?handle:head).addEventListener('dragstart',e=>{e.stopPropagation();
+          closeMenu();dragSource=path;e.dataTransfer.effectAllowed='copyMove';e.dataTransfer.setData('text/plain','catalogue-condition');wrap.classList.add('is-dragging');
         });
-        handle.addEventListener('dragend',()=>{dragSource=null;treeView.querySelectorAll('.is-drop,.is-dragging').forEach(n=>n.classList.remove('is-drop','is-dragging'));});
+        (group?handle:head).addEventListener('dragend',()=>{dragSource=null;treeView.querySelectorAll('.is-drop,.is-dragging').forEach(n=>n.classList.remove('is-drop','is-dragging'));});
         head.append(handle);
       }
       if(group){
@@ -284,14 +309,28 @@
       }else head.append(el('span',(node.not?'NOT ':'')+label(node.field,node.value),'wb-condition-label'));
       const n=el('small',parentDisabled?'Inactive':nodeCount(node),'wb-condition-count');head.append(n);
       const actions=button('⋯',()=>showMenu(actions,node,path),'Condition options');actions.dataset.nodeOptions='';actions.setAttribute('aria-label','Options for '+(group?node.op.toUpperCase()+' group':label(node.field,node.value)));head.append(actions);
-      if(moveSource!==null&&!moveSource.every((i,j)=>path[j]===i)){
-        head.append(button(group?'Move here':'Group AND',()=>moveTo(moveSource,path)));
-        if(!group)head.append(button('Group OR',()=>moveTo(moveSource,path,'or')));
+      if(moveSource!==null&&logic.canDrop(moveSource,path)){
+        head.append(button('Choose drop action…',()=>chooseDrop(moveSource,path,head)));
         if(path.length)head.append(button('Before',()=>moveTo(moveSource,path,'and','before')));
       }
-      head.addEventListener('dragover',e=>{if(dragSource!==null&&!dragSource.every((i,j)=>path[j]===i)){e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='move';head.classList.add('is-drop');}});
-      head.addEventListener('dragleave',e=>{if(!head.contains(e.relatedTarget))head.classList.remove('is-drop');});
-      head.addEventListener('drop',e=>{if(dragSource!==null){e.preventDefault();e.stopPropagation();head.classList.remove('is-drop');moveTo(dragSource,path,e.shiftKey?'or':'and');dragSource=null;}});
+      // The complete chip/group is a drop target, not merely its header.
+      // Only the deepest hovered target handles the event.
+      const ownsEvent=e=>e.target.closest('.wb-condition')===wrap;
+      wrap.addEventListener('dragover',e=>{
+        if(dragSource===null||!ownsEvent(e))return;
+        e.stopPropagation();
+        if(!logic.canDrop(dragSource,path))return;
+        e.preventDefault();e.dataTransfer.dropEffect=e.ctrlKey?'copy':'move';
+        treeView.querySelectorAll('.is-drop').forEach(n=>{if(n!==wrap)n.classList.remove('is-drop');});
+        wrap.classList.add('is-drop');
+      });
+      wrap.addEventListener('dragleave',e=>{if(!wrap.contains(e.relatedTarget))wrap.classList.remove('is-drop');});
+      wrap.addEventListener('drop',e=>{
+        if(dragSource===null||!ownsEvent(e))return;
+        e.preventDefault();e.stopPropagation();wrap.classList.remove('is-drop');
+        const source=dragSource.slice();dragSource=null;
+        if(logic.canDrop(source,path))chooseDrop(source,path,head,e.ctrlKey);
+      });
       wrap.append(head);
       if(group){
         const children=el('div',undefined,'wb-condition-children');
