@@ -6,7 +6,7 @@
   else root.CatalogueLogic = api;
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
-  const fields = ['topic', 'language', 'list', 'text', 'label'];
+  const fields = ['topic', 'language', 'list', 'text', 'text_starts_with', 'text_word_starts_with', 'label'];
   const maxDepth = 8, maxNodes = 64, maxExpression = 8192;
   const group = (op = 'and', children = []) => ({ op, children });
   const leaf = (field, value) => ({ field, value });
@@ -30,6 +30,20 @@
     return node;
   }
 
+  // Text prefix searches are case-insensitive. Field prefixes include the
+  // repository name, full name and description, not the rendered card chrome.
+  function textStartsWith(card, value) {
+    const needle = value.toLocaleLowerCase();
+    return (card.textFields || [card.search]).some(field => field.toLocaleLowerCase().startsWith(needle));
+  }
+  function textWordStartsWith(card, value) {
+    const needle = value.toLocaleLowerCase();
+    const text = card.search.toLocaleLowerCase();
+    for (const match of text.matchAll(/[\p{L}\p{N}]+/gu))
+      if (text.startsWith(needle, match.index)) return true;
+    return false;
+  }
+
   // null means inactive, not false. Disabled clauses are ignored by BOTH
   // operators; an empty/inactive root does not constrain the catalogue.
   function evaluate(node, card) {
@@ -46,6 +60,8 @@
         case 'list': result = card.lists.includes(node.value); break;
         case 'label': result = (card.labels || []).includes(node.value); break;
         case 'text': result = card.search.includes(node.value.toLocaleLowerCase()); break;
+        case 'text_starts_with': result = textStartsWith(card,node.value); break;
+        case 'text_word_starts_with': result = textWordStartsWith(card,node.value); break;
         default: throw new Error('Unknown filter field.');
       }
     }
@@ -79,15 +95,15 @@
 
   function stringify(node) {
     let text = isGroup(node)
-      ? node.op.toUpperCase() + '(' + node.children.map(stringify).join(', ') + ')'
-      : node.field + '(' + JSON.stringify(node.value) + ')';
+      ? node.op.toUpperCase() + '(' + node.children.map(stringify).join(' ') + ')'
+      : node.field + '(' + (/[)\\\r\n]/.test(node.value) || node.value.startsWith('"') || node.value.trim() !== node.value ? JSON.stringify(node.value) : node.value) + ')';
     if (node.not) text = 'NOT(' + text + ')';
     if (node.disabled) text = 'DISABLED(' + text + ')';
     return text;
   }
 
-  // Strict function-style grammar inspired by Flutter Jules. JSON strings
-  // handle quotes, commas, backslashes and Unicode without eval.
+  // Whitespace separates clauses. Legacy commas and JSON-quoted values
+  // remain valid, including values containing a closing parenthesis.
   function parse(input, allowed = fields) {
     if (typeof input !== 'string' || input.length > maxExpression) throw new Error('Expression is too long.');
     if (!input.trim()) return group();
@@ -97,7 +113,11 @@
     function expect(ch) { ws(); if (input[pos] !== ch) fail('Expected ' + ch); pos++; }
     function string() {
       ws(); const start = pos;
-      if (input[pos++] !== '"') fail('Expected a double-quoted value');
+      if (input[pos] !== '"') {
+        while (pos < input.length && input[pos] !== ')') pos++;
+        return input.slice(start,pos).trim();
+      }
+      pos++;
       while (pos < input.length) {
         const ch = input[pos++];
         if (ch === '\\') { pos++; continue; }
@@ -110,7 +130,7 @@
     }
     function expression(depth) {
       if (++tokens > maxNodes * 3 || depth > maxDepth * 3) fail('Expression nesting limit exceeded');
-      ws(); const match = /^[a-zA-Z]+/.exec(input.slice(pos));
+      ws(); const match = /^[a-zA-Z_]+/.exec(input.slice(pos));
       if (!match) fail('Expected a filter or operator');
       const word = match[0].toLowerCase(); pos += match[0].length; expect('(');
       let n;
@@ -118,7 +138,10 @@
         const children = []; ws();
         if (input[pos] !== ')') {
           children.push(expression(depth + 1)); ws();
-          while (input[pos] === ',') { pos++; children.push(expression(depth + 1)); ws(); }
+          while (pos < input.length && input[pos] !== ')') {
+            if (input[pos] === ',') pos++;
+            children.push(expression(depth + 1)); ws();
+          }
         }
         n = group(word, children);
       } else if (word === 'not' || word === 'disabled') {
@@ -139,7 +162,7 @@
     if (params.has('filter')) return parse(params.get('filter'), allowed);
     // Old deep links (including repeated values) retain same-facet OR.
     let result = group();
-    for (const field of allowed.filter(f => f !== 'text'))
+    for (const field of allowed.filter(f => !f.startsWith('text')))
       for (const value of params.getAll(field).filter(Boolean)) result = smartAdd(result, leaf(field, value));
     return validate(result, allowed);
   }
@@ -174,6 +197,8 @@
         case 'list': predicate = card => card.lists.includes(value); break;
         case 'label': predicate = card => (card.labels || []).includes(value); break;
         case 'text': { const needle=value.toLocaleLowerCase(); predicate=card=>card.search.includes(needle); break; }
+        case 'text_starts_with': predicate=card=>textStartsWith(card,value); break;
+        case 'text_word_starts_with': predicate=card=>textWordStartsWith(card,value); break;
         default: throw new Error('Unknown filter field.');
       }
     }

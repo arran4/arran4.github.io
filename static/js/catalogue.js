@@ -5,10 +5,10 @@
   const form=root.querySelector('[data-catalogue-filters]'), grid=root.querySelector('[data-catalogue-results]');
   if(!form||!grid)return;
   const owned=root.dataset.catalogue==='repos', fields=form.elements;
-  const facetFields=['topic','language','list','label'], allowed=[...facetFields,'text'];
-  const labels={topic:'Topic',language:'Language',list:'Stars list',label:'Status',text:'Text'};
+  const facetFields=['topic','language','list','label'], allowed=[...facetFields,'text','text_starts_with','text_word_starts_with'];
+  const labels={topic:'Topic',language:'Language',list:'Stars list',label:'Status',text:'Text',text_starts_with:'Text starts with',text_word_starts_with:'Word starts with'};
   const cards=[...grid.querySelectorAll('[data-repo-card]')].map(el=>({
-    el,name:el.dataset.name,language:el.dataset.language,topics:JSON.parse(el.dataset.topics||'[]'),lists:JSON.parse(el.dataset.starLists||'[]'),
+    el,name:el.dataset.name,textFields:[el.dataset.name,el.dataset.fullName,el.dataset.description||''],language:el.dataset.language,topics:JSON.parse(el.dataset.topics||'[]'),lists:JSON.parse(el.dataset.starLists||'[]'),
     score:Number(el.dataset.stars)+Number(el.dataset.forks),known:el.dataset.countsKnown==='true',
     release:Date.parse(el.dataset.release)||0,updated:Date.parse(el.dataset.updated)||0,
     archived:el.dataset.archived==='true',forked:el.dataset.forked==='true',owned:el.dataset.owned==='true',starred:el.dataset.starred==='true',releaseChecked:el.dataset.releaseChecked==='true',search:(el.dataset.fullName+' '+el.textContent).toLocaleLowerCase()
@@ -197,7 +197,7 @@
     if(!facetCounts)facetCounts=logic.facets(eligible,new Set(visible));
     const field=pickerField.value, query=pickerSearch.value.trim().toLocaleLowerCase();
     const fragment=document.createDocumentFragment();
-    if(field==='text'){
+    if(field.startsWith('text')){
       const value=pickerSearch.value.trim();
       if(value){
         const add=button(staged.has(stageKey(field,value))?'Remove text: '+value:'Add text: '+value,()=>{stage(field,value);renderPicker();});
@@ -244,8 +244,8 @@
     }else ok=addTerms([...staged.values()]);
     if(ok){closePicker();picker.querySelector('summary').focus();}});
   pickerSearch.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){e.preventDefault();if(pickerField.value==='text'&&pickerSearch.value.trim()){
-      const value=pickerSearch.value.trim();if(!staged.has(stageKey('text',value)))stage('text',value);renderPicker();
+    if(e.key==='Enter'){e.preventDefault();if(pickerField.value.startsWith('text')&&pickerSearch.value.trim()){
+      const value=pickerSearch.value.trim();if(!staged.has(stageKey(pickerField.value,value)))stage(pickerField.value,value);renderPicker();
     }else pickerValues.querySelector('input')?.focus();}
   });
 
