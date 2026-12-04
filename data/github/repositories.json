@@ -620,13 +620,13 @@
     "name": "arran4.github.io",
     "full_name": "arran4/arran4.github.io",
     "description": "A nausiatingly personal github page.",
-    "updated_at": "2026-11-30T05:54:05Z",
+    "updated_at": "2026-12-03T00:52:21Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
-    "language": "Go",
+    "language": "JavaScript",
     "homepage": "https://arran4.github.io/",
     "has_pages": true,
     "html_url": "https://github.com/arran4/arran4.github.io",
@@ -1033,7 +1033,7 @@
     "name": "awesome-terminal-multiplexers",
     "full_name": "arran4/awesome-terminal-multiplexers",
     "description": "Simple awesome list of terminal multiplexers",
-    "updated_at": "2026-12-02T09:23:15Z",
+    "updated_at": "2026-12-03T00:59:58Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -1053,7 +1053,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 9,
+    "stargazers_count": 10,
     "forks_count": 3,
     "latest_release": {
       "tag": "2026-Nov",
@@ -3077,6 +3077,30 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWGEFRg",
+    "name": "fork-errortype",
+    "full_name": "arran4/fork-errortype",
+    "description": "errortype is a Go linter that detects inconsistent usage of custom error types as pointers vs. values.",
+    "updated_at": "2026-12-03T22:30:01Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "",
+    "homepage": "https://blog.fillmore-labs.com/posts/errors-1/",
+    "has_pages": false,
+    "html_url": "https://github.com/arran4/fork-errortype",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": true,
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "release_checked": true
+  },
+  {
     "node_id": "R_kgDOO86AlA",
     "name": "fork-flathub",
     "full_name": "arran4/fork-flathub",
@@ -4476,9 +4500,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.206",
-      "published": "2026-12-02T09:59:43Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.206"
+      "tag": "v0.0.207",
+      "published": "2026-12-03T14:21:30Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.207"
     },
     "release_checked": true
   },
@@ -5431,16 +5455,16 @@
     "node_id": "R_kgDORYLUZg",
     "name": "gocdm",
     "full_name": "arran4/gocdm",
-    "description": "Console Display Manager (go port)",
-    "updated_at": "2026-06-05T21:01:36Z",
+    "description": "Terminal-based Linux session selector and PAM-aware login manager for console, X11 and Wayland",
+    "updated_at": "2026-12-03T22:48:15Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
     "language": "Go",
-    "homepage": "http://evertiro.com",
-    "has_pages": false,
+    "homepage": "https://arran4.github.io/gocdm/",
+    "has_pages": true,
     "html_url": "https://github.com/arran4/gocdm",
     "topics": [
       "display-manager",
@@ -5613,7 +5637,7 @@
     "name": "golang-ical",
     "full_name": "arran4/golang-ical",
     "description": "A  ICS / ICal parser and serialiser for Golang.",
-    "updated_at": "2026-11-30T11:39:36Z",
+    "updated_at": "2026-12-03T04:05:27Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -5634,7 +5658,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 429,
-    "forks_count": 97,
+    "forks_count": 98,
     "latest_release": {
       "tag": "v0.3.8",
       "published": "2026-10-18T23:00:15Z",
