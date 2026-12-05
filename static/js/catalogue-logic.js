@@ -104,9 +104,9 @@
 
   // Whitespace separates clauses. Legacy commas and JSON-quoted values
   // remain valid, including values containing a closing parenthesis.
-  function parse(input, allowed = fields) {
+  function parse(input, allowed = fields, queryMode = false) {
     if (typeof input !== 'string' || input.length > maxExpression) throw new Error('Expression is too long.');
-    if (!input.trim()) return group();
+    if (!input.trim()) return queryMode ? {tree:null,order:null,limit:null,page:null} : group();
     let pos = 0, tokens = 0;
     function ws() { while (/\s/.test(input[pos] || '') && pos < input.length) pos++; }
     function fail(message) { throw new Error(message + ' at character ' + (pos + 1) + '.'); }
@@ -153,9 +153,62 @@
       } else fail('Unknown filter ' + word);
       expect(')'); return n;
     }
-    const n = expression(1); ws();
-    if (pos !== input.length) fail('Unexpected trailing input');
-    return validate(n, allowed);
+    if (!queryMode) {
+      const n = expression(1); ws();
+      if (pos !== input.length) fail('Unexpected trailing input');
+      return validate(n, allowed);
+    }
+    const conditions=[], result={tree:null,order:null,limit:null,page:null};
+    function orderField() {
+      ws(); const m=/^[a-z][a-z0-9-]*/i.exec(input.slice(pos));
+      if(!m)fail('Expected an ordering field');
+      pos+=m[0].length;
+      const field=m[0].toLowerCase();
+      if(!orderFields.includes(field))fail('Unknown ordering field '+field);
+      return field;
+    }
+    function criterion() {
+      ws(); const direction=/^(asc|desc)\s*\(/i.exec(input.slice(pos));
+      if(direction)pos+=direction[0].length;
+      const terms=[orderField()]; ws();
+      while(input[pos]==='+'){pos++;terms.push(orderField());ws();}
+      if(terms.length>1&&terms.some(t=>!['stars','forks'].includes(t)))fail('Only count fields can be added');
+      if(direction)expect(')');
+      return {terms,direction:direction?direction[1].toLowerCase():defaultDirection(terms[0])};
+    }
+    ws();
+    while(pos<input.length){
+      if(++tokens>maxNodes*3)fail('Too many query clauses');
+      const modifier=/^(order|limit|page)\s*\(/i.exec(input.slice(pos));
+      if(!modifier)conditions.push(expression(1));
+      else {
+        const key=modifier[1].toLowerCase();pos+=modifier[0].length;
+        if(key==='order'){
+          const criteria=[];ws();
+          while(input[pos]!==')'){
+            if(criteria.length>=16)fail('Too many ordering fields');
+            criteria.push(criterion());ws();
+            if(input[pos]===','){pos++;ws();if(input[pos]===')')fail('Expected an ordering field');}
+          }
+          result.order=criteria;
+        }else{
+          const raw=string();
+          if(key==='limit'){
+            if(!pageSizes.includes(raw))fail('Invalid page limit');
+            result.limit=raw;
+          }else{
+            if(!/^[1-9][0-9]*$/.test(raw)||!Number.isSafeInteger(Number(raw)))fail('Invalid page number');
+            result.page=Number(raw);
+          }
+        }
+        expect(')');
+      }
+      ws();
+      if(input[pos]===','){pos++;ws();if(pos===input.length)fail('Expected a query clause');}
+    }
+    result.tree=conditions.length===1?normalize(conditions[0]):conditions.length?normalize(group('and',conditions)):null;
+    if(result.tree)validate(result.tree,allowed);
+    return result;
   }
 
   function fromURL(params, allowed = fields) {
@@ -280,7 +333,10 @@
   }
   function readQuery(params,view) {
     const raw=params.get('q')||'';
-    if(raw.startsWith('='))return {tree:normalize(parse(raw.slice(1))),text:'',expression:true};
+    if(raw.startsWith('=')){
+      const query=parseQuery(raw.slice(1));
+      return {...query,tree:query.tree||defaultTree(view),text:'',expression:true};
+    }
     // Previous URLs used route scope, archive/fork flags and separate filter.
     const old=params.has('filter')||params.has('topic')||params.has('language')||params.has('list')||params.has('archived')||params.has('forked');
     const defaultInclude=view==='stars'&&old;
@@ -345,6 +401,48 @@
     if(!copySource)out=removeOriginal(out);
     return validate(simplifyDrop(out)||group());
   }
+  const orderFields=Object.freeze(['stars','forks','last-released-date','days-since-last-release','last-updated-date','days-since-last-update','name','language']);
+  const defaultDirection=field=>['name','language','days-since-last-release','days-since-last-update'].includes(field)?'asc':'desc';
+  function parseQuery(input,allowed=fields){return parse(input,allowed,true);}
+  function orderText(criteria){
+    return criteria.map(({terms,direction})=>direction===defaultDirection(terms[0])?terms.join('+'):direction+'('+terms.join('+')+')').join(' ');
+  }
+  function orderPreset(name){
+    const value={popularity:'stars+forks last-released-date',release:'last-released-date stars+forks',updated:'last-updated-date',name:'name'}[name]||'stars+forks last-released-date';
+    return parseQuery('order('+value+')').order;
+  }
+  function formatQuery(tree,order,limit,page){
+    return [tree?stringify(tree):'',order?.length?'order('+orderText(order)+')':'',limit&&limit!==defaultPageSize?'limit('+limit+')':'',page>1?'page('+page+')':''].filter(Boolean).join(' ');
+  }
+  function sortComparator(criteria,now=Date.now()){
+    function value(card,field){
+      switch(field){
+        case 'stars': return card.known&&Number.isFinite(card.stars)?card.stars:null;
+        case 'forks': return card.known&&Number.isFinite(card.forks)?card.forks:null;
+        case 'last-released-date': return card.release||null;
+        case 'days-since-last-release': return card.release?(now-card.release)/86400000:null;
+        case 'last-updated-date': return card.updated||null;
+        case 'days-since-last-update': return card.updated?(now-card.updated)/86400000:null;
+        case 'name': return card.name||null;
+        case 'language': return card.language||null;
+        default: return null;
+      }
+    }
+    function computed(card,terms){
+      const values=terms.map(term=>value(card,term));
+      if(values.some(v=>v===null))return null;
+      return values.length===1?values[0]:values.reduce((a,b)=>a+b,0);
+    }
+    return (a,b)=>{
+      for(const criterion of criteria){
+        const x=computed(a,criterion.terms), y=computed(b,criterion.terms);
+        if(x===null||y===null){if(x!==y)return x===null?1:-1;continue;}
+        const cmp=typeof x==='string'?x.localeCompare(y):x-y;
+        if(cmp)return criterion.direction==='desc'?-cmp:cmp;
+      }
+      return (a.fullName||a.name||'').localeCompare(b.fullName||b.name||'');
+    };
+  }
   const pageSizes=Object.freeze(['12','24','48','96','192','500','all']);
   const defaultPageSize='48';
   function parsePageSize(value) {
@@ -362,5 +460,5 @@
     const start=(page-1)*limit;
     return {page,pages,start,end:Math.min(total,start+limit)};
   }
-  return { pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, dropChoices, canDrop, drop, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
+  return { orderFields, parseQuery, orderText, orderPreset, formatQuery, sortComparator, pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, dropChoices, canDrop, drop, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
 });
