@@ -1125,13 +1125,13 @@
     "name": "blog",
     "full_name": "arran4/blog",
     "description": "Github pages blog",
-    "updated_at": "2026-11-10T03:06:11Z",
+    "updated_at": "2026-12-07T02:02:47Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
-    "language": "HTML",
+    "language": "D2",
     "homepage": "https://arran4.github.io/blog/",
     "has_pages": true,
     "html_url": "https://github.com/arran4/blog",
@@ -4500,9 +4500,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.209",
-      "published": "2026-12-05T19:52:42Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.209"
+      "tag": "v0.0.210",
+      "published": "2026-12-06T19:52:19Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.210"
     },
     "release_checked": true
   },
@@ -5481,9 +5481,9 @@
     "stargazers_count": 3,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.26",
-      "published": "2026-05-21T06:59:40Z",
-      "url": "https://github.com/arran4/gocdm/releases/tag/v0.0.26"
+      "tag": "v0.0.28",
+      "published": "2026-12-07T00:28:24Z",
+      "url": "https://github.com/arran4/gocdm/releases/tag/v0.0.28"
     },
     "release_checked": true
   },
@@ -5658,7 +5658,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 430,
-    "forks_count": 99,
+    "forks_count": 100,
     "latest_release": {
       "tag": "v0.3.8",
       "published": "2026-10-18T23:00:15Z",
@@ -8783,9 +8783,9 @@
     "stargazers_count": 2,
     "forks_count": 2,
     "latest_release": {
-      "tag": "v1.3.9",
-      "published": "2026-09-03T22:57:44Z",
-      "url": "https://github.com/arran4/tsobjectutils/releases/tag/v1.3.9"
+      "tag": "v1.3.15",
+      "published": "2026-12-07T01:07:42Z",
+      "url": "https://github.com/arran4/tsobjectutils/releases/tag/v1.3.15"
     },
     "release_checked": true
   },
