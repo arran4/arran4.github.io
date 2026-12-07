@@ -254,3 +254,8 @@ for path in ('public/index.html', 'public/repos/index.html', 'public/stars/index
     if path == 'public/index.html':
         assert 'Read the code. Follow the trail.' not in html
 PY
+
+# Case studies use the same local page layout and shared navigation.
+test -s public/case-studies/index.html
+grep -Fq "/case-studies/" public/index.html
+grep -Fq "Engineering case studies" public/case-studies/index.html
