@@ -5,6 +5,7 @@
     <nav class="wb-links" aria-label="Main navigation">
       <a href="{{ "/" | relURL }}#releases">Releases</a>
       <a href="{{ "/" | relURL }}#articles">Articles</a>
+      <a href="{{ "case-studies/" | relURL }}"{{ if eq .Section "case-studies" }} aria-current="location"{{ end }}>Case studies</a>
       <a href="{{ "/" | relURL }}#resources">Resources</a>
       <a href="{{ "/" | relURL }}#directory">Projects</a>
       <a href="{{ "repos/" | relURL }}"{{ if or (eq .Section "repos") (eq .Section "stars") }} aria-current="location"{{ end }}>Repositories</a>
