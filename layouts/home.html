@@ -13,9 +13,9 @@
     <aside class="wb-console wb-v2-console" aria-label="Explore the site">
       <div class="wb-console-top"><span aria-hidden="true">● ● ●</span><span>~/arran4</span></div>
       <p class="wb-console-title">find your way<span class="wb-cursor" aria-hidden="true">_</span></p>
-      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28%22owned%22%29%2C%20NOT%28label%28%22archived%22%29%29%2C%20NOT%28label%28%22fork%22%29%29%29"><span>01</span><span>My repositories</span><span>↗</span></a>
-      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28%22starred%22%29%2C%20NOT%28label%28%22archived%22%29%29%29"><span>02</span><span>Starred repositories</span><span>↗</span></a>
-      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?language=Go"><span>03</span><span>My Go projects</span><span>↗</span></a>
+      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28owned%29%20NOT%28label%28archived%29%29%20NOT%28label%28fork%29%29%29"><span>01</span><span>My repositories</span><span>↗</span></a>
+      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28starred%29%20NOT%28label%28archived%29%29%29"><span>02</span><span>Starred repositories</span><span>↗</span></a>
+      <a class="wb-v2-console-link" href="{{ "repos/" | relURL }}?q=%3DAND%28label%28owned%29%20NOT%28label%28archived%29%29%20NOT%28label%28fork%29%29%20language%28Go%29%29"><span>03</span><span>My Go projects</span><span>↗</span></a>
       <a class="wb-v2-console-link" href="https://arran4.github.io/gentoo-packages/"><span>04</span><span>Gentoo packages</span><span>↗</span></a>
       <p class="wb-console-foot">Find software, libraries and useful resources.</p>
     </aside>
@@ -136,10 +136,5 @@
     </section>
   {{ end }}
 
-  <section class="wb-cta wb-wrap wb-v2-cta" id="about" aria-labelledby="about-title">
-    <div><p class="wb-kicker">SOURCE & CONTEXT</p><h2 id="about-title">Read the code. Follow the trail.</h2>
-      <p>Explore my public repositories and the open-source projects I follow.</p></div>
-    <div class="wb-actions"><a class="wb-button wb-button-primary" href="{{ "repos/" | relURL }}">Repositories ↗</a><a class="wb-button wb-button-ghost" href="https://github.com/arran4">GitHub ↗</a></div>
-  </section>
 </main>
 {{ end }}

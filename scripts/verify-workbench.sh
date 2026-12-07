@@ -209,3 +209,48 @@ if grep -Fq "Arran's Technical Blog" public/index.html || grep -Fq '/blog/post/'
   echo "External blog articles leaked into the homepage" >&2; exit 1
 fi
 grep -Fq 'Browse Gentoo packages' public/index.html
+
+# Named catalogue shortcuts must express their scope, even when it currently
+# matches the default. The homepage no longer needs a duplicate CTA panel.
+python3 - <<'PY'
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, parse_qs
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.href = None
+        self.label = []
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.href = dict(attrs).get('href')
+            self.label = []
+    def handle_data(self, data):
+        if self.href is not None:
+            self.label.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.href is not None:
+            self.links.append((''.join(self.label), self.href))
+            self.href = None
+
+expected = {
+    'My repositories': '=AND(label(owned) NOT(label(archived)) NOT(label(fork)))',
+    'Starred repositories': '=AND(label(starred) NOT(label(archived)))',
+    'My Go projects': '=AND(label(owned) NOT(label(archived)) NOT(label(fork)) language(Go))',
+    'All active repositories': '=AND(NOT(label(archived)) NOT(label(fork)))',
+}
+for path in ('public/index.html', 'public/repos/index.html', 'public/stars/index.html'):
+    with open(path) as file:
+        html = file.read()
+    parser = Links()
+    parser.feed(html)
+    for name, query in expected.items():
+        if path == 'public/index.html' and name == 'All active repositories':
+            continue
+        links = [href for label, href in parser.links if name in label]
+        assert links, (path, name, 'missing shortcut')
+        assert any(urlsplit(href).path == '/repos/' and parse_qs(urlsplit(href).query).get('q') == [query] for href in links), (path, name, links)
+    if path == 'public/index.html':
+        assert 'Read the code. Follow the trail.' not in html
+PY
