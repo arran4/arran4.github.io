@@ -23,10 +23,10 @@
     <h1>{{ $ctx.Title }}</h1>
     <p>{{ if $owned }}Explore my open-source repositories and starred projects. Search by name, language or topic.{{ else }}Explore open-source projects I have starred.{{ end }}</p>
     <nav class="wb-local-catalogue-nav" aria-label="Catalogue">
-      <a href="{{ "repos/" | relURL }}">My repositories</a>
-      <a href="{{ "repos/" | relURL }}?q=%3DAND%28label%28%22starred%22%29%2C%20NOT%28label%28%22archived%22%29%29%29">Starred repositories</a>
-      <a href="{{ "repos/" | relURL }}?q=%3DAND%28NOT%28label%28%22archived%22%29%29%2C%20NOT%28label%28%22fork%22%29%29%29">All active repositories</a>
-      <a href="{{ "repos/" | relURL }}?language=Go">My Go projects</a>
+      <a href="{{ "repos/" | relURL }}?q=%3DAND%28label%28owned%29%20NOT%28label%28archived%29%29%20NOT%28label%28fork%29%29%29">My repositories</a>
+      <a href="{{ "repos/" | relURL }}?q=%3DAND%28label%28starred%29%20NOT%28label%28archived%29%29%29">Starred repositories</a>
+      <a href="{{ "repos/" | relURL }}?q=%3DAND%28NOT%28label%28archived%29%29%20NOT%28label%28fork%29%29%29">All active repositories</a>
+      <a href="{{ "repos/" | relURL }}?q=%3DAND%28label%28owned%29%20NOT%28label%28archived%29%29%20NOT%28label%28fork%29%29%20language%28Go%29%29">My Go projects</a>
       {{ if not $owned }}<a href="https://github.com/arran4?tab=stars">GitHub Stars lists ↗</a>{{ end }}
     </nav>
   </header>
