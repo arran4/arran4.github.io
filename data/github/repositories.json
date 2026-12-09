@@ -909,7 +909,7 @@
     "name": "awesome-pocketchip",
     "full_name": "arran4/awesome-pocketchip",
     "description": "Curated resources, firmware links, repair guides, and community projects for PocketC.H.I.P. and C.H.I.P.",
-    "updated_at": "2026-11-11T03:23:53Z",
+    "updated_at": "2026-12-08T17:54:41Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -934,7 +934,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 2,
+    "stargazers_count": 3,
     "forks_count": 0,
     "latest_release": {
       "tag": "v2026.11",
@@ -4500,9 +4500,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.211",
-      "published": "2026-12-08T01:10:29Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.211"
+      "tag": "v0.0.212",
+      "published": "2026-12-08T23:01:45Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.212"
     },
     "release_checked": true
   },
@@ -5118,9 +5118,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.7",
-      "published": "2026-07-28T08:57:58Z",
-      "url": "https://github.com/arran4/go-pattern/releases/tag/v0.0.7"
+      "tag": "v0.0.8",
+      "published": "2026-12-09T01:11:24Z",
+      "url": "https://github.com/arran4/go-pattern/releases/tag/v0.0.8"
     },
     "release_checked": true
   },
@@ -5481,9 +5481,9 @@
     "stargazers_count": 3,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.28",
-      "published": "2026-12-07T00:28:24Z",
-      "url": "https://github.com/arran4/gocdm/releases/tag/v0.0.28"
+      "tag": "v0.0.29",
+      "published": "2026-12-09T04:59:04Z",
+      "url": "https://github.com/arran4/gocdm/releases/tag/v0.0.29"
     },
     "release_checked": true
   },
@@ -5568,15 +5568,15 @@
     "name": "golang-frame",
     "full_name": "arran4/golang-frame",
     "description": "A simple golang image frame drawing library (Draws a frame around something.)",
-    "updated_at": "2026-10-19T05:00:54Z",
+    "updated_at": "2026-12-09T01:01:49Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
     "language": "Go",
-    "homepage": "https://pkg.go.dev/github.com/arran4/golang-frame",
-    "has_pages": false,
+    "homepage": "https://arran4.github.io/golang-frame/",
+    "has_pages": true,
     "html_url": "https://github.com/arran4/golang-frame",
     "topics": [
       "golang",
@@ -5739,15 +5739,15 @@
     "name": "golang-wordwrap",
     "full_name": "arran4/golang-wordwrap",
     "description": "Wordwrap library for golang images.",
-    "updated_at": "2026-10-19T06:53:24Z",
+    "updated_at": "2026-12-09T00:58:04Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
     "language": "Go",
-    "homepage": "https://pkg.go.dev/github.com/arran4/golang-wordwrap",
-    "has_pages": false,
+    "homepage": "https://arran4.github.io/golang-wordwrap/",
+    "has_pages": true,
     "html_url": "https://github.com/arran4/golang-wordwrap",
     "topics": [
       "golang",
@@ -5761,9 +5761,9 @@
     "stargazers_count": 3,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.10",
-      "published": "2026-09-04T00:11:03Z",
-      "url": "https://github.com/arran4/golang-wordwrap/releases/tag/v0.0.10"
+      "tag": "v0.1.0",
+      "published": "2026-12-09T05:32:40Z",
+      "url": "https://github.com/arran4/golang-wordwrap/releases/tag/v0.1.0"
     },
     "release_checked": true
   },
