@@ -1,6 +1,14 @@
 {
-  "checked_at": "2026-12-08",
+  "checked_at": "2026-12-10",
   "items": [
+    {
+      "repo": "arran4/klookup",
+      "name": "KLookup",
+      "tag": "v0.1.4",
+      "published": "2026-12-10T02:03:37Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.4"
+    },
     {
       "repo": "arran4/go-subcommand",
       "name": "go-subcommand",
@@ -8,14 +16,6 @@
       "published": "2026-12-08T08:05:25Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.36"
-    },
-    {
-      "repo": "arran4/klookup",
-      "name": "KLookup",
-      "tag": "v0.1.3",
-      "published": "2026-12-08T07:40:27Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.3"
     },
     {
       "repo": "arran4/flutter_google_datastore",

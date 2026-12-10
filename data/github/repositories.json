@@ -1033,7 +1033,7 @@
     "name": "awesome-terminal-multiplexers",
     "full_name": "arran4/awesome-terminal-multiplexers",
     "description": "Simple awesome list of terminal multiplexers",
-    "updated_at": "2026-12-03T00:59:58Z",
+    "updated_at": "2026-12-10T13:10:36Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -1053,7 +1053,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 10,
+    "stargazers_count": 11,
     "forks_count": 3,
     "latest_release": {
       "tag": "2026-Nov",
@@ -4500,9 +4500,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.212",
-      "published": "2026-12-08T23:01:45Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.212"
+      "tag": "v0.0.213",
+      "published": "2026-12-10T02:10:06Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.213"
     },
     "release_checked": true
   },
@@ -5590,9 +5590,9 @@
     "stargazers_count": 1,
     "forks_count": 1,
     "latest_release": {
-      "tag": "v0.0.7",
-      "published": "2026-07-27T07:49:55Z",
-      "url": "https://github.com/arran4/golang-frame/releases/tag/v0.0.7"
+      "tag": "v0.0.8",
+      "published": "2026-12-09T22:53:20Z",
+      "url": "https://github.com/arran4/golang-frame/releases/tag/v0.0.8"
     },
     "release_checked": true
   },
@@ -5658,7 +5658,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 430,
-    "forks_count": 99,
+    "forks_count": 98,
     "latest_release": {
       "tag": "v0.3.8",
       "published": "2026-10-18T23:00:15Z",
@@ -6767,9 +6767,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.3",
-      "published": "2026-12-08T07:40:27Z",
-      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.3"
+      "tag": "v0.1.4",
+      "published": "2026-12-10T02:03:37Z",
+      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.4"
     },
     "release_checked": true
   },
@@ -8755,15 +8755,15 @@
     "name": "tsobjectutils",
     "full_name": "arran4/tsobjectutils",
     "description": "Some typescript objects I use in a couple repos",
-    "updated_at": "2026-10-18T08:46:40Z",
+    "updated_at": "2026-12-09T22:26:45Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
     "language": "TypeScript",
-    "homepage": "https://www.npmjs.com/package/@arran4/tsobjectutils",
-    "has_pages": false,
+    "homepage": "https://arran4.github.io/tsobjectutils/",
+    "has_pages": true,
     "html_url": "https://github.com/arran4/tsobjectutils",
     "topics": [
       "json-deserialization",
@@ -8783,9 +8783,9 @@
     "stargazers_count": 2,
     "forks_count": 2,
     "latest_release": {
-      "tag": "v1.3.15",
-      "published": "2026-12-07T01:07:42Z",
-      "url": "https://github.com/arran4/tsobjectutils/releases/tag/v1.3.15"
+      "tag": "v1.3.16",
+      "published": "2026-12-09T12:06:35Z",
+      "url": "https://github.com/arran4/tsobjectutils/releases/tag/v1.3.16"
     },
     "release_checked": true
   },
