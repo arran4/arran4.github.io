@@ -101,7 +101,7 @@ test('unified query presets, labels, and explicit scope removal',()=>{
   assert.deepEqual(match(L.parse('label("unreleased")')),[archived]);
   assert.deepEqual(match(L.parse('label("release-unknown")')),[fork]);
   assert.deepEqual(match(L.parse('label("released")')),[shared]);
-  assert.equal(L.stringify(L.include(L.parse('OR(NOT(label("archived")), topic("linux"))'),'archived')),'OR(NOT(label(archived)) topic(linux))');
+  assert.equal(L.stringify(L.include(L.parse('OR(NOT(label("archived")), topic("linux"))'),'archived')),'OR(topic(linux))');
   assert.equal(L.facets(both,new Set([shared])).label.get('starred').eligible,2);
 });
 test('archive and fork exclusions toggle independently and preserve custom filters',()=>{
@@ -120,7 +120,7 @@ test('archive and fork exclusions toggle independently and preserve custom filte
     }
     assert.deepEqual(tree,original);
   }
-  for(const expression of ['OR(NOT(label(archived)) topic(linux))','NOT(AND(label(archived) topic(linux)))','DISABLED(NOT(label(archived)))','label(owned)']){
+  for(const expression of ['NOT(AND(label(archived) topic(linux)))','DISABLED(NOT(label(archived)))','label(owned)']){
     const original=L.parse(expression);
     assert.equal(L.isExcluded(original,'archived'),false);
     const excluded=L.toggleExclusion(original,'archived');
@@ -139,6 +139,41 @@ test('archive and fork exclusions toggle independently and preserve custom filte
   const linked=L.readQuery(new URLSearchParams({q:'=AND(label(owned) NOT(label(archived)))'}),'repos').tree;
   assert.equal(L.isExcluded(linked,'archived'),true);
   assert.equal(L.isExcluded(linked,'fork'),false);
+});
+test('scope options act on immediate operands of either root operator only',()=>{
+  for(const [op,nested] of [['AND','OR'],['OR','AND'],['AND','AND'],['OR','OR']]){
+    const original=L.parse(op+'(label(owned) '+nested+'(topic(linux) NOT(label(archived)) NOT(label(fork))))');
+    for(const value of ['archived','fork']){
+      assert.equal(L.isExcluded(original,value),false);
+      const added=L.toggleExclusion(original,value);
+      assert.equal(added.op,original.op);
+      assert.deepEqual(added.children.slice(0,-1),original.children);
+      assert.deepEqual(added.children.at(-1),{field:'label',value,not:true});
+      assert.equal(L.isExcluded(added,value),true);
+      assert.deepEqual(L.toggleExclusion(added,value),original);
+    }
+  }
+  const root=L.parse('OR(label(owned) NOT(label(fork)) NOT(label(archived)))');
+  assert.equal(L.isExcluded(root,'fork'),true);
+  assert.deepEqual(L.toggleExclusion(root,'fork'),L.parse('OR(label(owned) NOT(label(archived)))'));
+  const linked=L.readQuery(new URLSearchParams({q:'=OR(label(owned) NOT(label(fork)) AND(topic(linux) NOT(label(archived)))'}),'repos').tree;
+  assert.equal(L.isExcluded(linked,'fork'),true);
+  assert.equal(L.isExcluded(linked,'archived'),false);
+});
+test('moving a scope clause into and out of nested logic updates the toggle state',()=>{
+  for(const [op,nested] of [['AND','OR'],['OR','AND']]){
+    const original=L.parse(op+'(label(owned) '+nested+'(topic(linux) language(Go)))');
+    const added=L.toggleExclusion(original,'fork');
+    const moved=L.drop(added,[2],[1],'add');
+    assert.equal(L.isExcluded(moved,'fork'),false);
+    assert.deepEqual(moved.children[1].children[2],{field:'label',value:'fork',not:true});
+    const readded=L.toggleExclusion(moved,'fork');
+    assert.equal(L.isExcluded(readded,'fork'),true);
+    assert.deepEqual(L.toggleExclusion(readded,'fork'),moved);
+    const restored=L.drop(moved,[1,2],[],'add');
+    assert.equal(L.isExcluded(restored,'fork'),true);
+    assert.deepEqual(L.toggleExclusion(restored,'fork'),original);
+  }
 });
 test('inline expressions replace presets, legacy links retain their old scope',()=>{
   const modern=L.readQuery(new URLSearchParams({q:'=label("starred")'}),'repos');
