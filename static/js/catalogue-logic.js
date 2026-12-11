@@ -322,14 +322,24 @@
     if(!includeFork)children.push({...leaf('label','fork'),not:true});
     return group('and',children);
   }
-  // Remove only explicit top-level exclusions. Never silently rewrite an
+  // Toggle only explicit top-level exclusions. Never silently rewrite an
   // intentional NOT within a nested OR/disabled/negated group.
+  const isExclusion=(n,value)=>!isGroup(n)&&n.field==='label'&&n.value===value&&n.not&&!n.disabled;
+  const isConjunction=n=>isGroup(n)&&n.op==='and'&&!n.not&&!n.disabled;
+  function isExcluded(root,value) {
+    return !!(isExclusion(root,value)||(isConjunction(root)&&root.children.some(n=>isExclusion(n,value))));
+  }
   function include(root,value) {
     const out=copy(root);
-    const exclusion=n=>!isGroup(n)&&n.field==='label'&&n.value===value&&n.not&&!n.disabled;
-    if(exclusion(out))return group();
-    if(isGroup(out)&&out.op==='and'&&!out.not&&!out.disabled)out.children=out.children.filter(n=>!exclusion(n));
+    if(isExclusion(out,value))return group();
+    if(isConjunction(out))out.children=out.children.filter(n=>!isExclusion(n,value));
     return out;
+  }
+  function toggleExclusion(root,value) {
+    if(isExcluded(root,value))return include(root,value);
+    const out=copy(root), exclusion={...leaf('label',value),not:true};
+    if(isConjunction(out)){out.children.push(exclusion);return out;}
+    return group('and',[out,exclusion]);
   }
   function readQuery(params,view) {
     const raw=params.get('q')||'';
@@ -460,5 +470,5 @@
     const start=(page-1)*limit;
     return {page,pages,start,end:Math.min(total,start+limit)};
   }
-  return { orderFields, parseQuery, orderText, orderPreset, formatQuery, sortComparator, pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, dropChoices, canDrop, drop, normalize, defaultTree, include, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
+  return { orderFields, parseQuery, orderText, orderPreset, formatQuery, sortComparator, pageSizes, defaultPageSize, parsePageSize, parsePage, paginate, group, leaf, copy, isGroup, validate, evaluate, matches, at, smartAdd, stringify, parse, fromURL, facets, compile, move, addMany, samePage, dropChoices, canDrop, drop, normalize, defaultTree, include, isExcluded, toggleExclusion, readQuery, repositoryLabels, maxDepth, maxNodes, maxExpression };
 });
