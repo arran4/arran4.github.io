@@ -156,7 +156,7 @@ test('scope options act on immediate operands of either root operator only',()=>
   const root=L.parse('OR(label(owned) NOT(label(fork)) NOT(label(archived)))');
   assert.equal(L.isExcluded(root,'fork'),true);
   assert.deepEqual(L.toggleExclusion(root,'fork'),L.parse('OR(label(owned) NOT(label(archived)))'));
-  const linked=L.readQuery(new URLSearchParams({q:'=OR(label(owned) NOT(label(fork)) AND(topic(linux) NOT(label(archived)))'}),'repos').tree;
+  const linked=L.readQuery(new URLSearchParams({q:'=OR(label(owned) NOT(label(fork)) AND(topic(linux) NOT(label(archived))))'}),'repos').tree;
   assert.equal(L.isExcluded(linked,'fork'),true);
   assert.equal(L.isExcluded(linked,'archived'),false);
 });
