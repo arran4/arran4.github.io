@@ -119,13 +119,13 @@
     }
     predicate=logic.compile(tree);expr.value=serialized();target=null;contextPath=null;treeDirty=true;resultKey=null;render();
   }
-  function commit(next,newTarget=null) {
+  function commit(next,newTarget=null,normalizeTree=true) {
     try{
       if(plain.trim()){
         if(logic.isGroup(next)&&next.op==='and'&&!next.not&&!next.disabled)next.children.push(logic.leaf('text',plain.trim()));
         else {next=logic.group('and',[next,logic.leaf('text',plain.trim())]);if(newTarget!==null)newTarget=[0,...newTarget];}
       }
-      if(newTarget===null)next=logic.normalize(next);
+      if(newTarget===null&&normalizeTree)next=logic.normalize(next);
       logic.validate(next,allowed);
       const nextExpression=logic.formatQuery(next,order,pageSize,1);
       if(nextExpression.length>logic.maxExpression)throw new Error('Expression is too long.');
@@ -458,7 +458,7 @@
   fields.q.addEventListener('input',()=>{cancelSearch();searchTimer=setTimeout(()=>{searchTimer=null;applySearch();},150);});
   fields.sort.addEventListener('change',()=>{const choice=fields.sort.value;flushSearch();if(choice==='custom')return;order=logic.orderPreset(choice);page=1;changeModifiers();});
   sizeSelect.addEventListener('change',()=>{const choice=sizeSelect.value;flushSearch();pageSize=logic.parsePageSize(choice);page=1;changeModifiers();});
-  form.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{flushSearch();commit(logic.toggleExclusion(tree,b.dataset.include));}));
+  form.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{flushSearch();commit(logic.toggleExclusion(tree,b.dataset.include),null,false);}));
   form.addEventListener('reset',e=>{
     e.preventDefault();for(const [field,value] of Object.entries(defaults)){if(typeof value==='boolean')fields[field].checked=value;else fields[field].value=value;}
     closePopovers();plain='';expressionMode=false;fields.q.value='';order=defaultOrder;pageSize=logic.defaultPageSize;page=1;syncControls();commit(logic.defaultTree(view));
