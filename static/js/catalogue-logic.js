@@ -322,23 +322,23 @@
     if(!includeFork)children.push({...leaf('label','fork'),not:true});
     return group('and',children);
   }
-  // Toggle only explicit top-level exclusions. Never silently rewrite an
-  // intentional NOT within a nested OR/disabled/negated group.
+  // Toggle only a standalone exclusion or a direct operand of the active
+  // root AND/OR. The root operator and all deeper clauses are preserved.
   const isExclusion=(n,value)=>!isGroup(n)&&n.field==='label'&&n.value===value&&n.not&&!n.disabled;
-  const isConjunction=n=>isGroup(n)&&n.op==='and'&&!n.not&&!n.disabled;
+  const isActiveRootGroup=n=>isGroup(n)&&!n.not&&!n.disabled;
   function isExcluded(root,value) {
-    return !!(isExclusion(root,value)||(isConjunction(root)&&root.children.some(n=>isExclusion(n,value))));
+    return !!(isExclusion(root,value)||(isActiveRootGroup(root)&&root.children.some(n=>isExclusion(n,value))));
   }
   function include(root,value) {
     const out=copy(root);
     if(isExclusion(out,value))return group();
-    if(isConjunction(out))out.children=out.children.filter(n=>!isExclusion(n,value));
+    if(isActiveRootGroup(out))out.children=out.children.filter(n=>!isExclusion(n,value));
     return out;
   }
   function toggleExclusion(root,value) {
     if(isExcluded(root,value))return include(root,value);
     const out=copy(root), exclusion={...leaf('label',value),not:true};
-    if(isConjunction(out)){out.children.push(exclusion);return out;}
+    if(isActiveRootGroup(out)){out.children.push(exclusion);return out;}
     return group('and',[out,exclusion]);
   }
   function readQuery(params,view) {
