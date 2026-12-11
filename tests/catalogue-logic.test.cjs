@@ -104,6 +104,42 @@ test('unified query presets, labels, and explicit scope removal',()=>{
   assert.equal(L.stringify(L.include(L.parse('OR(NOT(label("archived")), topic("linux"))'),'archived')),'OR(NOT(label(archived)) topic(linux))');
   assert.equal(L.facets(both,new Set([shared])).label.get('starred').eligible,2);
 });
+test('archive and fork exclusions toggle independently and preserve custom filters',()=>{
+  for(const view of ['repos','stars']){
+    const original=L.defaultTree(view);
+    let tree=original;
+    for(const value of ['archived','fork']){
+      assert.equal(L.isExcluded(tree,value),true);
+      tree=L.toggleExclusion(tree,value);
+      assert.equal(L.isExcluded(tree,value),false);
+    }
+    assert.deepEqual(tree,L.defaultTree(view,true,true));
+    for(const value of ['archived','fork']){
+      tree=L.toggleExclusion(tree,value);
+      assert.equal(L.isExcluded(tree,value),true);
+    }
+    assert.deepEqual(tree,original);
+  }
+  for(const expression of ['OR(NOT(label(archived)) topic(linux))','NOT(AND(label(archived) topic(linux)))','DISABLED(NOT(label(archived)))','label(owned)']){
+    const original=L.parse(expression);
+    assert.equal(L.isExcluded(original,'archived'),false);
+    const excluded=L.toggleExclusion(original,'archived');
+    assert.equal(L.isExcluded(excluded,'archived'),true);
+    assert.deepEqual(excluded.children[0],original);
+    const included=L.toggleExclusion(excluded,'archived');
+    assert.equal(L.isExcluded(included,'archived'),false);
+    assert.deepEqual(included.children,[original]);
+    assert.deepEqual(original,L.parse(expression));
+  }
+  const standalone=L.parse('NOT(label(fork))');
+  assert.equal(L.isExcluded(standalone,'fork'),true);
+  assert.deepEqual(L.toggleExclusion(standalone,'fork'),L.group());
+  const duplicate=L.parse('AND(label(owned) NOT(label(fork)) NOT(label(fork)))');
+  assert.equal(L.isExcluded(L.toggleExclusion(duplicate,'fork'),'fork'),false);
+  const linked=L.readQuery(new URLSearchParams({q:'=AND(label(owned) NOT(label(archived)))'}),'repos').tree;
+  assert.equal(L.isExcluded(linked,'archived'),true);
+  assert.equal(L.isExcluded(linked,'fork'),false);
+});
 test('inline expressions replace presets, legacy links retain their old scope',()=>{
   const modern=L.readQuery(new URLSearchParams({q:'=label("starred")'}),'repos');
   assert.equal(L.stringify(modern.tree),'label(starred)');

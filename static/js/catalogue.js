@@ -413,6 +413,10 @@
   }
 
   function render() {
+    form.querySelectorAll('[data-include]').forEach(b=>{
+      const label=b.dataset.include==='fork'?'forks':'archived';
+      b.textContent=(logic.isExcluded(tree,b.dataset.include)?'Include ':'Exclude ')+label;
+    });
     const q=plain.trim().toLocaleLowerCase();
     const sort=logic.orderText(order),scope=JSON.stringify([q,sort]);
     if(scope!==scopeKey){
@@ -454,7 +458,7 @@
   fields.q.addEventListener('input',()=>{cancelSearch();searchTimer=setTimeout(()=>{searchTimer=null;applySearch();},150);});
   fields.sort.addEventListener('change',()=>{const choice=fields.sort.value;flushSearch();if(choice==='custom')return;order=logic.orderPreset(choice);page=1;changeModifiers();});
   sizeSelect.addEventListener('change',()=>{const choice=sizeSelect.value;flushSearch();pageSize=logic.parsePageSize(choice);page=1;changeModifiers();});
-  form.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{flushSearch();commit(logic.include(tree,b.dataset.include));}));
+  form.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{flushSearch();commit(logic.toggleExclusion(tree,b.dataset.include));}));
   form.addEventListener('reset',e=>{
     e.preventDefault();for(const [field,value] of Object.entries(defaults)){if(typeof value==='boolean')fields[field].checked=value;else fields[field].value=value;}
     closePopovers();plain='';expressionMode=false;fields.q.value='';order=defaultOrder;pageSize=logic.defaultPageSize;page=1;syncControls();commit(logic.defaultTree(view));
