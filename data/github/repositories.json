@@ -588,6 +588,71 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWO6vjg",
+    "name": "arch-packages",
+    "full_name": "arran4/arch-packages",
+    "description": "Arch Linux package definitions for Arran's applications.",
+    "updated_at": "2026-12-11T05:43:29Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Shell",
+    "homepage": "https://arran4.github.io/arch-packages/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/arch-packages",
+    "topics": [
+      "archlinux",
+      "aur",
+      "packaging",
+      "pacman",
+      "pkgbuild",
+      "pull-packager"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "2026.12.11+5",
+      "published": "2026-12-11T10:44:23Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.11%2B5"
+    },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWPGeOA",
+    "name": "arch-site-action",
+    "full_name": "arran4/arch-site-action",
+    "description": "Generate searchable Arch Linux package catalogue websites.",
+    "updated_at": "2026-12-11T10:29:36Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/arch-site-action/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/arch-site-action",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.4",
+      "published": "2026-12-11T10:33:25Z",
+      "url": "https://github.com/arran4/arch-site-action/releases/tag/v0.1.4"
+    },
+    "release_checked": true
+  },
+  {
     "node_id": "MDEwOlJlcG9zaXRvcnkyOTUwODcwNDI=",
     "name": "arran4",
     "full_name": "arran4/arran4",
@@ -1252,6 +1317,70 @@
     "fork": true,
     "stargazers_count": 0,
     "forks_count": 0,
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWO6wgg",
+    "name": "chocolatey-packages",
+    "full_name": "arran4/chocolatey-packages",
+    "description": "Chocolatey package definitions for Arran's Windows applications.",
+    "updated_at": "2026-12-11T05:43:29Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "PowerShell",
+    "homepage": "https://arran4.github.io/chocolatey-packages/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/chocolatey-packages",
+    "topics": [
+      "chocolatey",
+      "nuget",
+      "packaging",
+      "pull-packager",
+      "windows"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "2026.12.11+3",
+      "published": "2026-12-11T10:44:56Z",
+      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.11%2B3"
+    },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWPGetg",
+    "name": "chocolatey-site-action",
+    "full_name": "arran4/chocolatey-site-action",
+    "description": "Generate searchable Chocolatey package catalogue websites.",
+    "updated_at": "2026-12-11T10:29:37Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/chocolatey-site-action/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/chocolatey-site-action",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.4",
+      "published": "2026-12-11T10:34:19Z",
+      "url": "https://github.com/arran4/chocolatey-site-action/releases/tag/v0.1.4"
+    },
     "release_checked": true
   },
   {
@@ -2357,6 +2486,37 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWO6vLw",
+    "name": "flatpak-repo",
+    "full_name": "arran4/flatpak-repo",
+    "description": "Flatpak application distribution and repository configuration.",
+    "updated_at": "2026-12-11T09:24:11Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Python",
+    "homepage": "https://arran4.github.io/flatpak-repo/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/flatpak-repo",
+    "topics": [
+      "desktop",
+      "flatpak",
+      "linux",
+      "ostree",
+      "packaging",
+      "pull-packager"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "release_checked": true
+  },
+  {
     "node_id": "R_kgDONhnFOg",
     "name": "flutter.widgets",
     "full_name": "arran4/flutter.widgets",
@@ -2409,9 +2569,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.49",
-      "published": "2026-12-02T02:58:07Z",
-      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.49"
+      "tag": "v0.1.50",
+      "published": "2026-12-11T12:16:58Z",
+      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.50"
     },
     "release_checked": true
   },
@@ -3091,6 +3251,30 @@
     "homepage": "https://blog.fillmore-labs.com/posts/errors-1/",
     "has_pages": false,
     "html_url": "https://github.com/arran4/fork-errortype",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": true,
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWOz8pg",
+    "name": "fork-errortype-action",
+    "full_name": "arran4/fork-errortype-action",
+    "description": "GitHub action for errortype",
+    "updated_at": "2026-12-10T22:41:34Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "",
+    "homepage": "",
+    "has_pages": false,
+    "html_url": "https://github.com/arran4/fork-errortype-action",
     "topics": [],
     "default_branch": "main",
     "private": false,
@@ -4011,10 +4195,34 @@
     "stargazers_count": 0,
     "forks_count": 1,
     "latest_release": {
-      "tag": "v0.0.14",
-      "published": "2026-08-07T02:37:37Z",
-      "url": "https://github.com/arran4/fork-s3pop-server/releases/tag/v0.0.14"
+      "tag": "v0.0.15",
+      "published": "2026-12-10T22:34:26Z",
+      "url": "https://github.com/arran4/fork-s3pop-server/releases/tag/v0.0.15"
     },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWPJCGA",
+    "name": "fork-scoop-apps",
+    "full_name": "arran4/fork-scoop-apps",
+    "description": "🍨 An online package browser for the Scoop installer",
+    "updated_at": "2026-12-11T06:41:11Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "",
+    "homepage": "https://bjansen.github.io/scoop-apps/",
+    "has_pages": false,
+    "html_url": "https://github.com/arran4/fork-scoop-apps",
+    "topics": [],
+    "default_branch": "develop",
+    "private": false,
+    "archived": true,
+    "fork": true,
+    "stargazers_count": 1,
+    "forks_count": 0,
     "release_checked": true
   },
   {
@@ -4227,6 +4435,35 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWPJkHw",
+    "name": "fork-winget-search",
+    "full_name": "arran4/fork-winget-search",
+    "description": "Generate searchable websites for independent WinGet manifest repositories.",
+    "updated_at": "2026-12-11T10:37:59Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Python",
+    "homepage": "https://arran4.github.io/winget-pkgs/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/fork-winget-search",
+    "topics": [],
+    "default_branch": "master",
+    "private": false,
+    "archived": false,
+    "fork": true,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published": "2026-12-11T10:37:46Z",
+      "url": "https://github.com/arran4/fork-winget-search/releases/tag/v0.1.2"
+    },
+    "release_checked": true
+  },
+  {
     "node_id": "R_kgDOSm1dzw",
     "name": "fork-x11colors-go",
     "full_name": "arran4/fork-x11colors-go",
@@ -4329,9 +4566,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.108",
-      "published": "2026-11-21T12:04:10Z",
-      "url": "https://github.com/arran4/g2/releases/tag/v0.0.108"
+      "tag": "v0.0.109",
+      "published": "2026-12-11T05:18:59Z",
+      "url": "https://github.com/arran4/g2/releases/tag/v0.0.109"
     },
     "release_checked": true
   },
@@ -4411,13 +4648,13 @@
     "name": "gentoo-overlay-publisher",
     "full_name": "arran4/gentoo-overlay-publisher",
     "description": "Reusable Go library and GitHub Action for generating ebuilds and safely publishing Gentoo overlay updates.",
-    "updated_at": "2026-11-11T00:59:11Z",
+    "updated_at": "2026-12-11T07:11:06Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
-    "language": "",
+    "language": "Go",
     "homepage": "https://arran4.github.io/gentoo-overlay-publisher/",
     "has_pages": true,
     "html_url": "https://github.com/arran4/gentoo-overlay-publisher",
@@ -4438,6 +4675,11 @@
     "fork": false,
     "stargazers_count": 1,
     "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.0.3",
+      "published": "2026-12-11T07:45:02Z",
+      "url": "https://github.com/arran4/gentoo-overlay-publisher/releases/tag/v0.0.3"
+    },
     "release_checked": true
   },
   {
@@ -4500,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.213",
-      "published": "2026-12-10T02:10:06Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.213"
+      "tag": "v0.0.214",
+      "published": "2026-12-11T05:10:17Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.214"
     },
     "release_checked": true
   },
@@ -5129,7 +5371,7 @@
     "name": "go-playerctl",
     "full_name": "arran4/go-playerctl",
     "description": "🎧 mpris media player command-line controller for vlc, mpv, RhythmBox, web browsers, cmus, mpd, spotify and others.",
-    "updated_at": "2026-11-07T00:39:59Z",
+    "updated_at": "2026-12-10T20:01:51Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -5150,7 +5392,7 @@
     "private": false,
     "archived": false,
     "fork": true,
-    "stargazers_count": 3,
+    "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
       "tag": "v0.0.23",
@@ -5660,9 +5902,9 @@
     "stargazers_count": 430,
     "forks_count": 98,
     "latest_release": {
-      "tag": "v0.3.8",
-      "published": "2026-10-18T23:00:15Z",
-      "url": "https://github.com/arran4/golang-ical/releases/tag/v0.3.8"
+      "tag": "v0.4.0",
+      "published": "2026-12-10T22:26:54Z",
+      "url": "https://github.com/arran4/golang-ical/releases/tag/v0.4.0"
     },
     "release_checked": true
   },
@@ -6125,23 +6367,56 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWPKWwQ",
+    "name": "homebrew-site-action",
+    "full_name": "arran4/homebrew-site-action",
+    "description": "Generate searchable Homebrew tap catalogue websites.",
+    "updated_at": "2026-12-11T10:36:27Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/homebrew-tap/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/homebrew-site-action",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published": "2026-12-11T10:36:06Z",
+      "url": "https://github.com/arran4/homebrew-site-action/releases/tag/v0.1.2"
+    },
+    "release_checked": true
+  },
+  {
     "node_id": "R_kgDOReq1Xg",
     "name": "homebrew-tap",
     "full_name": "arran4/homebrew-tap",
-    "description": "My homebrew tap semiautomated.. maybe?",
-    "updated_at": "2026-07-25T12:16:56Z",
+    "description": "Homebrew formulas and casks for Arran's applications.",
+    "updated_at": "2026-12-11T09:24:10Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
     "language": "Ruby",
-    "homepage": "",
-    "has_pages": false,
+    "homepage": "https://arran4.github.io/homebrew-tap/",
+    "has_pages": true,
     "html_url": "https://github.com/arran4/homebrew-tap",
     "topics": [
+      "cask",
+      "formula",
       "homebrew",
       "homebrew-tap",
+      "packaging",
+      "pull-packager",
       "tap"
     ],
     "default_branch": "main",
@@ -6150,6 +6425,11 @@
     "fork": false,
     "stargazers_count": 1,
     "forks_count": 0,
+    "latest_release": {
+      "tag": "2026.12.11+5",
+      "published": "2026-12-11T09:58:17Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.11%2B5"
+    },
     "release_checked": true
   },
   {
@@ -7248,9 +7528,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.5",
-      "published": "2026-07-03T06:53:06Z",
-      "url": "https://github.com/arran4/mlocate_explorer/releases/tag/v1.0.5"
+      "tag": "v1.0.7",
+      "published": "2026-12-11T12:25:11Z",
+      "url": "https://github.com/arran4/mlocate_explorer/releases/tag/v1.0.7"
     },
     "release_checked": true
   },
@@ -7438,9 +7718,44 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.9",
-      "published": "2026-09-07T11:41:59Z",
-      "url": "https://github.com/arran4/mvcommon/releases/tag/v1.0.9"
+      "tag": "v1.0.10",
+      "published": "2026-12-11T11:10:15Z",
+      "url": "https://github.com/arran4/mvcommon/releases/tag/v1.0.10"
+    },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWO6wDg",
+    "name": "nix-packages",
+    "full_name": "arran4/nix-packages",
+    "description": "Nix package expressions for Arran's applications.",
+    "updated_at": "2026-12-11T10:16:48Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Python",
+    "homepage": "https://arran4.github.io/nix-packages/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/nix-packages",
+    "topics": [
+      "nix",
+      "nix-packages",
+      "nixos",
+      "packaging",
+      "pull-packager"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "2026.12.11+5",
+      "published": "2026-12-11T09:59:10Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.11%2B5"
     },
     "release_checked": true
   },
@@ -7762,6 +8077,47 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWO6O9Q",
+    "name": "pull-packager",
+    "full_name": "arran4/pull-packager",
+    "description": "Generate and distribute package definitions from GitHub Releases using producer and receiver GitHub Actions.",
+    "updated_at": "2026-12-11T02:39:01Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/pull-packager/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/pull-packager",
+    "topics": [
+      "archlinux",
+      "flatpak",
+      "gentoo",
+      "github-actions",
+      "golang",
+      "homebrew",
+      "nix",
+      "package-manager",
+      "packaging",
+      "scoop",
+      "winget"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.3",
+      "published": "2026-12-11T12:08:29Z",
+      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.3"
+    },
+    "release_checked": true
+  },
+  {
     "node_id": "R_kgDOUKUJyQ",
     "name": "qt-kde-lint",
     "full_name": "arran4/qt-kde-lint",
@@ -7996,19 +8352,24 @@
     "node_id": "R_kgDOTEoUaA",
     "name": "scoop-bucket",
     "full_name": "arran4/scoop-bucket",
-    "description": "Scoop bucket",
-    "updated_at": "2026-06-26T01:20:04Z",
+    "description": "Scoop bucket for Arran's Windows applications.",
+    "updated_at": "2026-12-11T09:24:10Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
     "language": "",
-    "homepage": "",
-    "has_pages": false,
+    "homepage": "https://arran4.github.io/scoop-bucket/",
+    "has_pages": true,
     "html_url": "https://github.com/arran4/scoop-bucket",
     "topics": [
-      "scoop-bucket"
+      "package-manager",
+      "packaging",
+      "pull-packager",
+      "scoop",
+      "scoop-bucket",
+      "windows"
     ],
     "default_branch": "main",
     "private": false,
@@ -8016,6 +8377,40 @@
     "fork": false,
     "stargazers_count": 1,
     "forks_count": 0,
+    "latest_release": {
+      "tag": "2026.12.11+5",
+      "published": "2026-12-11T09:58:47Z",
+      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.11%2B5"
+    },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWPKVJg",
+    "name": "scoop-site-action",
+    "full_name": "arran4/scoop-site-action",
+    "description": "Generate searchable Scoop bucket catalogue websites.",
+    "updated_at": "2026-12-11T10:36:32Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/scoop-bucket/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/scoop-site-action",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published": "2026-12-11T10:34:56Z",
+      "url": "https://github.com/arran4/scoop-site-action/releases/tag/v0.1.2"
+    },
     "release_checked": true
   },
   {
@@ -9251,6 +9646,41 @@
     "fork": true,
     "stargazers_count": 0,
     "forks_count": 0,
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWO6u2Q",
+    "name": "winget-pkgs",
+    "full_name": "arran4/winget-pkgs",
+    "description": "WinGet package manifests for Arran's Windows applications.",
+    "updated_at": "2026-12-11T06:38:32Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "",
+    "homepage": "https://arran4.github.io/winget-pkgs/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/winget-pkgs",
+    "topics": [
+      "package-manager",
+      "packaging",
+      "pull-packager",
+      "windows",
+      "winget"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "2026.12.11+5",
+      "published": "2026-12-11T09:59:38Z",
+      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.11%2B5"
+    },
     "release_checked": true
   },
   {

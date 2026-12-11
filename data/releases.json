@@ -1,6 +1,30 @@
 {
-  "checked_at": "2026-12-10",
+  "checked_at": "2026-12-11",
   "items": [
+    {
+      "repo": "arran4/flutter_google_datastore",
+      "name": "Flutter Google Datastore",
+      "tag": "v0.1.50",
+      "published": "2026-12-11T12:16:58Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.50"
+    },
+    {
+      "repo": "arran4/g2",
+      "name": "g2",
+      "tag": "v0.0.109",
+      "published": "2026-12-11T05:18:59Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/g2/releases/tag/v0.0.109"
+    },
+    {
+      "repo": "arran4/golang-ical",
+      "name": "golang-ical",
+      "tag": "v0.4.0",
+      "published": "2026-12-10T22:26:54Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/golang-ical/releases/tag/v0.4.0"
+    },
     {
       "repo": "arran4/klookup",
       "name": "KLookup",
@@ -16,22 +40,6 @@
       "published": "2026-12-08T08:05:25Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.36"
-    },
-    {
-      "repo": "arran4/flutter_google_datastore",
-      "name": "Flutter Google Datastore",
-      "tag": "v0.1.49",
-      "published": "2026-12-02T02:58:07Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.49"
-    },
-    {
-      "repo": "arran4/g2",
-      "name": "g2",
-      "tag": "v0.0.108",
-      "published": "2026-11-21T12:04:10Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/g2/releases/tag/v0.0.108"
     },
     {
       "repo": "arran4/arrans_overlay_workflow_builder",
@@ -72,14 +80,6 @@
       "published": "2026-11-04T01:34:07Z",
       "summary": "Web application platform updates.",
       "url": "https://github.com/arran4/goa4web/releases/tag/v0.0.226"
-    },
-    {
-      "repo": "arran4/golang-ical",
-      "name": "golang-ical",
-      "tag": "v0.3.8",
-      "published": "2026-10-18T23:00:15Z",
-      "summary": "Calendar serialisation diagnostics and error handling.",
-      "url": "https://github.com/arran4/golang-ical/releases/tag/v0.3.8"
     }
   ]
 }
