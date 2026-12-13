@@ -617,9 +617,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.12+5",
-      "published": "2026-12-12T10:05:30Z",
-      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.12%2B5"
+      "tag": "2026.12.13",
+      "published": "2026-12-13T07:56:40Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.13"
     },
     "release_checked": true
   },
@@ -974,7 +974,7 @@
     "name": "awesome-pocketchip",
     "full_name": "arran4/awesome-pocketchip",
     "description": "Curated resources, firmware links, repair guides, and community projects for PocketC.H.I.P. and C.H.I.P.",
-    "updated_at": "2026-12-08T17:54:41Z",
+    "updated_at": "2026-12-13T04:01:50Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -999,7 +999,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 3,
+    "stargazers_count": 4,
     "forks_count": 0,
     "latest_release": {
       "tag": "v2026.11",
@@ -1348,9 +1348,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.12+6",
-      "published": "2026-12-12T10:00:58Z",
-      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.12%2B6"
+      "tag": "2026.12.13",
+      "published": "2026-12-13T07:52:15Z",
+      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.13"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.215",
-      "published": "2026-12-12T05:01:12Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.215"
+      "tag": "v0.0.216",
+      "published": "2026-12-13T03:45:53Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.216"
     },
     "release_checked": true
   },
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.12+6",
-      "published": "2026-12-12T09:59:29Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.12%2B6"
+      "tag": "2026.12.13",
+      "published": "2026-12-13T07:49:55Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.13"
     },
     "release_checked": true
   },
@@ -7753,9 +7753,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.12+5",
-      "published": "2026-12-12T10:01:34Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.12%2B5"
+      "tag": "2026.12.13",
+      "published": "2026-12-13T07:54:45Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.13"
     },
     "release_checked": true
   },
@@ -8111,9 +8111,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.10",
-      "published": "2026-12-12T08:31:36Z",
-      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.10"
+      "tag": "v0.1.11",
+      "published": "2026-12-13T01:32:34Z",
+      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.11"
     },
     "release_checked": true
   },
@@ -8238,9 +8238,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.3.4",
-      "published": "2026-12-12T02:17:33Z",
-      "url": "https://github.com/arran4/rntocase/releases/tag/v0.3.4"
+      "tag": "v0.3.5",
+      "published": "2026-12-12T23:26:14Z",
+      "url": "https://github.com/arran4/rntocase/releases/tag/v0.3.5"
     },
     "release_checked": true
   },
@@ -8378,9 +8378,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.12+7",
-      "published": "2026-12-12T10:03:06Z",
-      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.12%2B7"
+      "tag": "2026.12.13",
+      "published": "2026-12-13T07:54:52Z",
+      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.13"
     },
     "release_checked": true
   },
@@ -9677,9 +9677,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.12+6",
-      "published": "2026-12-12T10:03:37Z",
-      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.12%2B6"
+      "tag": "2026.12.13",
+      "published": "2026-12-13T07:55:27Z",
+      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.13"
     },
     "release_checked": true
   },
