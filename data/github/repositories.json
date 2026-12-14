@@ -1348,9 +1348,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.13",
-      "published": "2026-12-13T07:52:15Z",
-      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.13"
+      "tag": "2026.12.14",
+      "published": "2026-12-14T08:28:03Z",
+      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.14"
     },
     "release_checked": true
   },
@@ -2047,9 +2047,9 @@
     "stargazers_count": 4,
     "forks_count": 4,
     "latest_release": {
-      "tag": "v0.2.58",
-      "published": "2026-12-06T03:06:44Z",
-      "url": "https://github.com/arran4/dotfiles/releases/tag/v0.2.58"
+      "tag": "v0.2.59",
+      "published": "2026-12-14T02:32:33Z",
+      "url": "https://github.com/arran4/dotfiles/releases/tag/v0.2.59"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.216",
-      "published": "2026-12-13T03:45:53Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.216"
+      "tag": "v0.0.217",
+      "published": "2026-12-14T03:09:18Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.217"
     },
     "release_checked": true
   },
@@ -5900,7 +5900,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 430,
-    "forks_count": 98,
+    "forks_count": 99,
     "latest_release": {
       "tag": "v0.4.0",
       "published": "2026-12-10T22:26:54Z",
@@ -6323,9 +6323,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.8",
-      "published": "2026-12-12T09:54:42Z",
-      "url": "https://github.com/arran4/header/releases/tag/v0.0.8"
+      "tag": "v0.0.9",
+      "published": "2026-12-14T02:04:14Z",
+      "url": "https://github.com/arran4/header/releases/tag/v0.0.9"
     },
     "release_checked": true
   },
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.13",
-      "published": "2026-12-13T07:49:55Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.13"
+      "tag": "2026.12.14+2",
+      "published": "2026-12-14T08:24:50Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.14%2B2"
     },
     "release_checked": true
   },
@@ -7718,9 +7718,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.11",
-      "published": "2026-12-12T02:16:05Z",
-      "url": "https://github.com/arran4/mvcommon/releases/tag/v1.0.11"
+      "tag": "v1.0.12",
+      "published": "2026-12-14T02:04:36Z",
+      "url": "https://github.com/arran4/mvcommon/releases/tag/v1.0.12"
     },
     "release_checked": true
   },
@@ -7729,13 +7729,13 @@
     "name": "nix-packages",
     "full_name": "arran4/nix-packages",
     "description": "Nix package expressions for Arran's applications.",
-    "updated_at": "2026-12-11T10:16:48Z",
+    "updated_at": "2026-12-14T02:45:11Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
-    "language": "Python",
+    "language": "Nix",
     "homepage": "https://arran4.github.io/nix-packages/",
     "has_pages": true,
     "html_url": "https://github.com/arran4/nix-packages",
@@ -7753,9 +7753,38 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.13",
-      "published": "2026-12-13T07:54:45Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.13"
+      "tag": "2026.12.14+2",
+      "published": "2026-12-14T08:31:27Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.14%2B2"
+    },
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWSZeYg",
+    "name": "nix-site-action",
+    "full_name": "arran4/nix-site-action",
+    "description": "",
+    "updated_at": "2026-12-14T01:58:20Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Python",
+    "homepage": "",
+    "has_pages": false,
+    "html_url": "https://github.com/arran4/nix-site-action",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published": "2026-12-14T02:02:34Z",
+      "url": "https://github.com/arran4/nix-site-action/releases/tag/v0.1.0"
     },
     "release_checked": true
   },
@@ -8111,9 +8140,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.11",
-      "published": "2026-12-13T01:32:34Z",
-      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.11"
+      "tag": "v0.1.14",
+      "published": "2026-12-14T02:55:41Z",
+      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.14"
     },
     "release_checked": true
   },
@@ -8149,6 +8178,46 @@
     "fork": false,
     "stargazers_count": 2,
     "forks_count": 0,
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWSSgrg",
+    "name": "rdpm",
+    "full_name": "arran4/rdpm",
+    "description": "Keyboard-first terminal launcher for Git development projects, Podman, Docker and coding agents.",
+    "updated_at": "2026-12-13T23:39:00Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "",
+    "has_pages": false,
+    "html_url": "https://github.com/arran4/rdpm",
+    "topics": [
+      "cli",
+      "codex",
+      "developer-tools",
+      "docker",
+      "git",
+      "go",
+      "golang",
+      "podman",
+      "terminal",
+      "tui"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published": "2026-12-14T01:38:11Z",
+      "url": "https://github.com/arran4/rdpm/releases/tag/v0.1.0"
+    },
     "release_checked": true
   },
   {
@@ -8238,9 +8307,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.3.5",
-      "published": "2026-12-12T23:26:14Z",
-      "url": "https://github.com/arran4/rntocase/releases/tag/v0.3.5"
+      "tag": "v0.3.6",
+      "published": "2026-12-14T02:06:18Z",
+      "url": "https://github.com/arran4/rntocase/releases/tag/v0.3.6"
     },
     "release_checked": true
   },
@@ -8378,9 +8447,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.13",
-      "published": "2026-12-13T07:54:52Z",
-      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.13"
+      "tag": "2026.12.14",
+      "published": "2026-12-14T08:32:42Z",
+      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.14"
     },
     "release_checked": true
   },
@@ -9677,9 +9746,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.13",
-      "published": "2026-12-13T07:55:27Z",
-      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.13"
+      "tag": "2026.12.14",
+      "published": "2026-12-14T08:33:11Z",
+      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.14"
     },
     "release_checked": true
   },
