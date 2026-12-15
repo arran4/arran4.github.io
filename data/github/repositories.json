@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.217",
-      "published": "2026-12-14T03:09:18Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.217"
+      "tag": "v0.0.218",
+      "published": "2026-12-15T09:22:08Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.218"
     },
     "release_checked": true
   },
@@ -5900,7 +5900,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 430,
-    "forks_count": 99,
+    "forks_count": 100,
     "latest_release": {
       "tag": "v0.4.0",
       "published": "2026-12-10T22:26:54Z",
@@ -6862,9 +6862,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.19",
-      "published": "2026-12-07T15:13:31Z",
-      "url": "https://github.com/arran4/kde-dev-rootfs/releases/tag/v0.0.19"
+      "tag": "v0.0.20",
+      "published": "2026-12-14T20:49:16Z",
+      "url": "https://github.com/arran4/kde-dev-rootfs/releases/tag/v0.0.20"
     },
     "release_checked": true
   },
