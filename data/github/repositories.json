@@ -617,9 +617,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.16+2",
-      "published": "2026-12-16T08:56:27Z",
-      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.16%2B2"
+      "tag": "2026.12.17",
+      "published": "2026-12-17T00:52:03Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.17"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.219",
-      "published": "2026-12-16T05:35:20Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.219"
+      "tag": "v0.0.220",
+      "published": "2026-12-16T20:48:28Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.220"
     },
     "release_checked": true
   },
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.16+2",
-      "published": "2026-12-16T08:53:41Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.16%2B2"
+      "tag": "2026.12.17",
+      "published": "2026-12-17T00:42:01Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.17"
     },
     "release_checked": true
   },
@@ -7753,9 +7753,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.16+2",
-      "published": "2026-12-16T08:54:54Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.16%2B2"
+      "tag": "2026.12.17",
+      "published": "2026-12-17T00:46:53Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.17"
     },
     "release_checked": true
   },
@@ -8214,9 +8214,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.2.1",
-      "published": "2026-12-16T08:36:09Z",
-      "url": "https://github.com/arran4/rdpm/releases/tag/v0.2.1"
+      "tag": "v0.2.2",
+      "published": "2026-12-16T11:58:21Z",
+      "url": "https://github.com/arran4/rdpm/releases/tag/v0.2.2"
     },
     "release_checked": true
   },
