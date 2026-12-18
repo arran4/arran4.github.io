@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.220",
-      "published": "2026-12-16T20:48:28Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.220"
+      "tag": "v0.0.221",
+      "published": "2026-12-17T17:38:25Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.221"
     },
     "release_checked": true
   },
@@ -8138,7 +8138,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 1,
-    "forks_count": 0,
+    "forks_count": 1,
     "latest_release": {
       "tag": "v0.1.15",
       "published": "2026-12-16T04:02:55Z",
