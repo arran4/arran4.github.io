@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.221",
-      "published": "2026-12-17T17:38:25Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.221"
+      "tag": "v0.0.222",
+      "published": "2026-12-18T17:22:29Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.222"
     },
     "release_checked": true
   },
@@ -8242,6 +8242,45 @@
     "fork": true,
     "stargazers_count": 0,
     "forks_count": 0,
+    "release_checked": true
+  },
+  {
+    "node_id": "R_kgDOWYC_mA",
+    "name": "records",
+    "full_name": "arran4/records",
+    "description": "Self-hosted, agent-first receipt, expense, inventory and warranty management with MCP integration.",
+    "updated_at": "2026-12-18T12:29:47Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "https://arran4.github.io/records/",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/records",
+    "topics": [
+      "docker",
+      "expense-management",
+      "expense-sharing",
+      "golang",
+      "inventory-management",
+      "mcp",
+      "receipts",
+      "self-hosted",
+      "sqlite"
+    ],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.0.3",
+      "published": "2026-12-19T02:51:06Z",
+      "url": "https://github.com/arran4/records/releases/tag/v0.0.3"
+    },
     "release_checked": true
   },
   {
