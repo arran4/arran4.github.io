@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.222",
-      "published": "2026-12-18T17:22:29Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.222"
+      "tag": "v0.0.223",
+      "published": "2026-12-19T16:28:05Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.223"
     },
     "release_checked": true
   },
@@ -7928,9 +7928,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.15",
-      "published": "2026-11-15T00:22:18Z",
-      "url": "https://github.com/arran4/phonenumber/releases/tag/v1.0.15"
+      "tag": "v1.0.16",
+      "published": "2026-12-20T03:25:09Z",
+      "url": "https://github.com/arran4/phonenumber/releases/tag/v1.0.16"
     },
     "release_checked": true
   },
@@ -8277,9 +8277,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.3",
-      "published": "2026-12-19T02:51:06Z",
-      "url": "https://github.com/arran4/records/releases/tag/v0.0.3"
+      "tag": "v0.0.4",
+      "published": "2026-12-19T05:10:57Z",
+      "url": "https://github.com/arran4/records/releases/tag/v0.0.4"
     },
     "release_checked": true
   },
