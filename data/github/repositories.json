@@ -2047,9 +2047,9 @@
     "stargazers_count": 4,
     "forks_count": 4,
     "latest_release": {
-      "tag": "v0.2.59",
-      "published": "2026-12-14T02:32:33Z",
-      "url": "https://github.com/arran4/dotfiles/releases/tag/v0.2.59"
+      "tag": "v0.2.60",
+      "published": "2026-12-21T00:49:49Z",
+      "url": "https://github.com/arran4/dotfiles/releases/tag/v0.2.60"
     },
     "release_checked": true
   },
@@ -4612,7 +4612,7 @@
     "name": "gaelogger",
     "full_name": "arran4/gaelogger",
     "description": "Another google apps engine go logger this one is for the new go111+ world..",
-    "updated_at": "2026-09-09T00:55:18Z",
+    "updated_at": "2026-12-21T00:58:56Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -4632,14 +4632,14 @@
     ],
     "default_branch": "master",
     "private": false,
-    "archived": false,
+    "archived": true,
     "fork": false,
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.1",
-      "published": "2026-11-15T00:20:57Z",
-      "url": "https://github.com/arran4/gaelogger/releases/tag/v0.1.1"
+      "tag": "v0.1.2",
+      "published": "2026-12-21T00:35:31Z",
+      "url": "https://github.com/arran4/gaelogger/releases/tag/v0.1.2"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.223",
-      "published": "2026-12-19T16:28:05Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.223"
+      "tag": "v0.0.224",
+      "published": "2026-12-20T16:47:01Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.224"
     },
     "release_checked": true
   },
@@ -5900,7 +5900,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 430,
-    "forks_count": 100,
+    "forks_count": 101,
     "latest_release": {
       "tag": "v0.4.0",
       "published": "2026-12-10T22:26:54Z",
@@ -8214,9 +8214,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.2.2",
-      "published": "2026-12-16T11:58:21Z",
-      "url": "https://github.com/arran4/rdpm/releases/tag/v0.2.2"
+      "tag": "v0.2.3",
+      "published": "2026-12-21T00:27:56Z",
+      "url": "https://github.com/arran4/rdpm/releases/tag/v0.2.3"
     },
     "release_checked": true
   },
@@ -8277,9 +8277,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.4",
-      "published": "2026-12-19T05:10:57Z",
-      "url": "https://github.com/arran4/records/releases/tag/v0.0.4"
+      "tag": "v0.1.0",
+      "published": "2026-12-21T01:16:44Z",
+      "url": "https://github.com/arran4/records/releases/tag/v0.1.0"
     },
     "release_checked": true
   },
