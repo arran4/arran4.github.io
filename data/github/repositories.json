@@ -617,9 +617,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.17",
-      "published": "2026-12-17T00:52:03Z",
-      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.17"
+      "tag": "2026.12.22",
+      "published": "2026-12-22T01:18:08Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.22"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.224",
-      "published": "2026-12-20T16:47:01Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.224"
+      "tag": "v0.0.225",
+      "published": "2026-12-21T20:47:42Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.225"
     },
     "release_checked": true
   },
@@ -5879,7 +5879,7 @@
     "name": "golang-ical",
     "full_name": "arran4/golang-ical",
     "description": "A  ICS / ICal parser and serialiser for Golang.",
-    "updated_at": "2026-12-05T06:54:15Z",
+    "updated_at": "2026-12-21T17:15:43Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -5899,7 +5899,7 @@
     "private": false,
     "archived": false,
     "fork": false,
-    "stargazers_count": 430,
+    "stargazers_count": 429,
     "forks_count": 101,
     "latest_release": {
       "tag": "v0.4.0",
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.17",
-      "published": "2026-12-17T00:42:01Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.17"
+      "tag": "2026.12.22",
+      "published": "2026-12-22T01:07:00Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.22"
     },
     "release_checked": true
   },
@@ -6862,9 +6862,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.20",
-      "published": "2026-12-14T20:49:16Z",
-      "url": "https://github.com/arran4/kde-dev-rootfs/releases/tag/v0.0.20"
+      "tag": "v0.0.21",
+      "published": "2026-12-21T11:47:48Z",
+      "url": "https://github.com/arran4/kde-dev-rootfs/releases/tag/v0.0.21"
     },
     "release_checked": true
   },
@@ -7753,9 +7753,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.17",
-      "published": "2026-12-17T00:46:53Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.17"
+      "tag": "2026.12.22",
+      "published": "2026-12-22T01:13:32Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.22"
     },
     "release_checked": true
   },
@@ -8277,9 +8277,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.0",
-      "published": "2026-12-21T01:16:44Z",
-      "url": "https://github.com/arran4/records/releases/tag/v0.1.0"
+      "tag": "v0.1.1",
+      "published": "2026-12-21T11:13:23Z",
+      "url": "https://github.com/arran4/records/releases/tag/v0.1.1"
     },
     "release_checked": true
   },
