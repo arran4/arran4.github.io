@@ -1,6 +1,14 @@
 {
-  "checked_at": "2026-12-14",
+  "checked_at": "2026-12-23",
   "items": [
+    {
+      "repo": "arran4/g2",
+      "name": "g2",
+      "tag": "v0.0.111",
+      "published": "2026-12-23T03:11:43Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/g2/releases/tag/v0.0.111"
+    },
     {
       "repo": "arran4/header",
       "name": "Header",
@@ -16,14 +24,6 @@
       "published": "2026-12-12T06:25:45Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/flutter_google_datastore/releases/tag/v0.1.54"
-    },
-    {
-      "repo": "arran4/g2",
-      "name": "g2",
-      "tag": "v0.0.110",
-      "published": "2026-12-12T04:55:46Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/g2/releases/tag/v0.0.110"
     },
     {
       "repo": "arran4/golang-ical",
