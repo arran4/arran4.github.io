@@ -1,21 +1,37 @@
 {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "items": [
+    {
+      "repo": "arran4/go-subcommand",
+      "name": "go-subcommand",
+      "tag": "v0.0.37",
+      "published": "2026-12-24T05:16:19Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.37"
+    },
     {
       "repo": "arran4/g2",
       "name": "g2",
-      "tag": "v0.0.111",
-      "published": "2026-12-23T03:11:43Z",
+      "tag": "v0.0.112",
+      "published": "2026-12-24T02:33:50Z",
       "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/g2/releases/tag/v0.0.111"
+      "url": "https://github.com/arran4/g2/releases/tag/v0.0.112"
+    },
+    {
+      "repo": "arran4/arrans_overlay_workflow_builder",
+      "name": "Overlay Workflow Builder",
+      "tag": "v0.1.52",
+      "published": "2026-12-23T10:32:21Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/arrans_overlay_workflow_builder/releases/tag/v0.1.52"
     },
     {
       "repo": "arran4/header",
       "name": "Header",
-      "tag": "v0.0.9",
-      "published": "2026-12-14T02:04:14Z",
+      "tag": "v0.0.10",
+      "published": "2026-12-23T07:10:37Z",
       "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/header/releases/tag/v0.0.9"
+      "url": "https://github.com/arran4/header/releases/tag/v0.0.10"
     },
     {
       "repo": "arran4/flutter_google_datastore",
@@ -40,22 +56,6 @@
       "published": "2026-12-10T02:03:37Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/klookup/releases/tag/v0.1.4"
-    },
-    {
-      "repo": "arran4/go-subcommand",
-      "name": "go-subcommand",
-      "tag": "v0.0.36",
-      "published": "2026-12-08T08:05:25Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.36"
-    },
-    {
-      "repo": "arran4/arrans_overlay_workflow_builder",
-      "name": "Overlay Workflow Builder",
-      "tag": "v0.1.50",
-      "published": "2026-11-15T11:29:41Z",
-      "summary": "Release of overlay workflow and publishing automation.",
-      "url": "https://github.com/arran4/arrans_overlay_workflow_builder/releases/tag/v0.1.50"
     },
     {
       "repo": "arran4/eselect-version-manager",

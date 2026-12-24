@@ -617,9 +617,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.23+2",
-      "published": "2026-12-23T05:26:12Z",
-      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.23%2B2"
+      "tag": "2026.12.24",
+      "published": "2026-12-24T04:13:36Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.24"
     },
     "release_checked": true
   },
@@ -772,9 +772,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.50",
-      "published": "2026-11-15T11:29:41Z",
-      "url": "https://github.com/arran4/arrans_overlay_workflow_builder/releases/tag/v0.1.50"
+      "tag": "v0.1.52",
+      "published": "2026-12-23T10:32:21Z",
+      "url": "https://github.com/arran4/arrans_overlay_workflow_builder/releases/tag/v0.1.52"
     },
     "release_checked": true
   },
@@ -1119,7 +1119,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 11,
-    "forks_count": 3,
+    "forks_count": 4,
     "latest_release": {
       "tag": "2026-Nov",
       "published": "2026-11-01T03:06:31Z",
@@ -1348,9 +1348,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.23+2",
-      "published": "2026-12-23T05:27:11Z",
-      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.23%2B2"
+      "tag": "2026.12.24",
+      "published": "2026-12-24T04:15:28Z",
+      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.24"
     },
     "release_checked": true
   },
@@ -4566,9 +4566,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.111",
-      "published": "2026-12-23T03:11:43Z",
-      "url": "https://github.com/arran4/g2/releases/tag/v0.0.111"
+      "tag": "v0.0.112",
+      "published": "2026-12-24T02:33:50Z",
+      "url": "https://github.com/arran4/g2/releases/tag/v0.0.112"
     },
     "release_checked": true
   },
@@ -4676,9 +4676,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.3",
-      "published": "2026-12-11T07:45:02Z",
-      "url": "https://github.com/arran4/gentoo-overlay-publisher/releases/tag/v0.0.3"
+      "tag": "v0.0.5",
+      "published": "2026-12-23T10:29:51Z",
+      "url": "https://github.com/arran4/gentoo-overlay-publisher/releases/tag/v0.0.5"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.226",
-      "published": "2026-12-22T18:46:36Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.226"
+      "tag": "v0.0.227",
+      "published": "2026-12-23T18:37:03Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.227"
     },
     "release_checked": true
   },
@@ -4817,9 +4817,9 @@
     "stargazers_count": 6,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.3.10",
-      "published": "2026-08-09T09:20:25Z",
-      "url": "https://github.com/arran4/git-tag-inc/releases/tag/v1.3.10"
+      "tag": "v1.3.11",
+      "published": "2026-12-24T05:17:22Z",
+      "url": "https://github.com/arran4/git-tag-inc/releases/tag/v1.3.11"
     },
     "release_checked": true
   },
@@ -5531,9 +5531,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.36",
-      "published": "2026-12-08T08:05:25Z",
-      "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.36"
+      "tag": "v0.0.37",
+      "published": "2026-12-24T05:16:19Z",
+      "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.37"
     },
     "release_checked": true
   },
@@ -6046,7 +6046,7 @@
     },
     "language": "Go",
     "homepage": "https://goreleaser.com",
-    "has_pages": false,
+    "has_pages": true,
     "html_url": "https://github.com/arran4/goreleaser",
     "topics": [
       "announcements",
@@ -6106,13 +6106,13 @@
     "name": "goreleaser-gentoo-smoke-overlay",
     "full_name": "arran4/goreleaser-gentoo-smoke-overlay",
     "description": "Disposable Gentoo overlay receiving generated ebuilds from the GoReleaser smoke-test workflow.",
-    "updated_at": "2026-11-11T03:24:06Z",
+    "updated_at": "2026-12-24T05:11:02Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
       "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
     },
-    "language": "Shell",
+    "language": "",
     "homepage": "",
     "has_pages": false,
     "html_url": "https://github.com/arran4/goreleaser-gentoo-smoke-overlay",
@@ -6323,9 +6323,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.9",
-      "published": "2026-12-14T02:04:14Z",
-      "url": "https://github.com/arran4/header/releases/tag/v0.0.9"
+      "tag": "v0.0.10",
+      "published": "2026-12-23T07:10:37Z",
+      "url": "https://github.com/arran4/header/releases/tag/v0.0.10"
     },
     "release_checked": true
   },
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.23+2",
-      "published": "2026-12-23T05:25:35Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.23%2B2"
+      "tag": "2026.12.24+2",
+      "published": "2026-12-24T05:08:07Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.24%2B2"
     },
     "release_checked": true
   },
@@ -7181,9 +7181,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.7",
-      "published": "2026-12-12T06:24:37Z",
-      "url": "https://github.com/arran4/lemmy_notify/releases/tag/v0.0.7"
+      "tag": "v0.0.8",
+      "published": "2026-12-23T06:01:00Z",
+      "url": "https://github.com/arran4/lemmy_notify/releases/tag/v0.0.8"
     },
     "release_checked": true
   },
@@ -7650,9 +7650,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.2.10",
-      "published": "2026-03-05T06:26:26Z",
-      "url": "https://github.com/arran4/mostcomm/releases/tag/v1.2.10"
+      "tag": "v1.2.12",
+      "published": "2026-12-24T02:58:48Z",
+      "url": "https://github.com/arran4/mostcomm/releases/tag/v1.2.12"
     },
     "release_checked": true
   },
@@ -7753,9 +7753,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.23+2",
-      "published": "2026-12-23T05:26:28Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.23%2B2"
+      "tag": "2026.12.24",
+      "published": "2026-12-24T04:13:28Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.24"
     },
     "release_checked": true
   },
@@ -8140,9 +8140,9 @@
     "stargazers_count": 1,
     "forks_count": 1,
     "latest_release": {
-      "tag": "v0.1.16",
-      "published": "2026-12-23T04:24:10Z",
-      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.16"
+      "tag": "v0.1.17",
+      "published": "2026-12-24T02:40:36Z",
+      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.17"
     },
     "release_checked": true
   },
@@ -8277,9 +8277,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.4.0",
-      "published": "2026-12-22T23:28:11Z",
-      "url": "https://github.com/arran4/records/releases/tag/v0.4.0"
+      "tag": "v0.5.1",
+      "published": "2026-12-23T11:25:14Z",
+      "url": "https://github.com/arran4/records/releases/tag/v0.5.1"
     },
     "release_checked": true
   },
@@ -8486,9 +8486,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.23+2",
-      "published": "2026-12-23T05:25:48Z",
-      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.23%2B2"
+      "tag": "2026.12.24",
+      "published": "2026-12-24T04:12:52Z",
+      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.24"
     },
     "release_checked": true
   },
@@ -8594,9 +8594,9 @@
     "stargazers_count": 4,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.13",
-      "published": "2026-12-12T06:21:16Z",
-      "url": "https://github.com/arran4/send_to_linkwarden/releases/tag/v1.0.13"
+      "tag": "v1.0.14",
+      "published": "2026-12-23T05:53:44Z",
+      "url": "https://github.com/arran4/send_to_linkwarden/releases/tag/v1.0.14"
     },
     "release_checked": true
   },
@@ -9325,9 +9325,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.9",
-      "published": "2026-08-08T11:50:55Z",
-      "url": "https://github.com/arran4/txtar/releases/tag/v0.0.9"
+      "tag": "v0.0.10",
+      "published": "2026-12-23T09:27:48Z",
+      "url": "https://github.com/arran4/txtar/releases/tag/v0.0.10"
     },
     "release_checked": true
   },
@@ -9785,9 +9785,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.23+2",
-      "published": "2026-12-23T05:25:55Z",
-      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.23%2B2"
+      "tag": "2026.12.24",
+      "published": "2026-12-24T04:13:02Z",
+      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.24"
     },
     "release_checked": true
   },
