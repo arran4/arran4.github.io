@@ -617,9 +617,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.25+3",
-      "published": "2026-12-25T23:25:05Z",
-      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.25%2B3"
+      "tag": "2026.12.26",
+      "published": "2026-12-26T22:09:18Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.26"
     },
     "release_checked": true
   },
@@ -1348,9 +1348,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.25+2",
-      "published": "2026-12-25T23:17:59Z",
-      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.25%2B2"
+      "tag": "2026.12.26",
+      "published": "2026-12-26T22:11:33Z",
+      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.26"
     },
     "release_checked": true
   },
@@ -1759,9 +1759,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.3",
-      "published": "2026-01-26T00:02:05Z",
-      "url": "https://github.com/arran4/directoryGrouperBySize/releases/tag/v1.0.3"
+      "tag": "v1.0.4",
+      "published": "2026-12-26T21:36:03Z",
+      "url": "https://github.com/arran4/directoryGrouperBySize/releases/tag/v1.0.4"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.229",
-      "published": "2026-12-25T18:17:39Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.229"
+      "tag": "v0.0.230",
+      "published": "2026-12-26T17:19:51Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.230"
     },
     "release_checked": true
   },
@@ -5900,7 +5900,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 431,
-    "forks_count": 102,
+    "forks_count": 103,
     "latest_release": {
       "tag": "v0.4.0",
       "published": "2026-12-10T22:26:54Z",
@@ -6323,9 +6323,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.10",
-      "published": "2026-12-23T07:10:37Z",
-      "url": "https://github.com/arran4/header/releases/tag/v0.0.10"
+      "tag": "v0.0.11",
+      "published": "2026-12-26T12:46:40Z",
+      "url": "https://github.com/arran4/header/releases/tag/v0.0.11"
     },
     "release_checked": true
   },
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.25+3",
-      "published": "2026-12-25T23:16:08Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.25%2B3"
+      "tag": "2026.12.26",
+      "published": "2026-12-26T22:07:03Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.26"
     },
     "release_checked": true
   },
@@ -7753,9 +7753,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.25+3",
-      "published": "2026-12-25T23:21:00Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.25%2B3"
+      "tag": "2026.12.26",
+      "published": "2026-12-26T22:07:57Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.26"
     },
     "release_checked": true
   },
@@ -8486,9 +8486,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.25+2",
-      "published": "2026-12-25T23:22:32Z",
-      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.25%2B2"
+      "tag": "2026.12.26",
+      "published": "2026-12-26T22:07:04Z",
+      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.26"
     },
     "release_checked": true
   },
@@ -9785,9 +9785,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.25+2",
-      "published": "2026-12-25T23:23:13Z",
-      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.25%2B2"
+      "tag": "2026.12.26",
+      "published": "2026-12-26T22:07:42Z",
+      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.26"
     },
     "release_checked": true
   },
