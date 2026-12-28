@@ -617,9 +617,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.26",
-      "published": "2026-12-26T22:09:18Z",
-      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.26"
+      "tag": "2026.12.27+2",
+      "published": "2026-12-27T22:51:24Z",
+      "url": "https://github.com/arran4/arch-packages/releases/tag/2026.12.27%2B2"
     },
     "release_checked": true
   },
@@ -1348,9 +1348,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.26",
-      "published": "2026-12-26T22:11:33Z",
-      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.26"
+      "tag": "2026.12.27",
+      "published": "2026-12-27T22:46:10Z",
+      "url": "https://github.com/arran4/chocolatey-packages/releases/tag/2026.12.27"
     },
     "release_checked": true
   },
@@ -4566,9 +4566,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.114",
-      "published": "2026-12-25T22:42:47Z",
-      "url": "https://github.com/arran4/g2/releases/tag/v0.0.114"
+      "tag": "v0.0.116",
+      "published": "2026-12-28T02:16:27Z",
+      "url": "https://github.com/arran4/g2/releases/tag/v0.0.116"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.230",
-      "published": "2026-12-26T17:19:51Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.230"
+      "tag": "v0.0.231",
+      "published": "2026-12-27T17:50:00Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.231"
     },
     "release_checked": true
   },
@@ -5900,7 +5900,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 431,
-    "forks_count": 103,
+    "forks_count": 104,
     "latest_release": {
       "tag": "v0.4.0",
       "published": "2026-12-10T22:26:54Z",
@@ -6160,7 +6160,7 @@
     "archived": false,
     "fork": false,
     "stargazers_count": 1,
-    "forks_count": 0,
+    "forks_count": 1,
     "latest_release": {
       "tag": "v1.1.1",
       "published": "2026-09-06T02:48:22Z",
@@ -6426,9 +6426,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.26",
-      "published": "2026-12-26T22:07:03Z",
-      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.26"
+      "tag": "2026.12.27+2",
+      "published": "2026-12-27T22:44:26Z",
+      "url": "https://github.com/arran4/homebrew-tap/releases/tag/2026.12.27%2B2"
     },
     "release_checked": true
   },
@@ -7047,9 +7047,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.4",
-      "published": "2026-12-10T02:03:37Z",
-      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.4"
+      "tag": "v0.1.5",
+      "published": "2026-12-28T02:53:48Z",
+      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.5"
     },
     "release_checked": true
   },
@@ -7277,9 +7277,9 @@
     "stargazers_count": 3,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.6",
-      "published": "2026-07-16T04:31:37Z",
-      "url": "https://github.com/arran4/lxa/releases/tag/v0.0.6"
+      "tag": "v0.0.7",
+      "published": "2026-12-28T02:20:24Z",
+      "url": "https://github.com/arran4/lxa/releases/tag/v0.0.7"
     },
     "release_checked": true
   },
@@ -7753,9 +7753,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.26",
-      "published": "2026-12-26T22:07:57Z",
-      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.26"
+      "tag": "2026.12.27+2",
+      "published": "2026-12-27T22:48:29Z",
+      "url": "https://github.com/arran4/nix-packages/releases/tag/2026.12.27%2B2"
     },
     "release_checked": true
   },
@@ -7899,7 +7899,7 @@
     "name": "phonenumber",
     "full_name": "arran4/phonenumber",
     "description": "A generator for the nokia phone keyboard meme",
-    "updated_at": "2026-10-17T07:59:11Z",
+    "updated_at": "2026-12-27T22:29:06Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -7923,14 +7923,14 @@
     ],
     "default_branch": "main",
     "private": false,
-    "archived": false,
+    "archived": true,
     "fork": false,
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.16",
-      "published": "2026-12-20T03:25:09Z",
-      "url": "https://github.com/arran4/phonenumber/releases/tag/v1.0.16"
+      "tag": "v1.0.17",
+      "published": "2026-12-27T10:56:19Z",
+      "url": "https://github.com/arran4/phonenumber/releases/tag/v1.0.17"
     },
     "release_checked": true
   },
@@ -8140,9 +8140,9 @@
     "stargazers_count": 1,
     "forks_count": 1,
     "latest_release": {
-      "tag": "v0.1.18",
-      "published": "2026-12-25T11:40:14Z",
-      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.18"
+      "tag": "v0.1.20",
+      "published": "2026-12-28T00:30:15Z",
+      "url": "https://github.com/arran4/pull-packager/releases/tag/v0.1.20"
     },
     "release_checked": true
   },
@@ -8486,9 +8486,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.26",
-      "published": "2026-12-26T22:07:04Z",
-      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.26"
+      "tag": "2026.12.27",
+      "published": "2026-12-27T22:49:36Z",
+      "url": "https://github.com/arran4/scoop-bucket/releases/tag/2026.12.27"
     },
     "release_checked": true
   },
@@ -9641,6 +9641,35 @@
     "release_checked": true
   },
   {
+    "node_id": "R_kgDOWkPAdw",
+    "name": "wall",
+    "full_name": "arran4/wall",
+    "description": "",
+    "updated_at": "2026-12-28T01:20:28Z",
+    "owner": {
+      "login": "arran4",
+      "html_url": "https://github.com/arran4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111667?v=4"
+    },
+    "language": "Go",
+    "homepage": "",
+    "has_pages": true,
+    "html_url": "https://github.com/arran4/wall",
+    "topics": [],
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "latest_release": {
+      "tag": "v0.0.3",
+      "published": "2026-12-28T03:08:56Z",
+      "url": "https://github.com/arran4/wall/releases/tag/v0.0.3"
+    },
+    "release_checked": true
+  },
+  {
     "node_id": "MDEwOlJlcG9zaXRvcnkyMTE0MzIyMzQ=",
     "name": "watermill",
     "full_name": "arran4/watermill",
@@ -9785,9 +9814,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "2026.12.26",
-      "published": "2026-12-26T22:07:42Z",
-      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.26"
+      "tag": "2026.12.27",
+      "published": "2026-12-27T22:49:45Z",
+      "url": "https://github.com/arran4/winget-pkgs/releases/tag/2026.12.27"
     },
     "release_checked": true
   },
