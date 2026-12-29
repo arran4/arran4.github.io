@@ -1,6 +1,14 @@
 {
-  "checked_at": "2026-12-28",
+  "checked_at": "2026-12-29",
   "items": [
+    {
+      "repo": "arran4/arrans_overlay_workflow_builder",
+      "name": "Overlay Workflow Builder",
+      "tag": "v0.1.53",
+      "published": "2026-12-28T13:09:42Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/arrans_overlay_workflow_builder/releases/tag/v0.1.53"
+    },
     {
       "repo": "arran4/klookup",
       "name": "KLookup",
@@ -40,14 +48,6 @@
       "published": "2026-12-25T11:34:42Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/go-subcommand/releases/tag/v0.0.38"
-    },
-    {
-      "repo": "arran4/arrans_overlay_workflow_builder",
-      "name": "Overlay Workflow Builder",
-      "tag": "v0.1.52",
-      "published": "2026-12-23T10:32:21Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/arrans_overlay_workflow_builder/releases/tag/v0.1.52"
     },
     {
       "repo": "arran4/golang-ical",
