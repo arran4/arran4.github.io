@@ -1,6 +1,14 @@
 {
-  "checked_at": "2026-12-30",
+  "checked_at": "2027-01-02",
   "items": [
+    {
+      "repo": "arran4/klookup",
+      "name": "KLookup",
+      "tag": "v0.1.7",
+      "published": "2027-01-01T11:58:03Z",
+      "summary": "See the official GitHub release notes.",
+      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.7"
+    },
     {
       "repo": "arran4/go-subcommand",
       "name": "go-subcommand",
@@ -24,14 +32,6 @@
       "published": "2026-12-29T11:07:25Z",
       "summary": "See the official GitHub release notes.",
       "url": "https://github.com/arran4/g2/releases/tag/v0.0.117"
-    },
-    {
-      "repo": "arran4/klookup",
-      "name": "KLookup",
-      "tag": "v0.1.6",
-      "published": "2026-12-29T07:43:23Z",
-      "summary": "See the official GitHub release notes.",
-      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.6"
     },
     {
       "repo": "arran4/header",

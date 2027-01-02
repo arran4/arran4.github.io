@@ -2154,7 +2154,7 @@
     "name": "dsquery",
     "full_name": "arran4/dsquery",
     "description": "A google datastore query aggregator and compiler with some minor enhancements",
-    "updated_at": "2026-09-09T00:48:15Z",
+    "updated_at": "2027-01-01T07:35:36Z",
     "owner": {
       "login": "arran4",
       "html_url": "https://github.com/arran4",
@@ -2172,14 +2172,14 @@
     ],
     "default_branch": "main",
     "private": false,
-    "archived": false,
+    "archived": true,
     "fork": false,
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v1.0.11",
-      "published": "2026-12-31T03:45:51Z",
-      "url": "https://github.com/arran4/dsquery/releases/tag/v1.0.11"
+      "tag": "v1.0.12",
+      "published": "2027-01-01T07:34:51Z",
+      "url": "https://github.com/arran4/dsquery/releases/tag/v1.0.12"
     },
     "release_checked": true
   },
@@ -4742,9 +4742,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.0.235",
-      "published": "2026-12-31T19:27:07Z",
-      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.235"
+      "tag": "v0.0.236",
+      "published": "2027-01-01T19:27:40Z",
+      "url": "https://github.com/arran4/gentoo-packages/releases/tag/v0.0.236"
     },
     "release_checked": true
   },
@@ -7047,9 +7047,9 @@
     "stargazers_count": 2,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.6",
-      "published": "2026-12-29T07:43:23Z",
-      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.6"
+      "tag": "v0.1.7",
+      "published": "2027-01-01T11:58:03Z",
+      "url": "https://github.com/arran4/klookup/releases/tag/v0.1.7"
     },
     "release_checked": true
   },
@@ -9663,9 +9663,9 @@
     "stargazers_count": 1,
     "forks_count": 0,
     "latest_release": {
-      "tag": "v0.1.0",
-      "published": "2027-01-01T00:15:46Z",
-      "url": "https://github.com/arran4/wall/releases/tag/v0.1.0"
+      "tag": "v0.2.0",
+      "published": "2027-01-01T08:01:54Z",
+      "url": "https://github.com/arran4/wall/releases/tag/v0.2.0"
     },
     "release_checked": true
   },
